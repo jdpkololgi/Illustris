@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+FMPE budget sweep: smoke 62163082 (1 A100 shared_interactive, COMPLETED 0:0), production 62163190 (4 GPU nodes, desi_g interactive, 1.5 h cap, COMPLETED 0:0 in 35m41s; 12/12 RUN_COMPLETE, 38 score files, FREEZE.json written before fits). Requirements scorer 62165363 (1 node, 4 A100, desi_g interactive, COMPLETED 0:0 in 28m28s; KS replay < 1e-9 asserted for every checkpoint/set). Output `$SCRATCH/abacus/p12a_fmpe_sweep_20261128_095646/{src,runs,scores,requirements,SWEEP_RESULT.json,REQUIREMENTS_RESULT.json}`. All allocations released.
+
 P12-A FMPE holdback ceiling 62162439: desi_g/shared_interactive, nid200269, 1 A100, 32 CPUs, 1 h cap, COMPLETED 0:0 in 3m32s, allocation released. Frozen source copy and log in `$SCRATCH/abacus/p12a_holdback_ceiling_20261128_093816/{src,run.log}`; CEILING_COMPLETE.json present. Python sanity check pointed into cosmic_env. No development sampling or sealed access.
 
 Corrected Loa P12-A full VAC: CPU field build 62157891 (GraphWeb 748f7f2); afterok GPU array 62158093[0-15]; afterok CPU FITS merge 62158097 (GraphWeb fc6edef). Scratch graphweb_desi/catalogs/loa_lowz_62157891/. No automatic retries. FULL_VAC_COMPLETE.json and its FITS checksum are required for delivery; queue state alone is not completion.

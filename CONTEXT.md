@@ -9,7 +9,7 @@
 
 - **Paper 2 (Primary — Per-Galaxy Probabilistic Cosmic Web VAC for DESI DR2 BGS_BRIGHT):**
   - **Core contribution:** Encoder-independent methodology yielding calibrated joint posteriors over the three ordered Gaussian-$R_7$ ($7\ h^{-1}\mathrm{Mpc}$) tidal-tensor eigenvalues ($\lambda_1 \le \lambda_2 \le \lambda_3$, softplus increment parameterisation) and derived T-Web classes ($\lambda_{\mathrm{th}}=0.2$) over **$0.01 \le z < 0.55$**.
-  - **Current stage:** Seed 42 passes physical interval and TARP checks but fails the rank-shape test. Corrected two-cap Loa pilot complete; release and blind opening held.
+  - **Current stage:** Seed-42 FMPE fails rank shape on development; cause traced (SCIENCE_LOG 2026-11-28): FMPE terminal-weight noise (fixed by cosine-to-zero, recipe `cos150` passes KS and registered R1–R5 on holdback) plus a separate full-encoder λ3−λ2 shift. Science requirements: `docs/p12a_science_calibration_requirements_20261128.md`. Release and blind opening held.
 - **Paper 3 (Separate / Experimental — Coherent 3D Field-Level Posterior via CFM):**
   - **Sampler claim:** Overlapping windows update one coarse and one conditional fine canvas per cap. Same-cell agreement is enforced, not a calibration result. Joint draws retain short-range filament association lost by independent resampling; held-out results do not show consistent superiority to a matched spatial rank template. See the [sampler interpretation](SCIENCE_LOG.md#2026-11-28--paper-iii-what-the-shared-canvas-sampler-guarantees).
   - Two-stage coarse + fine 3D Conditional Flow Matching over full survey caps ($0.01 \le z < 0.55$). Not a dependency for Paper 2.
@@ -52,7 +52,7 @@ Only epoch 1 has scores from two encoders. No matched full-development R² yet f
 
 ## 4. Next Steps & Active Queue (Two Live Codex Tracks)
 
-1. **Paper 2:** Full versioned corrected P12-A Loa VAC production authorized and submitted independently of P12-B (RUN_LOG). Verify the FITS, full TARGETID census and draw index before handoff. SBC failure remains a documented limitation; do not tune on Loa.
+1. **Paper 2:** Full versioned corrected P12-A Loa VAC production authorized and submitted independently of P12-B (RUN_LOG). Verify the FITS, full TARGETID census and draw index before handoff (v1 = baseline FMPE + full encoder). Next: score `cos150` (seed 42) on development ph012/013 with full-encoder and fold-encoder deployment against R1–R5 and the locked gate; then freeze one deployment for the sealed test and a v2 VAC. Do not tune on Loa.
 2. **Paper 3:** Both real caps have 32 draws. Use the [scientific audit and principal figure](docs/paper3_cfm_scientific_audit_20261128.md) for the astronomy methods paper and workshop. Retain the fixed-snapshot and high-z Loa transfer caveats.
 3. **Observational handoff (`~/GraphWeb_DESI`):** Keep Loa VAC defaults frozen until the new low-z encoder + FMPE passes dev calibration, sealed `ph018/019` check, and golden-mock parity.
 

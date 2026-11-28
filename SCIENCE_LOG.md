@@ -1,5 +1,14 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-11-28 — [code] FMPE rank-shape failure traced to terminal-weight noise; annealed recipe selected
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| Max KS distance over increment coordinates, sets A/B. Baseline seeds 42/43: 0.042/0.037 and 0.014/0.012. Constant-LR raw weights at 64/150/300 epochs, three seeds: 0.010–0.036. Cosine-to-zero or EMA 0.999, any budget, every seed: 0.0073–0.0097. Selected cos150 raw, seeds 42/43/44: 0.0076/0.0089, 0.0078/0.0087, 0.0078/0.0085 | FMPE internal holdback, two disjoint 25k-row sets, width correction 1 | 20 training phases | [0.01,0.55) | 62163190, `$SCRATCH/abacus/p12a_fmpe_sweep_20261128_095646/SWEEP_RESULT.json` |
+| Registered R1–R5 science requirements met by all three seeds, both sets, for every cosine or EMA configuration. Baseline s42 fails R3 on both sets; s43 fails R3 on B. Selected recipe: worst class-fraction bias 0.25 pp, worst class calibration error 0.009, worst λ3−λ2 span across bins 0.0073 (limit 0.0084) | same | same | [0.01,0.55) | 62165363, `.../REQUIREMENTS_RESULT.json` |
+
+The frozen KS rule and the registered requirements (`docs/p12a_science_calibration_requirements_20261128.md`, committed 7c83cca before any sweep readout) both select a 150-epoch cosine-to-zero schedule with terminal weights. Under a constant learning rate, longer training did not help reliably, and the failing coordinate changed with seed and budget. Learning-rate annealing or weight averaging removed the mismatch at every budget, with slightly better energy score and R². The cause was therefore noise in the final weights. Training length was not the cause, and neither was selection on a noisy flow-matching validation loss. The posterior gap overprediction seen in-distribution disappears, with mean ranks within 0.002 of 0.5. These are in-distribution holdback results, and the holdback now served for recipe selection. On development, the separate full-encoder gap shift is untouched and must be tested with the new estimator before any deployment choice. No development, sealed or observational data were used. Scripts: `workflows/sbi/lowz_fmpe_budget_sweep.{py,sh}`, `workflows/sbi/lowz_fmpe_requirements.py`.
+
 ## 2026-11-28 — [code] Corrected P12-A FMPE fails rank shape even in distribution
 
 | metric | split_type | phase_set | z_range | artifact_id |
