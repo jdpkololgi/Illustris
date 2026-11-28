@@ -1,5 +1,16 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-11-28 — [code] Corrected P12-A FMPE fails rank shape even in distribution
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| Tempered KS distance λ1/incr12/incr23, seed 42: 0.0087/0.0405/0.0178; seed 43: 0.0087/0.0139/0.0178 | FMPE internal 10% early-stopping holdback, 25,000 rows, cross-fit encoder contexts | 20 training phases | [0.01,0.55) | 62162439, `$SCRATCH/abacus/p12a_holdback_ceiling_20261128_093816/CEILING_COMPLETE.json` |
+| Same statistic, seed 42: 0.0115/0.0157/0.0498 and 0.0064/0.0173/0.0520; seed 43: 0.0092/0.0257/0.0499 and 0.0110/0.0243/0.0521 | whole-phase development, full encoder, 25,000 rows each | ph012 / ph013 | [0.01,0.55) | same file; recomputed exactly from `p12a_dev_6ade76a` draws |
+
+Both seeds fail the locked SBC-shape gate on their own holdback (critical KS distance about 0.010 at n=25,000), while marginal, shell, mean and TARP gates pass. Holdback incr23 mean ranks are 0.489/0.495 (20-phase bootstrap intervals exclude 0.5). Raw gap means replayed the attribution record to 2e-12. Recorded development p-values replayed exactly. The development-only excess in incr23 (about 0.050 versus 0.018) matches the full-encoder gap shift. Removing that shift by fold deployment or more encoder training would therefore leave incr23 near 0.018, still failing. Seed 42 incr12 is worse in distribution than on development (0.041, mean rank 0.523), unlike seed 43, so FMPE fits vary by seed. Both seeds early-stopped at epoch 43 (about 18.9k updates at batch 4096). The holdback selected those checkpoints, so this ceiling is optimistic. Remaining gate lever: FMPE training, not the encoder. No model change, development sampling or sealed access. Script: `workflows/sbi/lowz_fmpe_holdback_ceiling.py`.
+
+Earlier context, row sets not matched: historical z≥0.15 P12-A also failed SBC shape (`p10_multiphase/p12a_base_response_v1/fmpe_seed42/P12A_COMPLETE.json`). Fold encoders have 1,315,844 updates against the full encoder's 1,385,456 under the same trainer, seed and schedule, yet show near-zero gap bias, so encoder update count alone does not explain the full-encoder shift. Per-galaxy fold-to-fold gap SD is about 18% of the posterior gap SD on matched ph012/013 rows.
+
 ## 2026-11-28 — Paper III: what the shared-canvas sampler guarantees
 
 A draw is one possible smoothed matter field conditional on the observed galaxies under the mock-trained model. Local networks propose updates; the sampler advances one state per cap. At each Heun evaluation, windows read crops of that state and their proposed velocities are averaged wherever they overlap. The coarse stage is sampled first; all fine windows use the corresponding crops of that same coarse draw, with fresh fine noise and a positive decoder preserving coarse-block mass. This is not averaging independently drawn final maps.

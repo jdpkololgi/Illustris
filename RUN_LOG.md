@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+P12-A FMPE holdback ceiling 62162439: desi_g/shared_interactive, nid200269, 1 A100, 32 CPUs, 1 h cap, COMPLETED 0:0 in 3m32s, allocation released. Frozen source copy and log in `$SCRATCH/abacus/p12a_holdback_ceiling_20261128_093816/{src,run.log}`; CEILING_COMPLETE.json present. Python sanity check pointed into cosmic_env. No development sampling or sealed access.
+
 Corrected Loa P12-A full VAC: CPU field build 62157891 (GraphWeb 748f7f2); afterok GPU array 62158093[0-15]; afterok CPU FITS merge 62158097 (GraphWeb fc6edef). Scratch graphweb_desi/catalogs/loa_lowz_62157891/. No automatic retries. FULL_VAC_COMPLETE.json and its FITS checksum are required for delivery; queue state alone is not completion.
 
 62157045 COMPLETED 0:0 in 4m21s; allocation released. Both GOLDEN_PASS.json and INTERNAL_PILOT_COMPLETE.json present. GraphWeb readout check verified all twenty shards and unique row identities.
