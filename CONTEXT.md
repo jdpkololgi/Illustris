@@ -1,6 +1,6 @@
 # CONTEXT.md — Illustris Live State Dashboard
 
-**Last Modified:** 2026-11-28 (Paper III spatial audit and publication decision)
+**Last Modified:** 2026-11-28 (P12-A development 2×2; Loa v1 VAC verified)
 **Rule:** Overwrite in place on `save-state` (keep ≤ 8 KB / ~150 lines). Durable science goes in `SCIENCE_LOG.md`; Slurm/tmux/receipt telemetry goes in `RUN_LOG.md`. Pre-2026-11-22 context archived in `docs/log_archive/CONTEXT_2026_pre_nov22.md`.
 
 ---
@@ -9,7 +9,7 @@
 
 - **Paper 2 (Primary — Per-Galaxy Probabilistic Cosmic Web VAC for DESI DR2 BGS_BRIGHT):**
   - **Core contribution:** Encoder-independent methodology yielding calibrated joint posteriors over the three ordered Gaussian-$R_7$ ($7\ h^{-1}\mathrm{Mpc}$) tidal-tensor eigenvalues ($\lambda_1 \le \lambda_2 \le \lambda_3$, softplus increment parameterisation) and derived T-Web classes ($\lambda_{\mathrm{th}}=0.2$) over **$0.01 \le z < 0.55$**.
-  - **Current stage:** Seed-42 FMPE fails rank shape on development; cause traced (SCIENCE_LOG 2026-11-28): FMPE terminal-weight noise (fixed by cosine-to-zero, recipe `cos150` passes KS and registered R1–R5 on holdback) plus a separate full-encoder λ3−λ2 shift. Science requirements: `docs/p12a_science_calibration_requirements_20261128.md`. Release and blind opening held.
+  - **Current stage:** Development 2×2 done (SCIENCE_LOG 2026-11-28): annealed `cos150` estimator + per-core fold-encoder deployment is the candidate (KS ≤0.0124, R1/R2/R4/R5 pass; locked gate passes ph013, fails ph012 SBC). Only R3 misses, on redshift shells by ≤0.0003, within bootstrap noise. Requirements: `docs/p12a_science_calibration_requirements_20261128.md`. Release and blind opening held.
 - **Paper 3 (Separate / Experimental — Coherent 3D Field-Level Posterior via CFM):**
   - **Sampler claim:** Overlapping windows update one coarse and one conditional fine canvas per cap. Same-cell agreement is enforced, not a calibration result. Joint draws retain short-range filament association lost by independent resampling; held-out results do not show consistent superiority to a matched spatial rank template. See the [sampler interpretation](SCIENCE_LOG.md#2026-11-28--paper-iii-what-the-shared-canvas-sampler-guarantees).
   - Two-stage coarse + fine 3D Conditional Flow Matching over full survey caps ($0.01 \le z < 0.55$). Not a dependency for Paper 2.
@@ -52,7 +52,7 @@ Only epoch 1 has scores from two encoders. No matched full-development R² yet f
 
 ## 4. Next Steps & Active Queue (Two Live Codex Tracks)
 
-1. **Paper 2:** Full versioned corrected P12-A Loa VAC production authorized and submitted independently of P12-B (RUN_LOG). Verify the FITS, full TARGETID census and draw index before handoff (v1 = baseline FMPE + full encoder). Next: score `cos150` (seed 42) on development ph012/013 with full-encoder and fold-encoder deployment against R1–R5 and the locked gate; then freeze one deployment for the sealed test and a v2 VAC. Do not tune on Loa.
+1. **Paper 2:** Loa v1 VAC (baseline FMPE + full encoder) produced and verified (RUN_LOG; FITS sha c21804c7…, 7,813,715 TARGETIDs). Next: decide how R3 is evaluated on sealed phases (register any noise allowance before opening), freeze `cos150`+fold deployment, open ph018/019 once, then build v2 VAC with fold deployment. Do not tune on Loa.
 2. **Paper 3:** Both real caps have 32 draws. Use the [scientific audit and principal figure](docs/paper3_cfm_scientific_audit_20261128.md) for the astronomy methods paper and workshop. Retain the fixed-snapshot and high-z Loa transfer caveats.
 3. **Observational handoff (`~/GraphWeb_DESI`):** Keep Loa VAC defaults frozen until the new low-z encoder + FMPE passes dev calibration, sealed `ph018/019` check, and golden-mock parity.
 

@@ -1,5 +1,17 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-11-28 — [code] Development 2×2: annealed estimator with fold deployment is the candidate; R3 shell failures are within noise
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| Tempered KS distance λ1/incr12/incr23 (ph012; ph013). current+full: 0.0115/0.0157/0.0498; 0.0064/0.0173/0.0520. current+fold: 0.0113/0.0375/0.0190; 0.0108/0.0402/0.0206. cos150+full: 0.0113/0.0252/0.0372; 0.0076/0.0264/0.0402. **cos150+fold: 0.0107/0.0084/0.0124; 0.0102/0.0066/0.0087** | whole-phase development, locked rows (25k per phase), seed 42, τ refitted on ph006 per configuration | ph012 / ph013 | [0.01,0.55) | 62176975, `$SCRATCH/abacus/p12a_dev_deploy_9205ab6/DEPLOYMENT_RESULT.json` |
+| cos150+fold: locked gate passes all five on ph013; ph012 passes marginal/shell/mean/TARP, fails SBC (KS p 0.0065/0.059/0.00095). Mean ranks within 0.003 of 0.5. R1 class-fraction bias ≤0.48 pp, calibration error ≤0.007; R2 bias ≤0.0015 | same | same | [0.01,0.55) | same |
+| R3 (cos150+fold): fails only on redshift shells, ph012 λ1 span 0.0094 (limit 0.0092), ph013 λ3−λ2 0.0087 (limit 0.0084). Core-cluster bootstrap null of equal shell means: median span 0.004–0.0055, 95th percentile 0.0088–0.0126 | same, 2,000 resamples over 48-voxel cores | same | [0.01,0.55) | `.../SHELL_SPAN_NOISE.json` (diagnostic, not registered) |
+
+Registered 2×2 per `docs/p12a_science_calibration_requirements_20261128.md`. Fold deployment assigns each (phase, core) one of the 20 cross-fit encoders by a seeded rule fixed in source before draws. Fold-context parity against the earlier matched run was exact (0.0); current+full replayed the locked development draws exactly (max |Δ| 0) and τ 1.0369. Encoder gap23 bias: full +0.0055/+0.0060/+0.0054, fold −0.0012/−0.0009/−0.0017 (ph006/012/013).
+
+Both fixes are needed and they compound: fold deployment removes the encoder gap shift, and annealing removes the estimator's incr12 mismatch, which fold deployment alone exposes (0.038–0.040). The current estimator's R3 failure (λ1 across encoder-λ3 quartiles, 0.0106–0.0128 in both phases and both deployments) is consistent across phases and therefore real; cos150 removes it. The cos150+fold R3 misses fall on different coordinates in the two phases, are driven by the highest-z shell (~1,400 rows, sign flips between phases), and lie inside the null 95% range. As registered, no configuration meets R1–R5 on development, and the locked gate remains failed (ph012 SBC). R3 is a point-estimate threshold without a noise allowance; at this row count its shell grouping cannot separate a 0.2-class-step shift from sampling noise. Any change to its evaluation must be registered before the sealed phases are opened and disclosed as made after this readout.
+
 ## 2026-11-28 — [code] FMPE rank-shape failure traced to terminal-weight noise; annealed recipe selected
 
 | metric | split_type | phase_set | z_range | artifact_id |
