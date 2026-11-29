@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+Paired P12-A blind confirmation: 62190393, one CPU node / 128 cores, desi/regular, 12h, frozen 44bf462, observation-only rows and shared response basis. After-success 62190536, 4 GPU nodes / 16 A100s, desi_g/regular, 4h, frozen 5d00950. Scratch abacus/p12a_blind_v2_62190393/. No retries; prediction completion requires predictions/BOTH_PHASES_FROZEN.json. No truth join or score yet. Native R7 TWEB_COMPLETE and own-position catalogue receipts not found in the registered ph018/019 production directories; native density path exists. Do not use Paper III truth or historical halo labels instead.
+
 Pre-opening amendment: corrected shell labels, paired v1 comparator registered. JSON parse, Python compile, synthetic boundary/mask test (.15 stays in group 0, .45 enters group 3, .55 excluded) and diff checks passed. No blind rows prepared, sealed payloads read, or jobs launched.
 
 aa04174: observation-only blind row preparation compiles. Confirmed signed-off model identities from development records and existence of both mock observation-only catalogue receipts; no sealed truth access or compute submission at freeze.
