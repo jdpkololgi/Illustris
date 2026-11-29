@@ -1,5 +1,14 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-11-29 — [code] Post-readout diagnostic: the ph019 R3 failure is confined to z 0.45–0.55 and shared by v1
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| Per-shell mean posterior-mean bias, v2 (shells [0.01,0.25)/[0.25,0.35)/[0.35,0.45)/[0.45,0.55)). λ1: −0.0035/+0.0016/+0.0001/−0.0171; λ2: −0.0009/+0.0021/+0.0001/−0.0222; λ3: +0.0012/+0.0014/+0.0017/−0.0228. v1 shell-3: −0.0176/−0.0217/−0.0146. ph018 v2 shell spans ≤0.0069 | sealed blind rows (24,470 eligible; 1,206 in shell 3), frozen v1/v2 draws, no refit | ph019 | [0.01,0.55) | 62190393 readout; `$SCRATCH/abacus/p12a_blind_shell_diag/SHELL_DIAG.json` |
+| Shell-3 fold-encoder trace residual (encoder − truth) across 20 training phases: mean +0.036, SD 0.013, range +0.015 to +0.064; shell-3 truth trace mean 0.942, SD 0.011. Blind shell 3: ph018 encoder +0.033, truth 0.940; ph019 encoder −0.025, truth 0.990 | full-phase out-of-fold summaries (≤400k rows per shell) vs blind 25k subsamples | 20 training phases; ph018/019 | [0.45,0.55) | `.../PHASE_SCATTER.json` |
+
+Diagnostic only; the registered blind verdict (v2 fails R3 on ph019 and the strict SBC gate on both phases) stands. The estimator has learned to remove the encoder's typical high-z overprediction (about +0.036 in the trace). In ph019's highest shell the truth is unusually dense and the encoder does not overpredict, so that correction overshoots: all three eigenvalues are low by about 0.02 together. v1 shows the same pattern, so it is not introduced by the v2 changes. Shells below z=0.45 agree to within ±0.004 on both blind phases (descriptive, post hoc, not a pass). Against full-phase scatter, ph019 is ~4σ, but the blind shell-3 sample is ~1,200 spatially correlated rows, so the effective deviation is roughly 2–3σ; consistent with simulation-to-simulation variance at the sparse far edge, not established as such. VAC implication: at z≥0.45 (already quality bit 2) per-galaxy posteriors can share a coherent offset of order 0.02 across a large volume, which matters for comparisons across redshift that include that shell.
+
 ## 2026-11-28 — Pre-opening correction and paired v1 reference
 
 Before preparing blind rows or reading sealed data, corrected the five-shell sampling error in aa04174 to the four P12-A training/development shells [0.01,0.25,0.35,0.45,0.55). The erroneous split at 0.15 would change stratified sampling and R3, and place the highest shell outside the four-label coverage gate. Core ownership and the deterministic fold for a given core are unchanged. Register v1 current/full with its original ph006 width as a paired reference on exactly the same rows. Freeze both models' predictions on both phases before truth access. Comparative improvement and satisfying the absolute v2 promotion criteria are separate claims; no threshold change.
