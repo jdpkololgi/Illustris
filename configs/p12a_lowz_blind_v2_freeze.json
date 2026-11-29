@@ -1,0 +1,121 @@
+{
+  "fold_bindings": {
+    "ph000": [
+      "6520e0fb8542e7a98356d72337ae2d4a5f2f5cb46be6a661eb1898704becdb07",
+      "8b9ce6bf4011fb7714d780a719028b08bc21719e5669af0764a0b1767b0071ce",
+      "e1f1538edc982f4196c8a822c7fcc3a85dab6d69b8d47bbfef19a47efb78142a"
+    ],
+    "ph001": [
+      "775b9e28f5839e41d31973094bcfe67dd52ae77bdaebcf57054f06649bb46379",
+      "1ef21c2692c7c20ad7e1e4cbb550cef1867938da42afc0dcfa38c37c251e6bca",
+      "94242b8f4b3f6eb9e04571ed69a64f17b776c9afba4976550a63b17cbdd42b5e"
+    ],
+    "ph002": [
+      "244899e1986a5b7fa5cf5a876f8ed4dc51ad0ff2e2a36d0dc1e3d8e2713a6370",
+      "f697adeef8bf9bdb8fdafa881c47c7b570d888928de3dac61743686a73a6fc79",
+      "b795dca2fe77f3abe8c790849bcd717993918e9d431f917cd89a218b9e7e5e51"
+    ],
+    "ph003": [
+      "a2f665c2fed8f686c240f37212050e25076699715d89ec612f4906a0bd039e62",
+      "ce044d38af3ade14f6b06b3b4401626b5583ade55bd0a2f21012025014b83e79",
+      "0993c3d1576c37543885cda2eaeb637e7444eb7949173746c58c8695f6089b16"
+    ],
+    "ph004": [
+      "7414bb735a7b6c779aa4a3990110e2515d4ec6203f622d82a53d4a688bf3a904",
+      "885359575c4243edbb1d32b810064fa60185b47b0c08a3b8d8f6bf6dfc4c41d9",
+      "cc02dbb6a181db4c427f9377bc2fbb85bac74675d2296a54bc9d9ad3377dad18"
+    ],
+    "ph005": [
+      "647b6cdbb9898dfd6413a1e9a4a14d31fc4d46b0e13ea33cb6451bd7f8e42371",
+      "b19802c25d50bb31e35d8731784807dbea8560dab676e6cf75ae61b084c49414",
+      "4b824e2c881e46e39ec514075880f460eaff7f72ed4a8e254a4be066c0c7928d"
+    ],
+    "ph007": [
+      "5c55fa5c4880bbea121cdd8343fa5495f992d9c03ba535f91ffe64e39365fc14",
+      "0dac34c37da2aca656e48567499dcac209a084a56c8c34c4e2d28e067ee4508b",
+      "4afcda4a41bc0f0539619ce4b71e6b74930d6c32faa04d58aff872e430606b3f"
+    ],
+    "ph008": [
+      "4911fcdaf353b13a73699f29dce558b82cfa621007437e357bb6328a24ce87fa",
+      "e2fa24462e2914d225946eb9a23a39d687d1639cedce5ef8d5e6f91ef4864610",
+      "1d9680b1bc24b8cf37ed22af4000c93a525d3d600f65ea72f14a520490faacf7"
+    ],
+    "ph009": [
+      "5c0541cd68bbbb7a318f48c83ea6644f07d75fde8aacced2fbc9fc104f3b024a",
+      "e9a32e86e90fa72fc40e3c6e993d98a989aa0b445ced3e8af709f7711f8308e4",
+      "b255195e987baeae133c723ae23d4787f7254cd9efdaf501f78bb325d2baaf97"
+    ],
+    "ph010": [
+      "468a48967f2b6b655ed6c8fed91ccdf0de6f7593d07eace9d40ec9afa2b15782",
+      "fb12dca0f0c5f0556975f50cf84de4fa36a4f4b2ea4c8cc80b81d16a0225d7b7",
+      "49041a87de4f43c2d58c49351727f3e121dff3f58d0568eb5fcfc6738a2039b3"
+    ],
+    "ph011": [
+      "6d6fe50f11f2a6a3947fba72141499c95c8fb5cf1abc241a18b30f92de35dd8a",
+      "eb1c09eee0974ef7d99783dcddf3dbef8acf477ed77b1f02b63f741b64a57f26",
+      "c5fd376ae01576e52c57c5466f184a6551857828cb887280c5f580e39cc1b498"
+    ],
+    "ph014": [
+      "54236a12fefac41a06a94c2c201ae63828065e28df4d03206deb4ebba5795111",
+      "e4e786133ddc00094a36b3f8d7e9daa1ff2e8b4457d8886161dd85e632f6913f",
+      "ab462a159b4f4ef43ace1e78e10082e68678d2418c0790e7946d26ba9f6eb1bd"
+    ],
+    "ph015": [
+      "8ce69400d30d8e3579b9baa2c1287b0428c553a8c314e8a90373b9e64e30a59f",
+      "2f3afc2def50be245cbdcf5ec4c3d6155d2f33632e086b3c4cd1c01fede07924",
+      "1f39f67ec223d4a8ed8bd02e46208fcdb5d22680921f1b7dab52d48fdd484ee9"
+    ],
+    "ph016": [
+      "838d60bded43b48ccfba0db72ea501c4abe3ae0890ade25bedbb37bc25e148a8",
+      "e746fa29eba99cc7bc8f0bfedccc8c3841124fcac2dabfd0dea88e7d72766d34",
+      "3a7e95ddbb855c74304c1848204e1d410203009459c0870ae88a554bfc1dcfbc"
+    ],
+    "ph017": [
+      "7e2fba16d92bc8e25c4b75c46b48caafdf0b2aa00ef7f5c4fd8f1097351484bf",
+      "99682b3ed84a845d4f8468de38656f411067a298ebffbb55969d4142e0846290",
+      "ffec431f2929b755b60af0c6e8b40cb009cae76686137354cf1fed880e8eb01c"
+    ],
+    "ph020": [
+      "b8f7322bdb4ed7ebce41ef5460d3be0319c468e4143f62fdd5b40a853cab6d5f",
+      "567c5f33863eb9bb99fdd19aaa9417ca24abac206c56b3716936b00e7e520f10",
+      "b0e73b7197dc4a68bd33ab784aa35380112d2641f345ab0e7b5c57d037f0e0cd"
+    ],
+    "ph021": [
+      "7ad5b4116447fe8ce68f0419f5890139d085cdaee28f1ed292b2bed5f45063c4",
+      "e972bcb05bdac4f78bbbf1618ad83d46e9e4a7833fd992b98563e3d3c393f6e8",
+      "af9db3d15d7f1c073962ce53dcc3f8ee7c8b986cbb1d121d959a26152910c4d3"
+    ],
+    "ph022": [
+      "2fd29a903d1e6a0daed667c48f52ef4bd8e4a147439c17012f1f19fda77e5d39",
+      "d3688d4157a49a064d9731326dfd9114cdeb28ded884740434fbe857e48f26d3",
+      "045f2bf3b8b3270e5d1c4433f467406e2eb3ec51813b9d062e253d0ab30b70fe"
+    ],
+    "ph023": [
+      "7a63bc32813255357a297113692fcf40242680a63dc11d2a1578b526adb0ee2b",
+      "407f0b2d840c842cc1c35dbad2d211b2511f2f9f6313a23113b46315407e8133",
+      "f26921756169a94617058fdf1529d324ba4f52636ee6599fcec24d05b44b258f"
+    ],
+    "ph024": [
+      "dc31f63c2c8e0b4a2d755b027e8a098a7900a2cc252881c7b4b1a64622a8e2ca",
+      "331249065f8d2a7b4fea53a91e52d121455e35f8205e572f2fc42630b3ab1c3a",
+      "adc86600169e378371afdd87439d8acfcb8d0d2b1a4347fbcd40ec683f31185e"
+    ]
+  },
+  "estimator": "abc8a850687a4e50f7f1d29184ed255d19d739f640cd8feb496bea2358254ff8",
+  "tau": 1.0013011472195785,
+  "requirements": "6d355e80eecf8732ddf01cd2cada79aeff08a062e86555b5f38703b1f775d446",
+  "development_result": "578464aeb62cfd3bce79f5015667e4d13141a4e11193f2bb1c46fca3de2b8bea",
+  "binding_order": [
+    "checkpoint_sha256",
+    "fold_selection_manifest_sha256",
+    "terminal_summary_receipt_sha256"
+  ],
+  "phases": [
+    "ph018",
+    "ph019"
+  ],
+  "implementation_commit": "9205ab6",
+  "fold_rule": "Sorted training phase names, core_arrays geometric core ID, default_rng([20261129, phase_number]).integers(20,size=2**22)[core_id]; fold-specific encoder transforms, four full-selection survey covariates.",
+  "sampling": "Per phase: supported active observed TARGETIDs, five development shells; stratified_indices(...,200000,12142+phase_number) then default_rng(20261128+phase_number).choice without replacement for 25000. Retain inverse-selection weights. Freeze both phases' IDs and all 256 posterior draws before truth linkage. Verify identity/eligibility by registered galaxy rules, report exclusions and missing links explicitly; no resampling, no fallback target, never deduplicate by host.",
+  "scoring": "Use 9205ab6 development scorer, unchanged marginal/shell/mean/SBC/TARP gates and R1-R5 per phase. No tau refit. Original R3 point limits binding; bootstrap diagnostic only. TARP first 10000 in fixed selection order, seed 42. Separate plots per phase; show all ranks. Require both phases to pass before promoting. Neither Loa nor blind truth may select settings."
+}
