@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+Loa v2 recovery 62254230, login28 tmux loa_v2_recovery_91386bb. Four interactive desi_g GPU nodes, 16 A100s, four hours maximum. GraphWeb 91386bb; preserve 62234872 inputs and v1. Two supported cores must pass before the 16-way inference; merge/readback and FULL_VAC_COMPLETE.json required in graphweb_desi/catalogs/loa_v2_recovery_62254230. No automatic retry.
+
 Loa v2: 62234872 one CPU node/12h; 62234947[0–15] one A100 each/12h after inputs; 62234966 one CPU node/4h after inference. No retries, no external release. GraphWeb c596041 inputs, c73af58 inference/readback; Illustris a0c0618 model-side snapshot. Scratch graphweb_desi/catalogs/loa_v2_62234872, completion requires FULL_VAC_COMPLETE.json and verified FITS. V1 preserved.
 
 62191061: authorized post-freeze truth and calibration job, four CPU nodes (128 physical cores each), desi/regular, Scratch/CFS read access, four hours maximum, no requeue. Depends afterok on 62190536, itself afterok on 62190393. Source 491de6a. Fail closed unless both phases and both models' 64 shard digests verify; generate native R7 fields, qualify coordinates and identity, join both phases, then paired TARP/SBC readout under $SCRATCH/abacus/p12a_blind_v2_62190393/readout/. Shell syntax / Python compilation passed; access outside the scoring step rejected. Submission is not a result.
