@@ -116,6 +116,15 @@
   ],
   "implementation_commit": "9205ab6",
   "fold_rule": "Sorted training phase names, core_arrays geometric core ID, default_rng([20261129, phase_number]).integers(20,size=2**22)[core_id]; fold-specific encoder transforms, four full-selection survey covariates.",
-  "sampling": "Per phase: supported active observed TARGETIDs, five development shells; stratified_indices(...,200000,12142+phase_number) then default_rng(20261128+phase_number).choice without replacement for 25000. Retain inverse-selection weights. Freeze both phases' IDs and all 256 posterior draws before truth linkage. Verify identity/eligibility by registered galaxy rules, report exclusions and missing links explicitly; no resampling, no fallback target, never deduplicate by host.",
+  "science_shell_edges": [0.01, 0.25, 0.35, 0.45, 0.55],
+  "sampling": "Per phase: supported active observed TARGETIDs, four development shells (left closed, right open); stratified_indices(...,200000,12142+phase_number) then default_rng(20261128+phase_number).choice without replacement for 25000. Retain inverse-selection weights. Freeze both phases' IDs and all 256 posterior draws for both models before truth linkage. Verify identity/eligibility by registered galaxy rules, report exclusions and missing links explicitly; no resampling, no fallback target, never deduplicate by host.",
+  "paired_reference": {
+    "name": "Loa v1 / development current/full",
+    "encoder_sha256": "434391eecb733d082cb7add4ce806fec1ead41e682d55c7d461c64207831736d",
+    "fmpe_seed": 42,
+    "fmpe_sha256": "14b1537cff4182f0ddee33ee3b2cf75a517e08321415aaaa85c18ae0798b7007",
+    "tau": 1.0369067879449858,
+    "protocol": "Full encoder and full transforms. Identical ordered rows, weights, draw count, sampling seeds/shards, truth join and scorer as v2. Report both configurations per phase (including TARP, SBC and R1-R5), and v2 minus v1 differences in marginal rank KS distances and energy score. Reference only; superiority on a metric is not a calibration pass or an alternative promotion gate."
+  },
   "scoring": "Use 9205ab6 development scorer, unchanged marginal/shell/mean/SBC/TARP gates and R1-R5 per phase. No tau refit. Original R3 point limits binding; bootstrap diagnostic only. TARP first 10000 in fixed selection order, seed 42. Separate plots per phase; show all ranks. Require both phases to pass before promoting. Neither Loa nor blind truth may select settings."
 }

@@ -52,7 +52,7 @@ Only epoch 1 has scores from two encoders. No matched full-development R² yet f
 
 ## 4. Next Steps & Active Queue (Two Live Codex Tracks)
 
-1. **Paper 2:** Loa v1 verified. Corrected cos150+fold candidate frozen (aa04174); R3 unchanged, no noise allowance. Prepare and freeze both observation-only prediction sets, score each sealed phase once and report TARP/SBC before deciding on Loa v2.
+1. **Paper 2:** Loa v1 verified. Corrected four-shell confirmation contract: freeze cos150+fold and paired v1 predictions for both phases before accessing truth. Report both models' TARP/SBC separately per phase; v2 promotion gates unchanged.
 2. **Paper 3:** Both real caps have 32 draws. Use the [scientific audit and principal figure](docs/paper3_cfm_scientific_audit_20261128.md) for the astronomy methods paper and workshop. Retain the fixed-snapshot and high-z Loa transfer caveats.
 3. **Observational handoff (`~/GraphWeb_DESI`):** Keep Loa VAC defaults frozen until the new low-z encoder + FMPE passes dev calibration, sealed `ph018/019` check, and golden-mock parity.
 

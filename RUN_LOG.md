@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+Pre-opening amendment: corrected shell labels, paired v1 comparator registered. JSON parse, Python compile, synthetic boundary/mask test (.15 stays in group 0, .45 enters group 3, .55 excluded) and diff checks passed. No blind rows prepared, sealed payloads read, or jobs launched.
+
 aa04174: observation-only blind row preparation compiles. Confirmed signed-off model identities from development records and existence of both mock observation-only catalogue receipts; no sealed truth access or compute submission at freeze.
 
 P12-A development 2×2 (estimator current/cos150 × encoder full/fold deployment): 62176924 failed at prepare (requirements doc missing from frozen src; no draws), relaunched with the doc added to src as the next allocation; four 4-GPU nodes, desi_g/interactive, one-hour cap, no retry. Source 9205ab6 (`workflows/sbi/lowz_fmpe_dev_deployments.{py,sh}`), frozen copy and log in `$SCRATCH/abacus/p12a_dev_deploy_9205ab6/{src,run.log}`. Locked development rows only; no sealed access. Fold assignment rule fixed in source before any draws.

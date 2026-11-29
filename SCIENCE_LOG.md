@@ -1,5 +1,9 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-11-28 — Pre-opening correction and paired v1 reference
+
+Before preparing blind rows or reading sealed data, corrected the five-shell sampling error in aa04174 to the four P12-A training/development shells [0.01,0.25,0.35,0.45,0.55). The erroneous split at 0.15 would change stratified sampling and R3, and place the highest shell outside the four-label coverage gate. Core ownership and the deterministic fold for a given core are unchanged. Register v1 current/full with its original ph006 width as a paired reference on exactly the same rows. Freeze both models' predictions on both phases before truth access. Comparative improvement and satisfying the absolute v2 promotion criteria are separate claims; no threshold change.
+
 ## 2026-11-28 — Corrected P12-A independent confirmation freeze
 
 Before reading either sealed truth set, aa04174 locked cos150 seed 42, 20 fold-encoder bindings, the deterministic per-core rule, ph006 width scale 1.0013011472195785, the sampling procedure and unchanged development gates for ph018/019. R3's shell bootstrap is descriptive only; the original limit remains binding. Both prediction sets must be frozen before either truth join. No calibration result yet.

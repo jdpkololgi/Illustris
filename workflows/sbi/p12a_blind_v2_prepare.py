@@ -20,6 +20,10 @@ def prepare(out):
     require_compute()
     contract=Path(__file__).resolve().parents[2]/'configs/p12a_lowz_blind_v2_freeze.json'
     freeze=read(contract)
+    edges=freeze['science_shell_edges']
+    pairs=read(R/'registry.json')['redshift_contract']['shells']
+    if len(edges)!=5 or list(map(list,zip(edges,edges[1:])))!=pairs:
+        raise ValueError('Frozen blind shells differ from the four P12-A training shells')
     out.mkdir(exist_ok=False,parents=True)
     result={}
     for ph in freeze['phases']:
@@ -30,8 +34,8 @@ def prepare(out):
         rows=fitsio.read(source,columns=['RA','DEC','Z','TARGETID'])
         z=rows['Z'];ids=rows['TARGETID'];assert len(np.unique(ids))==len(ids)
         context=(z>0)&(z<.6)&~((z>=.585)&(z<.595))
-        shell=np.searchsorted([.01,.15,.25,.35,.45,.55],z,side='right')-1
-        active=context&(shell>=0)&(shell<5)
+        shell=np.searchsorted(edges,z,side='right')-1
+        active=context&(shell>=0)&(shell<len(edges)-1)
         xyz=cartesian_points(rows['RA'],rows['DEC'],z); cap=xyz[:,3].astype('i1')
         ar=read(B/'e2e_field_v3/coupled_20260918_v1/observations'/ph/'angular/ANGULAR_COMPLETE.json')
         ap=Path(ar['outputs'][0]['path']);assert ar['phase']==ph and ar['pass'] and sha256(ap)==ar['outputs'][0]['sha256']
@@ -49,6 +53,7 @@ def prepare(out):
         chosen,w,_=stratified_indices(shell[ass['parent_node_id'][pool]],200000,12142+num)
         sub=np.random.default_rng(20261128+num).choice(len(chosen),25000,replace=False)
         ai=pool[chosen[sub]];parent=ass['parent_node_id'][ai];core=ass['core_id'][ai]
+        np.testing.assert_array_equal(np.unique(shell[parent]),np.arange(4))
         assert np.min(core)>=0 and np.max(core)<2**22
         fold=np.random.default_rng([20261129,num]).integers(20,size=2**22)[core]
         sel=read(R/'training_contract_v1/transforms/field/selection_manifest.json')
