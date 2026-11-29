@@ -1,5 +1,9 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-11-29 — Produce Loa v2 with the blind result disclosed
+
+User decision: apply the paired-test v2 configuration unchanged to Loa and retain v1. This does not revise the absolute blind promotion rule: SBC failed both phases, R3 failed ph019, and the post-hoc sparse high-z finding is a warning rather than a recalibration. No fit or model selection on Loa. The Loa fold generator uses the fixed domain key 0x4c4f41 and the same core geometry, seed prefix, fold order and epoch-4 fold-specific transforms as the blind evaluation.
+
 ## 2026-11-29 — [code] Post-readout diagnostic: the ph019 R3 failure is confined to z 0.45–0.55 and shared by v1
 
 | metric | split_type | phase_set | z_range | artifact_id |
