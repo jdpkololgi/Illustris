@@ -1,5 +1,9 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-11-28 — Corrected P12-A independent confirmation freeze
+
+Before reading either sealed truth set, aa04174 locked cos150 seed 42, 20 fold-encoder bindings, the deterministic per-core rule, ph006 width scale 1.0013011472195785, the sampling procedure and unchanged development gates for ph018/019. R3's shell bootstrap is descriptive only; the original limit remains binding. Both prediction sets must be frozen before either truth join. No calibration result yet.
+
 ## 2026-11-28 — [code] Development 2×2: annealed estimator with fold deployment is the candidate; R3 shell failures are within noise
 
 | metric | split_type | phase_set | z_range | artifact_id |
