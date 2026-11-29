@@ -1,5 +1,9 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-11-29 — P12-A v2 Loa catalogue produced
+
+The corrected model was applied to Loa over 0.01 ≤ z < 0.55. Of 7,813,715 rows, 7,749,237 have 256 joint posterior draws; 64,478 are retained without posteriors. All-row FITS readback passed, with draw-derived summaries checked for 2,048 galaxies. The receipt in `$SCRATCH/graphweb_desi/catalogs/loa_v2_recovery_62254230/FULL_VAC_COMPLETE.json` records paired cap/redshift differences from v1. This verifies deployment, not calibration: strict SBC failed on both blind mocks, with a coherent high-redshift offset on ph019.
+
 ## 2026-11-29 — Loa v2 catalogue worker name collision
 
 The quantile loop rebound the encoder-module alias to an array after the first supported core. This invalidated completion of the original v2 inference, not the field inputs, frozen weights or blind readout. GraphWeb 91386bb separates the names and adds a real two-supported-core regression gate. No change to the estimator or calibration claim.

@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+62254230 completed 0:0 in 00:53:55. All 16 shard receipts and final readback present. DESI_LOA_P12A_LOWZ_V2.fits receipt SHA-256: 57da18c72c4b881c64910f84aa474ca71b8af6c3ac3013033835b76ab7080458.
+
 Loa v2 recovery 62254230, login28 tmux loa_v2_recovery_91386bb. Four interactive desi_g GPU nodes, 16 A100s, four hours maximum. GraphWeb 91386bb; preserve 62234872 inputs and v1. Two supported cores must pass before the 16-way inference; merge/readback and FULL_VAC_COMPLETE.json required in graphweb_desi/catalogs/loa_v2_recovery_62254230. No automatic retry.
 
 Loa v2: 62234872 one CPU node/12h; 62234947[0–15] one A100 each/12h after inputs; 62234966 one CPU node/4h after inference. No retries, no external release. GraphWeb c596041 inputs, c73af58 inference/readback; Illustris a0c0618 model-side snapshot. Scratch graphweb_desi/catalogs/loa_v2_62234872, completion requires FULL_VAC_COMPLETE.json and verified FITS. V1 preserved.
