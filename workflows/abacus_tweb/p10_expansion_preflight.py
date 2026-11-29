@@ -73,8 +73,9 @@ def inventory(registry):
 
 
 def adapt(registry, phase, destination):
-    if phase not in registry['phases'] or registry['phases'][phase]['truth_access'] not in ('development','selection'):
-        raise ValueError('Reserved or unregistered phase; no target access')
+    if registry['phases'][phase]['truth_access'] not in ('development','selection'):
+        from p12a_confirmation_access import require
+        require(phase)
     if not (os.environ.get('SLURM_JOB_ID') and os.environ.get('SLURM_STEP_ID') and socket.gethostname().startswith('nid')):
         raise RuntimeError('Density hashing requires an approved compute step')
     if destination.exists():

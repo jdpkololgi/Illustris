@@ -58,7 +58,10 @@ def load_qualification(path,phase,tweb_dir):
     receipt=json.loads(Path(path).read_text())
     if receipt.get('phase_policy'):
         from shared.phase_policy import check_preparation_phase
-        check_preparation_phase(receipt, phase)
+        if phase in ('ph018','ph019') and os.environ.get('P12_PAIRED_CONFIRMATION'):
+            from p12a_confirmation_access import require
+            if Path(tweb_dir)!=require(phase):raise ValueError('Wrong confirmation field')
+        else:check_preparation_phase(receipt, phase)
     elif phase == 'ph001' or phase in {f'ph{i:03d}' for i in range(14,20)}:
         raise ValueError('Reserved phase requires a versioned preparation qualification')
     if receipt.get('completed') is not True or receipt.get('pass_supported_population_gate') is not True:

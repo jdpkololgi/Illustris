@@ -252,7 +252,9 @@ def main() -> int:
         raise TWebBuildError(f"unregistered phase: {args.phase}")
     if (registry["schema_version"] in {"p10-phase-registry-v2", "p10-phase-registry-v3"}
             and registry["phases"][args.phase]["truth_access"] not in {"development", "selection"}):
-        raise TWebBuildError("reserved target generation requires a separate frozen evaluation contract")
+        from p12a_confirmation_access import require
+        if args.output_dir != require(args.phase):
+            raise TWebBuildError("reserved truth must stay in the confirmation run")
     density_default, manifest_default = default_density_paths(registry, args.phase)
     density_path = args.density or density_default
     density_manifest_path = args.density_manifest or manifest_default

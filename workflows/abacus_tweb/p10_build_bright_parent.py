@@ -228,6 +228,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--output", type=Path)
     parser.add_argument("--chunk-size", type=int, default=1_000_000)
     parser.add_argument("--r-limit", type=float, default=DEFAULT_R_LIMIT)
+    parser.add_argument("--post-freeze-parent",action="store_true",help="Build verified SOURCE_ROW metadata only in the paired confirmation directory")
     parser.add_argument(
         "--blind-geometry-only", action="store_true",
         help=("Permit the sealed phase to build only geometry and host-linkage metadata; "
@@ -243,6 +244,12 @@ def main() -> int:
         raise BrightParentError(f"unregistered phase: {args.phase}")
     phase_cfg = registry["phases"][args.phase]
     is_blind = phase_cfg["role"] == "sealed_blind"
+    if args.post_freeze_parent:
+        from p12a_confirmation_access import require
+        if not is_blind or args.output != require(args.phase).parent/'bright_parent.fits':
+            raise BrightParentError("Unexpected confirmation parent destination")
+        # Produce native metadata, not the earlier redacted geometry-only product.
+        is_blind=False
     if is_blind != bool(args.blind_geometry_only):
         raise BrightParentError(
             "sealed ph001 requires --blind-geometry-only; development phases forbid it"

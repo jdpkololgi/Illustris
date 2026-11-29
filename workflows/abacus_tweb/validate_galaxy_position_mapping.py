@@ -131,7 +131,11 @@ def main():
         from p10_phase_assets import load_registry
         registry=load_registry(args.registry)
         allowed=tuple(p for p,c in registry['phases'].items() if c['truth_access'] in ('development','selection'))
-    if any(p not in allowed for p in args.phases): ap.error('Development/selection phases only; reserved targets remain closed')
+    confirmation_fields={}
+    for ph in args.phases:
+        if ph not in allowed:
+            from p12a_confirmation_access import require
+            confirmation_fields[ph]=require(ph)
     if not 1000<=args.samples<=100000: ap.error('Sample count outside bounded budget')
     args.output.mkdir(parents=True,exist_ok=False)
     report=dict(mapping=mapping_definition(),job_id=os.environ['SLURM_JOB_ID'],
@@ -165,6 +169,7 @@ def main():
         field_root=None
         if registry and phase!='ph000':
             field_root=Path(registry['path_templates']['phase_output'].format(phase=phase))/'targets/tweb/backend_optimized_ngrid_2048_rsmooth_7'
+            field_root=confirmation_fields.get(phase,field_root)
         field=Field(phase,field_root)
         info['field_path']=str(field.root)
         info['field_sources']=[source(p) for _,_,p in field.spans]

@@ -4,6 +4,7 @@ import argparse
 import copy
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 import numpy as np
@@ -72,7 +73,11 @@ def main():
     if audit.get('completed') is not True:raise ValueError('Incomplete coordinate audit')
     if audit.get('phase_policy'):
         from shared.phase_policy import check_preparation_phase
-        for ph in audit['phases']: check_preparation_phase(audit, ph)
+        for ph in audit['phases']:
+            if ph in ('ph018','ph019') and os.environ.get('P12_PAIRED_CONFIRMATION'):
+                from p12a_confirmation_access import require
+                require(ph)
+            else:check_preparation_phase(audit, ph)
     elif any(ph in {'ph001',*[f'ph{i:03d}' for i in range(14,20)]} for ph in audit['phases']):
         raise ValueError('Reserved phases remain closed')
     certificate=copy.deepcopy(audit)
