@@ -1,5 +1,30 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-11-30 — Jade ph006 through chronological DA2 fibre assignment
+
+Fresh replay from Piat’s 26,131,030 pre-assignment targets, retaining the faint competitors, checking DR9 imaging at target coordinates, applying the DA2 bright tiles, chronological ledger updates, hardware and sky-map vetoes. Compared on the previous random-supported mask using unweighted surface density. The parent-count result was recovered exactly in both caps in all 54 bins. High-redshift Bright supply survives the replay in both caps. The mid-redshift mock density falls below Loa and lies further below both DR3 catalogues. A global Loa quality draw is only a sensitivity check. One phase cannot establish phase scatter. The same DA2 replay was compared to each observed reference.
+
+| metric | split_type | phase_set | z_range | artifact_id |
+| --- | --- | --- | --- | --- |
+| Assigned mock / Loa, Matterhorn, Nevis counts: 1.286, 1.110, 1.106 | assigned Bright + ZWARN=0, same NSIDE256 mask 410405895931, pooled caps, observed catalogue quality | ph006 vs observed | [0.45,0.55) | [shell counts](docs/figures/jade_ph006_da2_20261130/shells.csv) |
+| Assigned mock / Loa, Matterhorn, Nevis counts: 0.953, 0.807, 0.804 | same selection and mask, pooled caps | ph006 vs observed | [0.20,0.30) | [shell counts](docs/figures/jade_ph006_da2_20261130/shells.csv) |
+
+[Run provenance and selections](docs/figures/jade_ph006_da2_20261130/manifest.json) · [Cap-resolved surface density and ratios](docs/figures/jade_ph006_da2_20261130/nz.png).
+
+## 2026-11-30 — Provenance of the staged mock and multi-phase observed samples
+
+The historical ph000 staging scripts derive from the DESI LSS mock tools. A direct diff against the local desihub/LSS checkout at c3ad180 confirms that the catalogue builder carries true and redshift-space redshifts, halo keys, masses and photometry through the joins. The historical observing recipe also made choices that affect row selection. It used four-pass fibre assignment and a draw from Loa spectroscopic-quality marginals before the magnitude-limited export. The current multi-phase ph006 observation receipt instead identifies the released DA2 Kibo AltMTL full HPmapcut catalogue as its input and records the exact ID/sky/RSD join. The staged recipe alone supplies no measurement of its effect on the radial distribution relative to chronological AltMTL.
+
+Evidence: `workflows/abacus_tweb/secondgen_mocks/ph000/scripts/upstream_mkCat_SecondGen_amtl.py` (FORFA_BRIGHT_TAGALONG), `workflows/abacus_tweb/secondgen_mocks/ph000/scripts/run_path1_fiberassign.sh`, `workflows/abacus_tweb/secondgen_mocks/ph000/scripts/inject_loa_spec_from_zall.py`, and `$SCRATCH/abacus/e2e_field_v3/coupled_20phase_20261027_v1/observations/ph006/OBSERVED_COMPLETE.json`.
+
+## 2026-11-30 — Piat DA2 target-file provenance and phase inputs
+
+The current multi-phase workflow reads pre-generated DESI SecondGen CutSky BGS v0.1 galaxy catalogues and corresponding DA2 Kibo AltMTL observed catalogues. The project computes the tidal field and per-galaxy truth at RA/DEC/Z_COSMO and builds the inference inputs. See `workflows/abacus_tweb/validate_galaxy_position_mapping.py`, `workflows/abacus_tweb/secondgen_mocks/ph000/scripts/run_path1_prepare.sh` and the ph006 `OBSERVED_COMPLETE.json` under `$SCRATCH/abacus/e2e_field_v3/coupled_20phase_20261027_v1/observations/`.
+
+All 25 numbered target tables in `/global/cfs/cdirs/desi/users/jpiat/DA2/mocks/abacus/` are readable. The ph000 and ph006 FITS extensions are named TARGETS and contain RSDZ, TRUEZ, magnitudes, halo IDs, targeting bits and priorities. A forFA file supplies targets to fibre assignment. The four-phase pre-assignment counts and limits are in `docs/figures/cutsky_parent_nz_20261130/fine_bin_checks.csv`. The producer directory `/global/cfs/cdirs/desi/users/jpiat/abacus_mocks/cutsky/z0.200/AbacusSummit_base_c000/` lists combined v0 and v1 cutsky files across ph000–024. Those raw files are unavailable for content verification under the current account. Their mapping to the readable DA2 target files remains unconfirmed.
+
+Filesystem modification dates (Pacific time): the official SecondGen ph000 v0, v0.1 and v1 files date to 2023-10-16, 2024-02-01 and 2024-11-27 respectively. Piat’s separately stored combined producer v1 files date to 2026-06-21 through 2026-06-25 and combined v0 files to 2026-06-29. All 25 DA2 forFA files date to 2026-07-14. The sampled target FITS headers have no DATE or generation history, and stat supplies no file birth time. The exact generator run dates are unverified.
+
 ## 2026-11-30 — [code] Loa v2 environmental quenching at fixed stellar mass: flat in redshift, declining with mass
 
 | metric | split_type | phase_set | z_range | artifact_id |
@@ -1387,6 +1412,16 @@ The observing/catalogue stages give Valeria’s mock a higher count across both 
 | Mean m−M−DM(Z) of r<19.5 galaxies at z≈0.1 / 0.5: v0 −0.116 / +0.283, v0.1 −0.104 / +0.257, v1 −0.268 / −0.023 | same selections; h-scaled DM, Ωm=0.3138 | ph000 | 0.10–0.11, 0.50–0.51 | same json, ke_mean; v1_trace.csv (10 high-z rows) |
 
 The common cubic box is therefore not an independent mock: both Valeria's cutsky (v0) and ours (v0.1) come from the same AbacusSummit BGS HOD chain, and both lose the tail (shape/Loa 0.82/0.79 at 0.35–0.45, 0.59/0.55 at 0.45–0.50). The z=0.2 box alone cannot show an n(z) problem; the deficit is set by the cutsky magnitude mapping. The later CutSky v1 (Nov 2024, z0.200, 74.7M rows, full sky, r≤20.2) agrees with Loa's shape to z≈0.4 and then overshoots by ~25–35%, with ~0.3 mag smaller m−M−DM at z≈0.5. Galaxies of fixed M_r therefore appear brighter at high z. This points to the k+e/LF-evolution model rather than the halo field, but mean m−M−DM mixes k-correction, evolution and colour mix, so the cause is not isolated. v1 has no Y5/fibre-assigned products here. DR choice does not move the result: Matterhorn and Nevis full Bright share Loa's n(z) shape to within ~2% below z=0.53 (flat ×1.17 amplitude on common pixels), so the deficit is a mock property. Nevis 0.2 now has BGS full and nonKP BGS_BRIGHT-20.7 files. Scripts: astra_nz_cutsky_versions_20261130 on scratch, copied to the evidence directory.
+
+## 2026-11-30 — Bright parent supply across the full VAC range and four DA2 targeting phases
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| Pre-assignment r<19.5 count / Loa at high z for v0, v0.1, original archived v0.1 and v1 respectively 0.768, 0.704, 2.204 and 1.881. All ten alternative HOD samples in each active v0 and v0.1 release retain the high-shell deficit. Official v1 surpasses Loa, Matterhorn and Nevis in all 54 pooled bins, with shortages in a few nearby SGC bins. | Unweighted observed-space counts, identical NSIDE256 cap/PHOTSYS pixels from the November transfer screen. Apply the common sky mask to every full parent, with no extra native Y5 flag. | ph000 | [0.45,0.55) and 0.01-wide bins over [0.01,0.55) | docs/figures/cutsky_parent_nz_20261130/shell_counts.csv and fine_bin_checks.csv, mask 410405895931 |
+| The Piat DA2 forFA Bright bit agrees with r<19.5 for every row tested. All four phases supply the pooled Loa count in every fine bin. ph006 supplies all three observed references in every bin of each cap. ph013 falls slightly below pooled DR3 at 0.03≤z<0.04. | Same pixels, native pre-assignment target bits and RSDZ, independently counted per phase | ph000/006/012/013 | [0.01,0.55), bins of 0.01 | same mask and fine_bin_checks.csv |
+| Holi BGS v2 observed / Loa, pooled: 1.081, 1.037, 1.040, 1.032, 1.016 in the five broad shells. In the two bins below 0.03 the ratios are 2.780 and 1.841. | Mock ZWARN0 Bright vs Loa quality25, common pixels intersected with Holi full-target occupancy | Holi mock0 and Loa | [0.01,0.55) | docs/figures/cutsky_parent_nz_20261130/holi_observed.json |
+
+The official v1 cutsky and the accessible Piat DA2 targeting series address the missing high-z supply. Their actual observing-stage transfer and spatial population fidelity remain unvalidated. The DA2 directory lists 25 forFA files. The two overlapping North/South producer files have separate selection provenance. Source inputs and example primary rows are in manifest.json and primary_row_trace.csv alongside the tables.
 
 ## 2026-11-30 — Epoch-matched encoder learning curves
 

@@ -464,4 +464,11 @@ Launcher, per-job logs, lightweight five-minute score reader (tmux encoder-sweep
 ## 2026-11-30 — CutSky v0/v0.1/v1 n(z) diagnostic
 Interactive CPU 62297152 (desi/interactive, 1 h requested, ~25 min used, released). `cutsky_versions_nz.py` + `plot.py` in `$SCRATCH/abacus/astra_nz_cutsky_versions_20261130/` (run.log, versions.json); evidence copied to `docs/figures/astra_bgs_nz_20261130/` (gitignored).
 
+2026-11-30 — CPU 62298151, nid200002, desi shared_interactive, released after the Bright parent census. Scratch /pscratch/sd/d/dkololgi/abacus/cutsky_parents_62298151 holds run.log, supplement.log and development.log. Exported and verified docs/figures/cutsky_parent_nz_20261130. No mock products changed.
+
+2026-11-30 — CPU 62294727, nid200005, desi shared_interactive. Slurm accounting shows COMPLETED, exit 0:0. The matched ASTRA / Loa / DR3 analysis is in `$SCRATCH/abacus/astra_nz_62294727`, with exported evidence in `docs/figures/astra_bgs_nz_20261130/`. The subsequent parent census is recorded under 62298151.
+
+2026-11-30 — Jade ph006 fresh DA2 Bright replay, interactive allocation 62302024 on nid200005, desi, two hours, requested 64 Slurm CPUs on one CPU node. Inputs, step logs and comparison code in `$SCRATCH/abacus/jade_ph006_62302024/`.
+62302024 completed the fresh ph006 replay (10,442 tracked actions, 5,171 tiles), potential assignments, vetoed full catalogue, common-mask comparison and source-row validation. Released using the allocation shell exit. Exported evidence in `docs/figures/jade_ph006_da2_20261130/`.
+
 2026-11-30 — Encoder handoff verified. Pair 62292169 completed 0:0 in 03:41:36. Large-kernel 62292221 and LitePT-S 62292223 resumed in 48-hour batch segments. Window 61872278 and G-PATCH 61685645 were running, with 62292220 and 62292219 dependency-pending.
