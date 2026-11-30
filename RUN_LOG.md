@@ -463,3 +463,5 @@ Launcher, per-job logs, lightweight five-minute score reader (tmux encoder-sweep
 
 ## 2026-11-30 — CutSky v0/v0.1/v1 n(z) diagnostic
 Interactive CPU 62297152 (desi/interactive, 1 h requested, ~25 min used, released). `cutsky_versions_nz.py` + `plot.py` in `$SCRATCH/abacus/astra_nz_cutsky_versions_20261130/` (run.log, versions.json); evidence copied to `docs/figures/astra_bgs_nz_20261130/` (gitignored).
+
+2026-11-30 — Encoder handoff verified. Pair 62292169 completed 0:0 in 03:41:36. Large-kernel 62292221 and LitePT-S 62292223 resumed in 48-hour batch segments. Window 61872278 and G-PATCH 61685645 were running, with 62292220 and 62292219 dependency-pending.

@@ -1,11 +1,13 @@
 # CONTEXT.md — Illustris Live State Dashboard
 
-**Last Modified:** 2026-11-28 (P12-A development 2×2; Loa v1 VAC verified)
+**Last Modified:** 2026-11-30 (encoder development curves)
 **Rule:** Overwrite in place on `save-state` (keep ≤ 8 KB / ~150 lines). Durable science goes in `SCIENCE_LOG.md`; Slurm/tmux/receipt telemetry goes in `RUN_LOG.md`. Pre-2026-11-22 context archived in `docs/log_archive/CONTEXT_2026_pre_nov22.md`.
 
 ---
 
 ## 1. Active Deliverables & Scope
+
+- **Encoder comparison.** U-Net has four validated epochs, window attention three and large-kernel CNN two. LitePT-S and G-PATCH are training toward their first full-development validation. Compare matched learning curves through epoch 4 before interpreting the ranking.
 
 - **Paper 2 (Primary — Per-Galaxy Probabilistic Cosmic Web VAC for DESI DR2 BGS_BRIGHT):**
   - **Core contribution:** Encoder-independent methodology yielding calibrated joint posteriors over the three ordered Gaussian-$R_7$ ($7\ h^{-1}\mathrm{Mpc}$) tidal-tensor eigenvalues ($\lambda_1 \le \lambda_2 \le \lambda_3$, softplus increment parameterisation) and derived T-Web classes ($\lambda_{\mathrm{th}}=0.2$) over **$0.01 \le z < 0.55$**.
@@ -23,6 +25,7 @@
 
 | metric | split_type | phase_set | z_range | artifact_id |
 | --- | --- | --- | --- | --- |
+| Macro λ₁ R², seed 42. Epoch 2: U-Net 0.5092, window 0.4562, large-kernel 0.4165. Epoch 3: U-Net 0.5666, window 0.5381 | Whole-phase development, equal phase and shell weights | ph006/012/013 | [0.01,0.55) | [scorecard](docs/evidence/p12/encoder_sweep_matched_20261129.json) (development_curves_20261130) |
 | 2,195 supported posteriors / 2,210 unique rows; 510 supported below z=0.15 | internal geometry-selected deployment only | Loa SGC/NGC | [0.01,0.55) | GraphWeb docs/evidence/p12a_lowz_pilot_62157045/pilot.json |
 | Empirical CRPS(residual-rank CFM) minus CRPS(coherent CFM) at one cell: −0.000072 / +0.000367 | frozen Paper III held-out spatial follow-up, 16 equal-weight supported regions per phase, 20 matched members | ph018/019 | [0.01,0.55) | 62142570, docs/evidence/paper3_audit_20261128/all_phase_scores.csv |
 | CFM fair CRPS improvement vs matched count baseline: 19.3/23.6/20.7/27.1% (density, ordered tides) | preregistered supported blind cells, both caps | ph018/019 | [0.01,0.55) | `docs/evidence/lowz_cfm_blind_score_table.json` |
@@ -34,7 +37,6 @@
 | CFM draw-zero T-Web agreement: 63.79% | supported registered NGC development cells, single draw | ph006 | [0.01,0.55) | `$SCRATCH/abacus/e2e_field_v3/lowz_cap_draw_61610899/NGC/SCORES.json` |
 | CFM draw-zero T-Web agreement: 66.39% | supported registered SGC development cells, single draw | ph006 | [0.01,0.55) | `$SCRATCH/abacus/e2e_field_v3/lowz_cap_draw_61582948/SGC/SCORES.json` |
 
-Only epoch 1 has scores from two encoders. No matched full-development R² yet for large-kernel CNN, LitePT-S or corrected host-cone G-PATCH. Exclude the historical G-PATCH extension: its input catalogue differs.
 
 
 ---

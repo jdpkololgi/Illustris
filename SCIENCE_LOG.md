@@ -1387,3 +1387,11 @@ The observing/catalogue stages give Valeria’s mock a higher count across both 
 | Mean m−M−DM(Z) of r<19.5 galaxies at z≈0.1 / 0.5: v0 −0.116 / +0.283, v0.1 −0.104 / +0.257, v1 −0.268 / −0.023 | same selections; h-scaled DM, Ωm=0.3138 | ph000 | 0.10–0.11, 0.50–0.51 | same json, ke_mean; v1_trace.csv (10 high-z rows) |
 
 The common cubic box is therefore not an independent mock: both Valeria's cutsky (v0) and ours (v0.1) come from the same AbacusSummit BGS HOD chain, and both lose the tail (shape/Loa 0.82/0.79 at 0.35–0.45, 0.59/0.55 at 0.45–0.50). The z=0.2 box alone cannot show an n(z) problem; the deficit is set by the cutsky magnitude mapping. The later CutSky v1 (Nov 2024, z0.200, 74.7M rows, full sky, r≤20.2) agrees with Loa's shape to z≈0.4 and then overshoots by ~25–35%, with ~0.3 mag smaller m−M−DM at z≈0.5. Galaxies of fixed M_r therefore appear brighter at high z. This points to the k+e/LF-evolution model rather than the halo field, but mean m−M−DM mixes k-correction, evolution and colour mix, so the cause is not isolated. v1 has no Y5/fibre-assigned products here. DR choice does not move the result: Matterhorn and Nevis full Bright share Loa's n(z) shape to within ~2% below z=0.53 (flat ×1.17 amplitude on common pixels), so the deficit is a mock property. Nevis 0.2 now has BGS full and nonKP BGS_BRIGHT-20.7 files. Scripts: astra_nz_cutsky_versions_20261130 on scratch, copied to the evidence directory.
+
+## 2026-11-30 — Epoch-matched encoder learning curves
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| Macro λ₁ R², seed 42. Epoch 2: U-Net 0.5092, window 0.4562, large-kernel 0.4165. Epoch 3: U-Net 0.5666, window 0.5381 | Whole-phase development, equal phase and shell weights | ph006/012/013 | [0.01,0.55) | [scorecard](docs/evidence/p12/encoder_sweep_matched_20261129.json) (development_curves_20261130) |
+
+The window model narrowed its λ₁ gap to the U-Net between epochs 2 and 3. The point encoders have yet to complete their first whole-phase validation. The early low-redshift panel is a separate diagnostic.
