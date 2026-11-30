@@ -1,5 +1,11 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-11-29 — V2 knot misses and CIGALE-only observational cross-check
+
+Among true knots on ph012/013 (25k development rows each, 0.01–0.55, natural weights), 47.35/48.28% are missed by both the encoder threshold and the posterior mode, against 50.64/52.53% total posterior misses. This locates lost recall mainly before FMPE, not the source of global SBC failure. See docs/evidence/p12/v2_development_knot_trace.csv.
+
+On Loa v2, in two disjoint historical Bright selections (0.15–0.20, 0.20–0.30), probability-weighted knot minus void mean observed g−r is +0.0321/+0.0298 mag and quenched fraction is +10.2/+7.1 percentage points, after joint mass/redshift cell matching. Only Zou table fluxes and CG15 fitted mass/SFR; no rest-frame or additional foreground correction. Descriptive only; no new uncertainty intervals or calibration claim. GraphWeb docs/figures/loa_v2_cigale/properties.json.
+
 ## 2026-11-29 — P12-A v2 Loa catalogue produced
 
 The corrected model was applied to Loa over 0.01 ≤ z < 0.55. Of 7,813,715 rows, 7,749,237 have 256 joint posterior draws; 64,478 are retained without posteriors. All-row FITS readback passed, with draw-derived summaries checked for 2,048 galaxies. The receipt in `$SCRATCH/graphweb_desi/catalogs/loa_v2_recovery_62254230/FULL_VAC_COMPLETE.json` records paired cap/redshift differences from v1. This verifies deployment, not calibration: strict SBC failed on both blind mocks, with a coherent high-redshift offset on ph019.

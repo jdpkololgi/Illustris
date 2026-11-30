@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+62260454 (desi/interactive CPU, nid200019) completed and released; both steps 0:0. Scripts 84838da / 1371fd7. Scratch graphweb_desi/outputs/loa_v2_properties_62260454. No GPU, refit or blind access.
+
 62254230 completed 0:0 in 00:53:55. All 16 shard receipts and final readback present. DESI_LOA_P12A_LOWZ_V2.fits receipt SHA-256: 57da18c72c4b881c64910f84aa474ca71b8af6c3ac3013033835b76ab7080458.
 
 Loa v2 recovery 62254230, login28 tmux loa_v2_recovery_91386bb. Four interactive desi_g GPU nodes, 16 A100s, four hours maximum. GraphWeb 91386bb; preserve 62234872 inputs and v1. Two supported cores must pass before the 16-way inference; merge/readback and FULL_VAC_COMPLETE.json required in graphweb_desi/catalogs/loa_v2_recovery_62254230. No automatic retry.
