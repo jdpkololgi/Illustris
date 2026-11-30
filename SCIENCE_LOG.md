@@ -1,5 +1,9 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-11-29 — Extra frozen encoder features contain knot information, but not consistently at the boundary
+
+Full encoder only; identical probes fit on ph006 and tested separately on ph012 and ph013, uniform initial sample of 250,000 rows per phase over 0.01≤z<0.55, restricted to true knots and filaments. In the predicted λ1<0 bin, adding the 32 features to the three predicted eigenvalues raised held-phase ROC AUC from 0.677 to 0.758 (ph012) and 0.696 to 0.767 (ph013). Gains were inconsistent and below 0.01 in magnitude in the two bins spanning 0.15–0.25. This tests conditional ranking in finite-width bins, not probability calibration, fold deployment or performance of a retrained posterior. Evidence: docs/evidence/p12/dev_latent_62261394/dev_latent.csv and dev_latent.png.
+
 ## 2026-11-29 — V2 knot misses and CIGALE-only observational cross-check
 
 Among true knots on ph012/013 (25k development rows each, 0.01–0.55, natural weights), 47.35/48.28% are missed by both the encoder threshold and the posterior mode, against 50.64/52.53% total posterior misses. This locates lost recall mainly before FMPE, not the source of global SBC failure. See docs/evidence/p12/v2_development_knot_trace.csv.
