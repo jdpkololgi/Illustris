@@ -1360,3 +1360,30 @@ The five-encoder comparison adds three grid fits to the same point-model readout
 | Equal-phase λ₁/λ₂/λ₃ R². U-Net 0.4502/0.6214/0.6212, window attention 0.4420/0.6258/0.6274, large-kernel CNN 0.4349/0.6087/0.6089, G-PATCH 0.5082/0.5894/0.5944, LitePT-S 0.3943/0.2489/0.1849 | Seed 42 at update 2,048, lowest shell of the 24-group development diagnostic, 215,334 matched rows | ph006/012/013 | [0.01,0.25) | `docs/evidence/p12/encoder_sweep_matched_20261129.json#five_encoder_panel`, 62266913.0 + 61916473 |
 
 G-PATCH leads on λ₁ in this early low-redshift panel. Window attention has the highest λ₂ and λ₃ point estimates, close to the U-Net. Full-development grid evidence above favors the U-Net at epoch 2.
+
+## 2026-11-30 — The ASTRA ph000 Bright cutsky also underpopulates the high-redshift tail
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| Unweighted Bright counts, both caps. Loa 137,300, our Kibo post-FA 70,603, Valeria v0 pre-FA 103,788 and DA3 AltMTL post-FA 90,777. Matterhorn full 159,079 and Nevis test full 159,567 under Loa's quality cuts. Matterhorn Bright clustering 160,074. | same NSIDE256 cap/PHOTSYS pixels supported by all random maps, observed-space redshift, area 13,978.38 deg² | ph000 and DESI | [0.45,0.55) | docs/figures/astra_bgs_nz_20261130/counts.json, footprint 410405895931 |
+| After normalizing Valeria’s post-FA Bright counts to each observed sample in the reference shell, the mock has 57.8% of the Loa tail, 59.0% of the Matterhorn full tail and 59.0% of the Nevis full tail | same pixels and selections, ratio of high-shell to reference-shell counts | ph000 and DESI | [0.45,0.55) relative to [0.15,0.25) | docs/figures/astra_bgs_nz_20261130/shell_counts.csv |
+
+The cubic box has a Cartesian z coordinate at snapshot redshift 0.200. The radial test uses Valeria’s Y5 redshift-space cutsky and the corresponding post-AltMTL catalogue. Bright membership was recovered by TARGETID from the fibre-assignment input. Its target bit agreed with R_MAG_APP < 19.5 for every input row. The Bright count already falls short before assignment. This one-phase count comparison leaves the origin of the population difference open. The evidence directory includes the n(z) figure and ten-row primary-catalogue traces for the box, cutsky and assigned galaxies.
+
+## 2026-11-30 — Why the two ph000 Bright tails differ
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| Valeria v0 / project v0.1 raw Bright count ratio 0.985 in the reference shell and 1.091 in the tail. Final count ratio 1.178 and 1.286 respectively. Post/pre count retention, Valeria versus project, 84.5% versus 70.7% in the reference shell and 87.5% versus 74.3% in the tail. | observed redshift, unweighted, identical common cap/PHOTSYS pixels, raw IN_Y5 and r<19.5, corresponding final Bright catalogues | ph000 | [0.15,0.25) and [0.45,0.55) | docs/figures/astra_bgs_nz_20261130/shell_counts.csv, mask 410405895931 |
+
+The observing/catalogue stages give Valeria’s mock a higher count across both shells. The additional relative advantage towards high redshift comes from the parent version. A bounded primary-catalogue match on central galaxies at identical FILE_NUM, HALO_INDEX, RA and DEC confirms that apparent magnitudes can move across 19.5 in either direction at fixed cosmological redshift. Five examples from each direction are in docs/figures/astra_bgs_nz_20261130/parent_version_trace.csv. Their selection illustrates crossings and does not estimate their prevalence. The split between targeting masks, tile history, fibre assignment and final selection is unresolved for ph000.
+
+## 2026-11-30 — [code] Valeria's common box is the official BGS v0 mock; CutSky v1 overshoots the Loa tail
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| `vtorresg/astra-mocks-kp/data/cubicbox/BGS_box_ph000.fits` equals `SecondGenMocks/AbacusSummit/CubicBox/BGS/v0/z0.200/.../BGS_box_ph000.fits`: 232,249,800 rows, same 12 columns, 2,002 random rows and a 200k contiguous block bit-identical; only header differs (SRCDIR = the v0 path) | whole box | ph000 | snapshot z=0.200 | this entry (fitsio row comparison) |
+| Bright tail fraction N[0.45,0.55)/N[0.15,0.25): CutSky v0 0.0275, v0.1 0.0248, v1 0.0623 vs Loa 0.0494 → 0.557 / 0.502 / 1.263 of Loa; Matterhorn full 0.0483 (0.979 of Loa) | pre-FA raw cutsky, observed Z, R_MAG_APP<19.5; v0/v0.1 IN_Y5!=0, v1 whole table (full sky, no footprint flags); DESI on the common-pixel mask 410405895931. Shape ratio only — footprints differ | ph000 and DESI | [0.45,0.55) relative to [0.15,0.25) | docs/figures/astra_bgs_nz_20261130/cutsky_versions.json (sha 978d9796bf5e), nz_shape_versions.png |
+| Mean m−M−DM(Z) of r<19.5 galaxies at z≈0.1 / 0.5: v0 −0.116 / +0.283, v0.1 −0.104 / +0.257, v1 −0.268 / −0.023 | same selections; h-scaled DM, Ωm=0.3138 | ph000 | 0.10–0.11, 0.50–0.51 | same json, ke_mean; v1_trace.csv (10 high-z rows) |
+
+The common cubic box is therefore not an independent mock: both Valeria's cutsky (v0) and ours (v0.1) come from the same AbacusSummit BGS HOD chain, and both lose the tail (shape/Loa 0.82/0.79 at 0.35–0.45, 0.59/0.55 at 0.45–0.50). The z=0.2 box alone cannot show an n(z) problem; the deficit is set by the cutsky magnitude mapping. The later CutSky v1 (Nov 2024, z0.200, 74.7M rows, full sky, r≤20.2) agrees with Loa's shape to z≈0.4 and then overshoots by ~25–35%, with ~0.3 mag smaller m−M−DM at z≈0.5. Galaxies of fixed M_r therefore appear brighter at high z. This points to the k+e/LF-evolution model rather than the halo field, but mean m−M−DM mixes k-correction, evolution and colour mix, so the cause is not isolated. v1 has no Y5/fibre-assigned products here. DR choice does not move the result: Matterhorn and Nevis full Bright share Loa's n(z) shape to within ~2% below z=0.53 (flat ×1.17 amplitude on common pixels), so the deficit is a mock property. Nevis 0.2 now has BGS full and nonKP BGS_BRIGHT-20.7 files. Scripts: astra_nz_cutsky_versions_20261130 on scratch, copied to the evidence directory.

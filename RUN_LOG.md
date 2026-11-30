@@ -435,3 +435,31 @@ Active Perlmutter queue at initialization (`squeue --me`, 2026-11-22 05:51 PST):
 - `61685645` (`gpatch-l`, PD/Priority): Corrected low-z host-cone G-PATCH first 24h segment.
 - `61646846_[92-95]` (`cfm-cap-`, PD): Final 4 tasks of 32-draw NGC CFM array (SGC array `61646847` complete).
 - `61647276` (`cfm-cali`, PD/Dependency): Dependent 192-receipt CFM calibration scorer (`CALIBRATION.json` + 6 map panels).
+
+## 2026-11-29 — Encoder sweep holds released
+
+At user request, released the existing G-PATCH job 61685645 (24h), LitePT-S
+job 61860649 (6h), and window-attention continuation 61872278 (24h). Each
+requests one shared A100 on desi_g. After release, Slurm reported all three
+PENDING with positive priority 67679 and zero elapsed runtime.
+
+## 2026-11-29 — Twelve-hour encoder comparison
+
+Requested 62266770, one node / four A100s / 128 logical CPUs on desi_g/interactive, two-hour cap, 600-second queue limit, release on launcher exit. Stage and step logs: `/pscratch/sd/d/dkololgi/abacus/encoder_12h_20261129_zfd3U9`. Three concurrent grid fits to the existing seed-42 2,048-update point-model diagnostic plus one-vs-four synchronous G-PATCH timing. Existing production jobs have separate output roots.
+
+62266770 was released after 141 seconds (four A100s, 0.157 allocated A100-hours). Slurm step .0 inherited all node memory; the submitted one-GPU steps serialized. A single four-task step was staged in `encoder_12h_20261129_zfd3U9/launch2.sh`. Automatic command approval rejected the proposed 1h55 replacement. No scaling measurement was obtained in this allocation.
+
+User approved replacement 62266913, one four-A100 node on desi_g/interactive for 45 minutes maximum. Step .0 allocated 128 logical CPUs and four A100s for four ranks. Same Scratch output root, launch2.sh and launcher.sha256.
+
+62266913.0 completed 0:0 in 355 seconds. All three fresh grid score files and the five-model SCORECARD.json passed row identity checks. The separate timing step 62266913.1 failed at the first NCCL barrier (invalid device ordinal); the allocation released at 370 seconds.
+
+## 2026-11-30 — Four-epoch encoder sweep continuation
+
+Approved 1,200 additional A100-hours. 62292169 is the four-hour desi_g/shared_interactive pair (two A100s, 64 logical CPUs, tmux encoder-sweep-pair on login36). Verified large-kernel resumed past step 521613 and LitePT-S past 54159. G-PATCH 61685645 and window 61872278 were already running. U-Net has all four validated epochs.
+
+First batch segments: 62292219 G-PATCH after 61685645; 62292220 window after 61872278; 62292221 large-kernel and 62292223 LitePT-S after 62292169. Each is desi_g/shared, one A100, 32 logical CPUs, at most 48 hours. Only a verified forward-moving budget-stop checkpoint submits another segment. Terminal checks require all four epochs, 1,385,456 updates. Per-arm batch ceilings G-PATCH 768h, window 48h, large-kernel 80h, LitePT-S 288h; including the interactive pair the new requests are bounded by 1,192 A100-hours. No failure retries in the batch wrapper. Pinned trainer checkouts are reused.
+
+Launcher, per-job logs, lightweight five-minute score reader (tmux encoder-sweep-scores on login36), learning_curves.json and eventual FINAL_SCORECARD.json: `$SCRATCH/abacus/encoder_sweep_relaunch_3gdqrdyf/` (batch logs: `$SCRATCH/abacus/encoder-cont-JOBID.log`). The final reader requires five terminal records and matched epoch-4 scores.
+
+## 2026-11-30 — CutSky v0/v0.1/v1 n(z) diagnostic
+Interactive CPU 62297152 (desi/interactive, 1 h requested, ~25 min used, released). `cutsky_versions_nz.py` + `plot.py` in `$SCRATCH/abacus/astra_nz_cutsky_versions_20261130/` (run.log, versions.json); evidence copied to `docs/figures/astra_bgs_nz_20261130/` (gitignored).
