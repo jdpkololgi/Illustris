@@ -1,5 +1,14 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-11-30 — [code] Loa v2 environmental quenching at fixed stellar mass: flat in redshift, declining with mass
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| Knot−void quenched-fraction excess (log sSFR<−11, P(class)-weighted, 0.05-dex matching inside each slice, adjacent Δz=0.02 bins where the slice is complete, 48-region jackknife): log M★ 9.5–10: 20.6–22.8 pp (z<0.09); 10.5–10.75: 11–16 pp (z<0.19); 10.75–11: 9–12 pp (0.03–0.23); 11–11.25: 4–9 pp (0.03–0.31); 11.25–11.5: 1.5–8.4 pp, rising with z (0.05–0.39) | Loa v2 × Zou CIGALE CG15 | Loa DR2 BGS_BRIGHT | [0.01,0.39) by slice | GraphWeb dbc9e3b `docs/figures/loa_v2_ssfr_v2/SSFR_ENV_V2.json` |
+| Knot−void excess pooled above each Δz=0.05 bin's mass limit, raw vs mass-matched: 20.8→18.3 (0.01–0.05), 15.0→12.8 (0.10–0.15), 10.1→8.1 (0.20–0.25), 8.5→7.3 (0.30–0.35) pp; knot−void mean log M★ difference 0.03–0.07 dex | same | same | [0.01,0.55) | same |
+
+Within a fixed mass slice the knot excess is roughly constant with redshift (the 11.25–11.5 slice rises and is not interpreted), and it falls steeply with mass. The decline in the earlier excess-vs-z curve (2b28405) is therefore the rising completeness floor selecting more massive galaxies, not evolution. Mass matching removes 1–2.5 pp of the raw contrast at low z, where quenched fraction rises steeply with mass. Plots now use adjacent bins only. Descriptive; P-weighted contrasts are attenuated.
+
 ## 2026-11-29 — [code] Loa v2: quenched fraction rises void→wall→filament→knot at fixed mass in every narrow redshift bin
 
 | metric | split_type | phase_set | z_range | artifact_id |
@@ -1333,3 +1342,21 @@ completion allocation; the new allowance admits no sixth allocation.
 
 ---
 *Entries from 2026-10-30 and earlier (20,900+ lines) are archived verbatim in `docs/log_archive/SCIENCE_LOG_2026_pre_nov.md`.*
+
+## 2026-11-29 — Matched encoder sweep readout from saved development products
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| Epoch 1, seed 42, macro λ₁ R². P12-A U-Net 0.4351, window attention 0.3814, large-kernel CNN 0.3164 | Whole-phase development, equal phase/shell weighting | ph006/012/013 | [0.01,0.55) | `docs/evidence/p12/encoder_sweep_matched_20261129.json`, epoch1_grid + epoch1_reference_lambda1 |
+| Epoch 2, seed 42, macro R² for λ₁/λ₂/λ₃. P12-A U-Net 0.5092/0.5677/0.5779, window 0.4562/0.5368/0.5405 | Whole-phase development, equal phase/shell weighting | ph006/012/013 | [0.01,0.55) | Same file, epoch2_grid |
+| After 2,048 updates, seed 42, equal-phase mean λ₁/λ₂/λ₃ R². Host-cone G-PATCH 0.5082/0.5894/0.5944, LitePT-S 0.3943/0.2489/0.1849 | Lowest shell of registered 24-group development diagnostic, identical parent rows per phase, 215,334 rows | ph006/012/013 | [0.01,0.25) | Same file, point_panel |
+
+The point-model diagnostic covers deliberately selected development groups and has a different sampling and optimization budget from the full-phase results. Each comparison used existing validation outputs. The scorecard records scorer, row or assignment bindings and checkpoint provenance.
+
+The five-encoder comparison adds three grid fits to the same point-model readout. All five seed-42 checkpoints reached update 2,048 using the same epoch ordering. Grid inference reproduced each phase’s frozen parent-ID digest.
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| Equal-phase λ₁/λ₂/λ₃ R². U-Net 0.4502/0.6214/0.6212, window attention 0.4420/0.6258/0.6274, large-kernel CNN 0.4349/0.6087/0.6089, G-PATCH 0.5082/0.5894/0.5944, LitePT-S 0.3943/0.2489/0.1849 | Seed 42 at update 2,048, lowest shell of the 24-group development diagnostic, 215,334 matched rows | ph006/012/013 | [0.01,0.25) | `docs/evidence/p12/encoder_sweep_matched_20261129.json#five_encoder_panel`, 62266913.0 + 61916473 |
+
+G-PATCH leads on λ₁ in this early low-redshift panel. Window attention has the highest λ₂ and λ₃ point estimates, close to the U-Net. Full-development grid evidence above favors the U-Net at epoch 2.
