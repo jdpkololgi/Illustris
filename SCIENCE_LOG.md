@@ -1,5 +1,14 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-11-29 — [code] Weaker, tilted Loa v2 colour–mass bimodality is a sample/colour-frame effect, not the environment model
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| Median observed g−r of CIGALE-quiescent galaxies (log sSFR<−11): 0.81 at z=0.02, 1.25 at 0.20, 1.54 at 0.30, 1.85 at 0.50; median log M★ 8.5 → 11.35 over the same range. Quiescent red-sequence slope d(g−r)/dlog M★ (10.3–11.5) in the plotted slices 0.01–0.15/0.15–0.25/0.25–0.35/0.35–0.45: 0.05/0.14/0.27/0.43 | Loa v2 × Zou CIGALE CG15 join, supported rows, observed (not k-corrected) g−r | Loa DR2 BGS_BRIGHT | [0.01,0.55) | `$SCRATCH/graphweb_desi/outputs/loa_v2_colour_diag/COLOUR_DIAG.json`, `colour_diag.png` |
+| Old-slide sample reproduced with P12-A v2 probabilities (0.01≤z<0.05, log M★≥9, linear scale): clear bimodality, flat red sequence at g−r≈0.8–0.9; P-weighted red fraction (g−r>0.75) void/wall/filament/knot 0.33/0.40/0.49/0.55 | same join | Loa | [0.01,0.05) | same |
+
+The legacy GAT slide used a nearby mass-complete sample where observed and rest-frame colours nearly coincide. The Loa v2 panels combine wide redshift slices in a flux-limited sample with observed-frame colours: the red sequence moves ~1 mag redder from z≈0 to 0.5, and within a slice heavier galaxies sit at higher z, so the ridge smears and tilts more steeply in each higher slice. Log colour scaling further flattens the peaks. Astra's same-galaxy comparison at 0.01≤z<0.06 (`loa_v2_cigale_62261394/gat_pair.png`) already showed P12-A v2 and the GAT giving nearly the same colour distributions by environment. Use rest-frame colour or CIGALE sSFR, narrow redshift bins or volume-limited samples, and linear density scales for environment comparisons. Diagnostic only; catalogue unchanged.
+
 ## 2026-11-29 — [code] Blind knot→filament confusion is the expected behaviour of calibrated knot probabilities, not a pipeline fault
 
 | metric | split_type | phase_set | z_range | artifact_id |
