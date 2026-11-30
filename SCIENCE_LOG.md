@@ -1,5 +1,14 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-11-29 — [code] Loa v2: quenched fraction rises void→wall→filament→knot at fixed mass in every narrow redshift bin
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| Mass-matched quenched-fraction excess over void (log sSFR<−11, CIGALE CG15, P(class)-weighted, each Δz=0.02 bin above its own 95% mass limit; 48-region jackknife): knot 15–18 pp at 0.04≤z<0.12, falling to 7.6–8.5 pp at 0.24–0.42; filament 9.6–11.5 → 5.2–5.7 pp; wall 3.3–4.7 → 2.3–3.0 pp. All positive in every bin with ≥3,000 rows | Loa v2 × Zou CIGALE join, 7,276,160 usable supported rows | Loa DR2 BGS_BRIGHT | [0.01,0.49) | GraphWeb `docs/figures/loa_v2_ssfr/SSFR_ENV.json` (GraphWeb 4851d9a) |
+| At fixed log M★≈10.9: knot−void 0.12 (0.09–0.11), 0.10 (0.15–0.17), 0.11 (0.21–0.23) | same | same | narrow bins | same |
+
+Pozzetti-style limits (r<19.5 extinction-corrected, faintest 20%, 95th percentile) agree with the historical z≥0.15 limits to ≤0.03 dex. The decline of the mass-matched excess with redshift mostly reflects the rising mass floor (quenched fractions near saturation at log M★≳11.3); at fixed mass the knot excess is roughly constant. P(class) weighting attenuates contrasts because knot probabilities are diffuse (blind knot recall ~0.5), so these are conservative. Descriptive; no catalogue change; P-weighted sums are not hierarchical population estimates.
+
 ## 2026-11-29 — [code] Weaker, tilted Loa v2 colour–mass bimodality is a sample/colour-frame effect, not the environment model
 
 | metric | split_type | phase_set | z_range | artifact_id |
