@@ -1,0 +1,95 @@
+"""Small tensor checks only; these are not training or calibration evidence."""
+import os
+os.environ.setdefault('GRAPHWEB_CFM_DATA_CONFIG','configs/e2e_coupled_data_lowz_20261029.json')
+import unittest
+import copy
+import tempfile
+from pathlib import Path
+import torch
+from torch import nn
+from workflows.sbi.cfm_sampling_model_v2 import (
+    View, packed, depth_gain, training_targets, Stage, stage_canvas)
+from workflows.sbi.e2e_vdm_context_models import block_mean, replicate, decode_density
+from workflows.sbi.e2e_global_canvas import Geometry
+from workflows.sbi.cfm_sampling_train_v2 import train_step,save_checkpoint
+
+
+class Velocity(nn.Module):
+    def __init__(self):
+        super().__init__();self.weight=nn.Parameter(torch.tensor(.1))
+    def schedule(self,t):return t
+    def forward(self,z,t,condition):return z*self.weight
+
+
+class TinyStage(Stage):
+    """Exercise the production loss/canvas without allocating production U-Nets."""
+    def __init__(self):
+        nn.Module.__init__(self);self.stage='coarse';self.flow=Velocity()
+        self.location=nn.Conv3d(2,1,1);self.register_buffer('depth_ref',torch.tensor(2.))
+    def parts(self,local,wide,coarse_log=None):
+        if coarse_log is not None:raise ValueError('matter conditioning')
+        return packed(wide),self.location(wide.structural),depth_gain(wide.depth,self.depth_ref)
+
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        torch.set_num_threads(1);torch.manual_seed(17)
+        self.x=torch.cat([torch.randn(1,1,4,4,4),torch.ones(1,1,4,4,4)],1)
+        self.v=View(self.x,torch.ones(1,1,4,4,4))
+
+    def test_redaction_and_depth(self):
+        deep=View(self.x,self.v.depth*100)
+        self.assertTrue(torch.equal(packed(self.v),packed(deep)))
+        self.assertEqual(torch.count_nonzero(packed(self.v)[:,2:]),0)
+        m=TinyStage();_,a,g=m.parts(self.v,self.v);_,b,h=m.parts(deep,deep)
+        self.assertTrue(torch.equal(a,b));self.assertTrue((g>h).all())
+        # Explicit depth does change physical-space mean after exponentiation.
+        noise=torch.stack([-torch.ones_like(a),torch.ones_like(a)])
+        self.assertFalse(torch.allclose((a+g*noise).exp().mean(0),(b+h*noise).exp().mean(0)))
+
+    def test_target_roundtrip(self):
+        rho=torch.randn(1,1,8,8,8,dtype=torch.float64).exp()
+        mass=block_mean(rho);logmass,u=training_targets(rho,mass)
+        gain=replicate(depth_gain(mass,2.));loc=u*.3
+        residual=(u-loc)/gain
+        out=decode_density(logmass.exp(),loc+gain*residual)
+        torch.testing.assert_close(out,rho,rtol=1e-12,atol=1e-12)
+        torch.testing.assert_close(block_mean(out),mass,rtol=1e-12,atol=1e-12)
+
+    def test_training_gradients(self):
+        m=TinyStage();loss=m.objective(self.v,self.v,torch.randn_like(self.v.depth),
+                                     noise=torch.ones_like(self.v.depth),t=torch.tensor([.4]))
+        loss.backward()
+        self.assertTrue(torch.isfinite(loss))
+        for p in m.parameters():
+            self.assertIsNotNone(p.grad);self.assertTrue(torch.isfinite(p.grad).all())
+        m.eval()
+        with self.assertRaises(ValueError):m.objective(self.v,self.v,self.v.depth)
+
+    def test_shared_overlap(self):
+        m=TinyStage().eval();noise=torch.randn_like(self.v.depth)
+        one=Geometry(((0,0,0),),(4,4,4),(0,0,0),(4,4,4))
+        two=Geometry(((0,0,0),(0,0,0)),one.shape,one.origin,one.window)
+        a,_=stage_canvas(m,[(self.v,self.v)],noise,one,nfe=4)
+        b,w=stage_canvas(m,[(self.v,self.v)]*2,noise,two,nfe=4)
+        torch.testing.assert_close(a,b);self.assertTrue((w==2).all())
+
+    def test_update_ema_and_exclusive_checkpoint(self):
+        m=TinyStage();ema=copy.deepcopy(m).eval().requires_grad_(False)
+        opt=torch.optim.AdamW(m.parameters(),lr=.001)
+        before=m.flow.weight.detach().clone()
+        loss=train_step(m,ema,opt,(self.v,self.v,self.v.depth,self.v.depth),
+                        noise=torch.ones_like(self.v.depth),t=torch.tensor([.4]))
+        self.assertGreater(loss,0);self.assertFalse(torch.equal(before,m.flow.weight))
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'new.pt';binding={'model_schema':'cfm-sampling-model-v2'}
+            save_checkpoint(p,m,ema,opt,1,binding)
+            with self.assertRaises(FileExistsError):save_checkpoint(p,m,ema,opt,1,binding)
+
+    def test_reject_invalid(self):
+        with self.assertRaises(ValueError):depth_gain(-self.v.depth,2.)
+        with self.assertRaises(ValueError):packed(View(self.x*float('nan'),self.v.depth))
+        with self.assertRaises(ValueError):training_targets(-self.v.depth,self.v.depth)
+
+
+if __name__=='__main__':unittest.main()

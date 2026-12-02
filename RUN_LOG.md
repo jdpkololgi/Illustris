@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+2026-12-02 CFM step-1 recovery: isolated model/training-interface implementation and nine lightweight tests passed in cosmic_env (3.345 seconds, one CPU thread). Command: `env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /pscratch/sd/d/dkololgi/conda/envs/cosmic_env/bin/python -m unittest discover -s tests -p 'test_cfm_sampling*.py'`. Covers synthetic response/views, redacted channels, depth perturbation including nonlinear physical mean, positive mass-preserving roundtrip, gradients, shared overlap, EMA update and refusal to overwrite checkpoints. Tiny test doubles exercise the loss/canvas, not full production U-Net forward/backward. No Slurm action. Real-data materializer/depth reference and production smoke remain outstanding. Repository-wide graph refresh deferred to approved compute; no graph freshness claim.
+
 62260454 (desi/interactive CPU, nid200019) completed and released; both steps 0:0. Scripts 84838da / 1371fd7. Scratch graphweb_desi/outputs/loa_v2_properties_62260454. No GPU, refit or blind access.
 
 62254230 completed 0:0 in 00:53:55. All 16 shard receipts and final readback present. DESI_LOA_P12A_LOWZ_V2.fits receipt SHA-256: 57da18c72c4b881c64910f84aa474ca71b8af6c3ac3013033835b76ab7080458.

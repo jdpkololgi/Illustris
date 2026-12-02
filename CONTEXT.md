@@ -7,9 +7,9 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 
 ## 1. Active Deliverables & Scope
 
-- **Survey sampling.** P12-A and the coherent CFM expose observed counts to their encoders. Selection-induced bias is unmeasured. P12-A is the staged comparator. Jointly trained P12-B is the intended final per-galaxy model. Test both and the CFM on paired views. [CFM plan](docs/handoff_cfm_sampling_20261202.txt) · [P12 plan](docs/handoff_p12_sampling_20261202.txt).
+- **Survey sampling.** Test P12-A (staged), P12-B (joint final candidate), and CFM on paired sampling views. Count-induced bias is unmeasured. [CFM plan](docs/handoff_cfm_sampling_20261202.txt) · [P12 plan](docs/handoff_p12_sampling_20261202.txt).
 
-- **Encoder comparison.** U-Net has four validated epochs, window attention three and large-kernel CNN two. LitePT-S and G-PATCH are training toward their first full-development validation. Compare matched learning curves through epoch 4 before interpreting the ranking.
+- **Encoder comparison.** Compare matched development learning curves through epoch 4; see the scorecard below. Preserve active encoder jobs.
 
 - **Current focus — BGS mock selection.** Our phase galaxies come from DESI's pre-generated AbacusSummit SecondGen BGS CutSky v0.1. The observed training inputs come from the corresponding DA2 Kibo AltMTL products. We construct the matter T-Web labels at each galaxy’s real-space position and build the model inputs. The current Bright parent is already undersupplied at high redshift. A fresh chronological DA2 replay of Jade Piat’s ph006 targets retains a high-redshift Bright excess and undershoots the observed mid-redshift population. See the [parent inventory](docs/figures/cutsky_parent_nz_20261130/manifest.json).
 - **Paper 2 — per-galaxy VAC for DR2 Loa BGS_BRIGHT.** The corrected v2 catalogue was produced and checked. Strict simulation-based calibration failed on both blind phases, and the shell-mean bias gate R3 failed on ph019. Retain v1 and disclose the high-redshift limitation with v2. The latest Loa quenching analysis finds a mass-dependent environmental contrast at fixed stellar mass. Details are in `SCIENCE_LOG.md`.
@@ -49,7 +49,7 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 
 1. **Mock selection.** ph006 has completed the Loa-era imaging, tile, AltMTL and HPmapcut comparison. Its radial selection still needs validation across phases and a redshift-dependent spectroscopic success model. Piat’s directory contains readable `forFA0.fits` through `forFA24.fits` with true and redshift-space positions, apparent magnitudes, halo IDs and target bits. The target files have July 14, 2026 modification dates. The private raw cutskies and the official single-file v1 release have distinct provenance. A producer record linking each target file to a raw revision remains outstanding.
 2. **Loa/Paper 2.** Use the completed v2 product with its blind calibration limitations and the Abacus training prior documented. A future mock change needs new validation of the galaxy selection, positions, truth links and posterior transfer.
-3. **Paper 3.** Frozen Loa: 32 draws/cap. [Audit](docs/paper3_cfm_scientific_audit_20261128.md). [Sampling challenger](docs/cfm_sampling_challenger_v1.md): paired CPU input pilot awaits approval.
+3. **Paper 3.** Frozen Loa: 32 draws/cap. [Audit](docs/paper3_cfm_scientific_audit_20261128.md). [Sampling challenger](docs/cfm_sampling_challenger_v1.md): v2 log-residual model/training interface implemented; nine lightweight tests pass. Step 1 not complete: real-data materialization, training-only depth binding and production smoke pending. No training/Slurm launched. Paired CPU input pilot awaits resource approval.
 
 ## Pending Ideas
 

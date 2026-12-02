@@ -1,5 +1,9 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-12-02 — CFM challenger log-residual parameterization (code only)
+
+The proposed positive physical-space convex residual mixture can exclude valid positive targets when its structural location is positive and its gain is below one. Before any scientific fitting, versioned the implementation as an affine **log-residual** CFM: contrast/validity-only structural and flow branches, explicit expected depth restricted to a bounded residual gain, natural log coarse targets and block-centred log fine targets. Positive block-softmax decoding retains coarse mass; no baseline checkpoints, normalizer, release or jobs changed. Physical means can change after nonlinear decoding even with identical structural location; restriction of direct count inputs is not proof of sampling invariance. Shared residual canvases give a single output per covered cell, not a demonstrated joint posterior. [Implementation](workflows/sbi/cfm_sampling_model_v2.py), [training interface](workflows/sbi/cfm_sampling_train_v2.py), [updated protocol](docs/cfm_sampling_challenger_v1.md). Real-data preparation and allocated smoke checks remain pending. No retraining or robustness result.
+
 ## 2026-12-02 — CFM within-parent sampling experiment registered before scoring
 
 Freeze the parent window centres as well as masks and scoring cells: the production cap sampler otherwise derives windows in part from occupied galaxy tiles, so thinning could alter the modelled volume. Distinguish an input-response intervention from posterior bias; test nonlinear physical means, widths and retention of structure. [Protocol, gates and route](docs/cfm_sampling_challenger_v1.md); [shared P12/CFM view recipe](configs/shared_sampling_views_20261202_v1.json). Synthetic checks only; no measured robustness, training, or promotion.
