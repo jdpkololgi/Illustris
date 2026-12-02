@@ -3,6 +3,7 @@ import os
 os.environ.setdefault('GRAPHWEB_CFM_DATA_CONFIG','configs/e2e_coupled_data_lowz_20261029.json')
 import unittest
 import copy
+import json
 import tempfile
 from pathlib import Path
 import torch
@@ -11,7 +12,7 @@ from workflows.sbi.cfm_sampling_model_v2 import (
     View, packed, depth_gain, training_targets, Stage, stage_canvas)
 from workflows.sbi.e2e_vdm_context_models import block_mean, replicate, decode_density
 from workflows.sbi.e2e_global_canvas import Geometry
-from workflows.sbi.cfm_sampling_train_v2 import train_step,save_checkpoint
+from workflows.sbi.cfm_sampling_train_v2 import train_step,save_checkpoint,validated_receipt,fit_depth_reference,sha256
 
 
 class Velocity(nn.Module):
@@ -102,6 +103,42 @@ class Tests(unittest.TestCase):
         self.assertEqual(float(summed[-1,-1,-1]),12.)
         geometry=Aggregated(raw,average=True)[(slice(0,3),slice(0,2),slice(0,2))]
         np.testing.assert_array_equal(summed/64,geometry)
+
+    def test_reference_rejects_development_and_empty_panel(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)
+            (p/'dev.json').write_text(json.dumps(dict(schema='cfm-sampling-training-v2',phase='ph006')))
+            with self.assertRaises(PermissionError):validated_receipt(p/'dev.json')
+            (p/'gate.json').write_text(json.dumps(dict(passed=True)))
+            (p/'panel.json').write_text(json.dumps(dict(samples=[])))
+            with self.assertRaises(ValueError):
+                fit_depth_reference([],p/'ref.json',p/'gate.json',p/'panel.json')
+            self.assertFalse((p/'ref.json').exists())
+
+    def test_reference_full_panel_observations_only(self):
+        import numpy as np
+        phases=json.loads(Path('configs/shared_phase_policy_20261027.json').read_text())['training']
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);paths=[];samples=[]
+            for phase in phases:
+                for cap,depth in [('NGC',2.),('SGC',4.)]:
+                    stem=phase+'_'+cap;payload=p/(stem+'.npz')
+                    # No truth keys exist: fitting must read observations only.
+                    np.savez(payload,local_depth=np.full((1,2,2,2),depth),
+                             wide_depth=np.full((1,2,2,2),2*depth),
+                             local_structure=np.ones((2,2,2,2)),wide_structure=np.ones((2,2,2,2)))
+                    r=dict(schema='cfm-sampling-training-v2',phase=phase,cap=cap,pair_id=stem,view_bit=0,
+                           selection_omitted_phase=phase,selection_fit_phases=[s for s in phases if s!=phase],
+                           payload=dict(path=str(payload),sha256=sha256(payload)))
+                    r.update({k:'0'*64 for k in ('view_manifest_sha256','window_sha256','selection_sha256','target_sha256')})
+                    receipt=p/(stem+'.json');receipt.write_text(json.dumps(r));paths.append(receipt)
+                    samples.append(dict(phase=phase,cap=cap,pair_id=stem))
+            (p/'gate.json').write_text(json.dumps(dict(passed=True)))
+            (p/'panel.json').write_text(json.dumps(dict(samples=samples)))
+            result=fit_depth_reference(paths,p/'reference.json',p/'gate.json',p/'panel.json')
+            self.assertEqual(result['reference'],dict(coarse=6.,fine=3.))
+            with self.assertRaises(ValueError):
+                fit_depth_reference(paths[:-1],p/'bad.json',p/'gate.json',p/'panel.json')
 
 
 if __name__=='__main__':unittest.main()
