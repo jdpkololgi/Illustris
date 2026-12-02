@@ -1,0 +1,36 @@
+{
+  "scope": "implementation gates only; not convergence, calibration, or sampling robustness",
+  "loader": {
+    "job": "62433423",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "source_commit": "4c2daaa",
+    "receipt": "/pscratch/sd/d/dkololgi/abacus/p12_sampling_checks_v1/62433423/COMPLETE.json",
+    "receipt_sha256": "7399be6d30d09e898bbeb5bd7cfd7a64f778842c582750f323001e7c310a38c6",
+    "phases": ["ph000", "ph006"],
+    "caps": ["SGC", "NGC"],
+    "cores_per_phase_cap": 1,
+    "views": 10,
+    "records": 76,
+    "pass": true
+  },
+  "gpu": {
+    "job": "62433580",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "source_commit": "9015723",
+    "receipt": "/pscratch/sd/d/dkololgi/abacus/p12_sampling_gpu_checks_v1/62433580/COMPLETE.json",
+    "patch_sha256": "c8217649688d26379e843a93dddb2ed58ce9d60728ec4666ad8849dc1727c55a",
+    "joint_encoder_changed": true,
+    "frozen_encoder_changed": false,
+    "joint_exact_restart": true,
+    "frozen_exact_restart": true,
+    "max_cuda_allocated_bytes": 5033220608,
+    "pilot_only": true
+  },
+  "staged_oof": {
+    "wiring": "export, leakage-checked assembly, posterior fit and resume",
+    "verification": "synthetic fixtures, including exact CPU fit/resume",
+    "production_fit_complete": false
+  }
+}

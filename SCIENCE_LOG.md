@@ -1,5 +1,11 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-12-02 — P12 sampling real-data loader and full-network smoke gates passed
+
+The real-data gate reproduced parent CIC counts and retained identical TARGETIDs, truth, shell labels, weights, point positions and support across ten views on one populated core per cap of ph000 (omit_ph000 contract) and ph006 (full contract). All 76 parent/known/stale-response records completed. This checks both contract routes and geometry, not all-phase/all-shell scientific performance. Shared CFM tracer memberships were reused rather than regenerated.
+
+The full-size two-channel U-Net and posterior completed a bounded GPU check on the saved ph000 NGC patch. Joint updates changed encoder weights; frozen-control updates left them unchanged. For both arms, restarting the saved optimizer/model state reproduced uninterrupted weights exactly after the second update. Maximum allocated CUDA tensor memory was 5,033,220,608 bytes for this patch, not a worst-case campaign bound. [Receipts](docs/evidence/p12/sampling_step1_checks_20261202.json). No production fit, calibration result or sampling-robustness claim. Staged OOF/posterior wiring has synthetic assembly/fit/restart evidence, not newly trained 20-fold encoders.
+
 ## 2026-12-02 — Staged sampling-robust P12-A posterior wiring
 
 Implemented [OOF export, assembly and posterior fit](workflows/sbi/p12_sampling_oof_v1.py). Exports require the checkpoint and training-only transforms from the encoder omitting the exported phase. Production assembly requires all 20 training phases and all ten paired views; partial assemblies are marked pilot-only. Views must preserve identical TARGETIDs within each core; duplicate rows and in-sample summaries fail closed. The staged posterior consumes physical ordered-coordinate predictions (renormalized with training OOF statistics), with depth confined to residual scale. Independently trained latent coordinate systems are not pooled. P12-B remains the separate latent-conditioned joint arm.

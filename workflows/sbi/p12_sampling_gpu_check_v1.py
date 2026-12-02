@@ -58,7 +58,7 @@ def main():
             loss=(flow.loss(truth,h,loc,depth,reference)*weight).sum()/weight.sum()
             if not torch.isfinite(loss):raise ValueError('nonfinite loss')
             loss.backward();opt.step()
-            return float(loss)
+            return float(loss.detach())
         enc,flow,opt=make();step(enc,flow,opt,0)
         path=a.output/(mode+'_interrupted.pt')
         save(dict(encoder=enc.state_dict(),posterior=flow.state_dict(),optimizer=opt.state_dict(),cursor=1),path)
