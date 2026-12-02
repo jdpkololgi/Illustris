@@ -53,6 +53,18 @@ def voxels(xyz, features, cell=1.):
                 feat=mean(features),offset=np.array([len(occupied)],np.int64)), inverse
 
 
+class PatchBatchNorm1d(nn.BatchNorm1d):
+    """Use the current spatial patch at inference, as during single-patch training."""
+
+    def forward(self, features):
+        if self.training or features.shape[0] < 2:
+            # A singleton pooled voxel has no within-patch variance.
+            return super().forward(features)
+        return nn.functional.batch_norm(
+            features, None, None, self.weight, self.bias, True, 0.0, self.eps
+        )
+
+
 class LitePTRegressor(nn.Module):
     def __init__(self, src, *, deterministic_attention=False):
         super().__init__()
@@ -73,6 +85,16 @@ class LitePTRegressor(nn.Module):
             model.flash_attn = SimpleNamespace(flash_attn_varlen_qkvpacked_func=
                 partial(flash_attn.flash_attn_varlen_qkvpacked_func, deterministic=True))
         self.backbone=model.LitePT(in_channels=3,shuffle_orders=False)
+        # Preserve checkpoint keys and the upstream training behavior. At inference
+        # only occupied voxels in this patch contribute to its normalization.
+        for name, layer in list(self.backbone.named_modules()):
+            if isinstance(layer, nn.BatchNorm1d):
+                norm = PatchBatchNorm1d(
+                    layer.num_features, eps=layer.eps, momentum=layer.momentum,
+                    affine=layer.affine, track_running_stats=layer.track_running_stats,
+                )
+                norm.load_state_dict(layer.state_dict())
+                self.backbone.set_submodule(name, norm)
         self.head=nn.Sequential(nn.Linear(72,128),nn.SiLU(),nn.Linear(128,128),
                                 nn.SiLU(),nn.Linear(128,3))
 

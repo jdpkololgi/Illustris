@@ -1430,3 +1430,13 @@ The official v1 cutsky and the accessible Piat DA2 targeting series address the 
 | Macro λ₁ R², seed 42. Epoch 2: U-Net 0.5092, window 0.4562, large-kernel 0.4165. Epoch 3: U-Net 0.5666, window 0.5381 | Whole-phase development, equal phase and shell weights | ph006/012/013 | [0.01,0.55) | [scorecard](docs/evidence/p12/encoder_sweep_matched_20261129.json) (development_curves_20261130) |
 
 The window model narrowed its λ₁ gap to the U-Net between epochs 2 and 3. The point encoders have yet to complete their first whole-phase validation. The early low-redshift panel is a separate diagnostic.
+
+## 2026-12-02 — LitePT-S inference normalization
+
+The epoch-1 seed-42 checkpoint trained one patch at a time. Switching its 13 backbone BatchNorm layers from running moments to current-patch moments recovered predictive signal with weights held fixed. The implementation matched the isolated intervention exactly on a disjoint set of development patches with the forward RNG paired per core. Singleton layers retain their stored moments. Training and checkpoint keys are preserved.
+
+| metric | split_type | phase_set | z_range | artifact_id |
+| --- | --- | --- | --- | --- |
+| Macro physical R² (λ₁, λ₂, λ₃), equal shell and phase weights. Running moments (−0.1061, −0.0642, −0.0418), patch moments (0.2105, 0.2759, 0.2567) | Paired disjoint development confirmation sample, 192,563 galaxies | ph006/012/013 | [0.01,0.55) | [litept_patch_normalization_20261202, confirmation](docs/evidence/p12/litept_patch_normalization_20261202.json) |
+
+Full-development scoring and convergence remain open. The pinned training job uses the original evaluation rule, including for best-checkpoint selection.
