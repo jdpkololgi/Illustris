@@ -91,5 +91,17 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):packed(View(self.x*float('nan'),self.v.depth))
         with self.assertRaises(ValueError):training_targets(-self.v.depth,self.v.depth)
 
+    def test_wide_mass_aggregation_at_edge(self):
+        import numpy as np
+        from workflows.sbi.cfm_sampling_smoke_v2 import Aggregated
+        raw=np.ones((9,8,7),dtype='f4')
+        coarse=Aggregated(raw)
+        self.assertEqual(coarse.shape,(3,2,2))
+        summed=coarse[(slice(0,3),slice(0,2),slice(0,2))]
+        self.assertEqual(float(summed.sum()),float(raw.sum()))
+        self.assertEqual(float(summed[-1,-1,-1]),12.)
+        geometry=Aggregated(raw,average=True)[(slice(0,3),slice(0,2),slice(0,2))]
+        np.testing.assert_array_equal(summed/64,geometry)
+
 
 if __name__=='__main__':unittest.main()
