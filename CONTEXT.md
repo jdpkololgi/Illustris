@@ -1,6 +1,6 @@
 # CONTEXT.md — Illustris Live State Dashboard
 
-**Last Modified:** 2026-12-02 (survey sampling robustness and challenger handoffs).
+**Last Modified:** 2026-12-02 (sampling challenger implementations; P12 real-data checks pending).
 Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational receipts are in `RUN_LOG.md`.
 
 ---
@@ -11,7 +11,7 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 
 - **Encoder comparison.** Compare matched development learning curves through epoch 4; see the scorecard below. Preserve active encoder jobs.
 
-- **Current focus — BGS mock selection.** Our phase galaxies come from DESI's pre-generated AbacusSummit SecondGen BGS CutSky v0.1. The observed training inputs come from the corresponding DA2 Kibo AltMTL products. We construct the matter T-Web labels at each galaxy’s real-space position and build the model inputs. The current Bright parent is already undersupplied at high redshift. A fresh chronological DA2 replay of Jade Piat’s ph006 targets retains a high-redshift Bright excess and undershoots the observed mid-redshift population. See the [parent inventory](docs/figures/cutsky_parent_nz_20261130/manifest.json).
+- **BGS mock selection.** Inputs: AbacusSummit SecondGen BGS CutSky v0.1 / DA2 Kibo AltMTL; truth at each galaxy's real-space position. Bright parent undersupplies high z; Jade ph006 DA2 replay has a high-z excess and mid-z deficit. [Inventory](docs/figures/cutsky_parent_nz_20261130/manifest.json).
 - **Paper 2 — per-galaxy VAC for DR2 Loa BGS_BRIGHT.** The corrected v2 catalogue was produced and checked. Strict simulation-based calibration failed on both blind phases, and the shell-mean bias gate R3 failed on ph019. Retain v1 and disclose the high-redshift limitation with v2. The latest Loa quenching analysis finds a mass-dependent environmental contrast at fixed stellar mass. Details are in `SCIENCE_LOG.md`.
 - **Paper 3 (Separate / Experimental — Coherent 3D Field-Level Posterior via CFM):**
   - **Sampler claim:** Overlapping windows update one coarse and one conditional fine canvas per cap. Same-cell agreement is enforced, not a calibration result. Joint draws retain short-range filament association lost by independent resampling; held-out results do not show consistent superiority to a matched spatial rank template. See the [sampler interpretation](SCIENCE_LOG.md#2026-11-28--paper-iii-what-the-shared-canvas-sampler-guarantees).
@@ -47,8 +47,9 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 
 ## 4. Next steps and blockers
 
-1. **Mock selection.** ph006 has completed the Loa-era imaging, tile, AltMTL and HPmapcut comparison. Its radial selection still needs validation across phases and a redshift-dependent spectroscopic success model. Piat’s directory contains readable `forFA0.fits` through `forFA24.fits` with true and redshift-space positions, apparent magnitudes, halo IDs and target bits. The target files have July 14, 2026 modification dates. The private raw cutskies and the official single-file v1 release have distinct provenance. A producer record linking each target file to a raw revision remains outstanding.
+1. **Mock selection.** ph006 Loa-era imaging/tile/AltMTL/HPmapcut comparison complete. Multiphase radial selection and spectroscopic success remain. Piat `forFA0.fits`–`forFA24.fits` are readable; private raw cutskies and official single-file v1 have distinct provenance. Producer links from targets to raw revisions remain outstanding.
 2. **Loa/Paper 2.** Use the completed v2 product with its blind calibration limitations and the Abacus training prior documented. A future mock change needs new validation of the galaxy selection, positions, truth links and posterior transfer.
+   **P12 step 1:** Separate contrast/support loader, supervised encoder and joint/frozen posterior trainer implemented in `workflows/sbi/p12_sampling_{loader,model,train}_v1.py`; four scoring shells retained. Seven synthetic tests pass, including actual small U-Net gradient/weight updates. Not training-ready: real-catalogue CIC replay, efficient patch materialization, staged OOF posterior/export wiring and preregistered scoring remain. No new Slurm submission or training; frozen releases untouched.
 3. **Paper 3.** Frozen Loa: 32 draws/cap. [Audit](docs/paper3_cfm_scientific_audit_20261128.md). [Sampling challenger](docs/cfm_sampling_challenger_v1.md): v2 log-residual model/training interface implemented; nine lightweight tests pass. Step 1 not complete: real-data materialization, training-only depth binding and production smoke pending. No training/Slurm launched. Paired CPU input pilot awaits resource approval.
 
 ## Pending Ideas
