@@ -1,5 +1,9 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-12-02 — CFM sampling-challenger implementation passes real-input engineering gate
+
+Paired parent/thinned input replay passed on ph000/ph006 in both caps, including parent native-count parity and development expected-count parity; ph000 uses selection excluding ph000. Full-sized ph000 boundary inputs were separately prepared with OOF response in each cap. The actual coarse velocity and fine endpoint networks each completed a gradient/optimizer/EMA update, followed by an observation-conditioned sampled coarse-to-fine draw. Both returned finite positive density and passed the decoder's float64 coarse-mass closure guard. These are **one-update, NFE=2 engineering checks**, not trained or calibrated posteriors, and they do not establish sampling robustness. Depth references were provisional ph000-patch medians; full-panel production preparation and the final training-only reference remain outstanding. No baseline, exterior or tidal operator changed. Evidence: `/pscratch/sd/d/dkololgi/abacus/cfm_sampling_step1_v2/62433125/SMOKE_COMPLETE.json`; paired replay receipts under `/pscratch/sd/d/dkololgi/abacus/sampling_views_v1/62433125/`. Code snapshot bb96ec9; subsequent 96ff002 adds the complete-panel, observation-only depth-reference fitter and tests but was not used by the smoke run.
+
 ## 2026-12-02 — P12 sampling real-data loader and full-network smoke gates passed
 
 The real-data gate reproduced parent CIC counts and retained identical TARGETIDs, truth, shell labels, weights, point positions and support across ten views on one populated core per cap of ph000 (omit_ph000 contract) and ph006 (full contract). All 76 parent/known/stale-response records completed. This checks both contract routes and geometry, not all-phase/all-shell scientific performance. Shared CFM tracer memberships were reused rather than regenerated.
