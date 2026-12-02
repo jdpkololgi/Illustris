@@ -1,5 +1,9 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-12-02 — CFM within-parent sampling experiment registered before scoring
+
+Freeze the parent window centres as well as masks and scoring cells: the production cap sampler otherwise derives windows in part from occupied galaxy tiles, so thinning could alter the modelled volume. Distinguish an input-response intervention from posterior bias; test nonlinear physical means, widths and retention of structure. [Protocol, gates and route](docs/cfm_sampling_challenger_v1.md); [shared P12/CFM view recipe](configs/shared_sampling_views_20261202_v1.json). Synthetic checks only; no measured robustness, training, or promotion.
+
 ## 2026-12-02 — Survey abundance in the P12 and coherent CFM inference paths
 
 The frozen P12-A voxel encoder reads deposited counts, exposure and a log count-to-expectation ratio. The Paper 3 coherent CFM local and wide inputs both carry observed and expected counts and a contrast channel. Wide pooling sums count mass. Log compression preserves abundance information. A coarse density shift can propagate into fine draws through coarse-mass conservation. The audit establishes architectural access to abundance. Its contribution to posterior bias remains unmeasured. The P12-B representation pilot uses a U-Net encoder; bind the intended second per-galaxy checkpoint before interpreting that track. See [P12 prediction](workflows/sbi/p12a_blind_v2_predict.py), [contrast](workflows/abacus_tweb/p12a_matched_field_adapter.py), [P12-B pilot](configs/p12b_unet_representation_v1.json), [CFM conditions](workflows/sbi/e2e_coupled_condition_products.py) and [CFM release](configs/lowz_cfm_confirmation_release_v1.json).

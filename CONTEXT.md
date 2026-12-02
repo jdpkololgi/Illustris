@@ -49,7 +49,7 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 
 1. **Mock selection.** ph006 has completed the Loa-era imaging, tile, AltMTL and HPmapcut comparison. Its radial selection still needs validation across phases and a redshift-dependent spectroscopic success model. Piat’s directory contains readable `forFA0.fits` through `forFA24.fits` with true and redshift-space positions, apparent magnitudes, halo IDs and target bits. The target files have July 14, 2026 modification dates. The private raw cutskies and the official single-file v1 release have distinct provenance. A producer record linking each target file to a raw revision remains outstanding.
 2. **Loa/Paper 2.** Use the completed v2 product with its blind calibration limitations and the Abacus training prior documented. A future mock change needs new validation of the galaxy selection, positions, truth links and posterior transfer.
-3. **Paper 3.** Both real caps have 32 draws. Use the [scientific audit and principal figure](docs/paper3_cfm_scientific_audit_20261128.md) for the astronomy paper and workshop.
+3. **Paper 3.** Frozen Loa: 32 draws/cap. [Audit](docs/paper3_cfm_scientific_audit_20261128.md). [Sampling challenger](docs/cfm_sampling_challenger_v1.md): paired CPU input pilot awaits approval.
 
 ## Pending Ideas
 

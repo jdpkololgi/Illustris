@@ -1,0 +1,13 @@
+{
+  "schema": "shared-sampling-views-20261202-v1",
+  "consumers": ["P12-A","P12-B","Paper-3-CFM"],
+  "phase_policy": "configs/shared_phase_policy_20261027.json",
+  "shell_edges": [0.01,0.15,0.25,0.35,0.45,0.55],
+  "seeds": [27183,27184,27185],
+  "profiles": ["parent","uniform","radial_low","radial_high"],
+  "identity": "TARGETID within parent, phase and cap; source-point random support before quotas",
+  "sampling": "Fixed-size uniform sampling without replacement inside each science shell. Start at floor(Nshell/2); transfer at most floor(min(Nlo,Nhi)/4) between mirrored shell pairs with opposite signs in the two radial views. All three thinned profiles have identical total N. Context-only rows survive unchanged. Within seed share the same uniform permutation inside each shell.",
+  "queries": "Intersection of retained science TARGETIDs across all registered inference views and seeds; canonical ascending IDs. Fields use the fixed parent registration, not a cut on retained counts.",
+  "arms": ["matched","stale_parent_expectation"],
+  "transfer_reference": "Loa; Jade ph006 is a distinct parent, gated on identity, coordinates and truth alignment"
+}
