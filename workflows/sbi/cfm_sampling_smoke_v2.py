@@ -25,16 +25,17 @@ from workflows.sbi.build_cfm_matched_response import lowz,coord
 
 class Expected:
     """CIC expectation in bounded slabs, including the true cap-edge mask."""
-    def __init__(self,grid,angular,cap,plan,selection):
+    def __init__(self,grid,angular,cap,plan,selection,rates=None):
         self.shape=tuple(grid['shape']);self.grid=grid
         self.args=angular,cap,plan,selection
+        self.rates=np.ones(5) if rates is None else np.asarray(rates)
     def __getitem__(self,sl):
         start=np.array([s.start for s in sl]);shape=np.array([s.stop-s.start for s in sl])
         result=np.empty(shape,dtype='f4');cell=self.grid['cell_mpc_h']
         for i in range(0,shape[0],4):
             size=shape.copy();size[0]=min(4,shape[0]-i)
             origin=np.asarray(self.grid['origin_mpc_h'])+(start+[i,0,0])*cell
-            result[i:i+size[0]]=expected_project(origin,size,cell,*self.args,np.ones(5))
+            result[i:i+size[0]]=expected_project(origin,size,cell,*self.args,self.rates)
         return result
 
 
@@ -52,10 +53,16 @@ class Aggregated:
         return out
 
 
-def inputs(row,raw,angular,plan,selection):
+def inputs(row,raw,angular,plan,selection,*,counts=None,rates=None):
     mid=np.asarray(row['center'])+[16,0,0]
     native={k:raw[k] for k in ('counts','support_random')}
-    native['expected_counts_random']=Expected(row['grid'],angular,row['cap'],plan,selection)
+    if (counts is None)!=(rates is None):
+        raise ValueError('Thinned counts and shell retention probabilities must be supplied together')
+    if counts is not None:
+        if tuple(counts.shape)!=tuple(raw['counts'].shape):
+            raise ValueError('Thinned counts must use the parent lattice')
+        native['counts']=counts
+    native['expected_counts_random']=Expected(row['grid'],angular,row['cap'],plan,selection,rates)
     wide={k:Aggregated(v,k=='support_random') for k,v in native.items()}
     return read_view(native,mid,'fine'),read_view(wide,mid,'coarse'),mid
 
