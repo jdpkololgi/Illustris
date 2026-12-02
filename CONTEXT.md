@@ -1,11 +1,13 @@
 # CONTEXT.md — Illustris Live State Dashboard
 
-**Last Modified:** 2026-11-30 (Jade ph006 DA2 replay, Loa v2 handoff and encoder development curves).
+**Last Modified:** 2026-12-02 (survey sampling robustness and challenger handoffs).
 Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational receipts are in `RUN_LOG.md`.
 
 ---
 
 ## 1. Active Deliverables & Scope
+
+- **Survey sampling.** P12-A and the coherent CFM expose observed counts to their encoders. Selection-induced bias is unmeasured. P12-A is the staged comparator. Jointly trained P12-B is the intended final per-galaxy model. Test both and the CFM on paired views. [CFM plan](docs/handoff_cfm_sampling_20261202.txt) · [P12 plan](docs/handoff_p12_sampling_20261202.txt).
 
 - **Encoder comparison.** U-Net has four validated epochs, window attention three and large-kernel CNN two. LitePT-S and G-PATCH are training toward their first full-development validation. Compare matched learning curves through epoch 4 before interpreting the ranking.
 
