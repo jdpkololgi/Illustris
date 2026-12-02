@@ -3,7 +3,7 @@ import copy
 import unittest
 import numpy as np
 import torch
-from workflows.sbi.p12_sampling_loader_v1 import structural, radial_density, SHELLS
+from workflows.sbi.p12_sampling_loader_v1 import structural, radial_density, SHELLS, parent_rows
 from workflows.sbi.p12_sampling_model_v1 import Encoder, Posterior, ordered_theta, eigenvalues
 
 
@@ -15,6 +15,11 @@ class SamplingTests(unittest.TestCase):
     def test_four_scoring_shells(self):
         self.assertEqual(SHELLS, (.01,.25,.35,.45,.55))
         np.testing.assert_array_equal(np.searchsorted(SHELLS,[.01,.15,.25,.35,.45,.549],'right')-1,[0,0,1,2,3,3])
+
+    def test_parent_identity_join(self):
+        np.testing.assert_array_equal(parent_rows([20,10,30],[10,30]),[1,2])
+        with self.assertRaises(ValueError):parent_rows([20,10,30],[11])
+        with self.assertRaises(ValueError):parent_rows([20,10,10],[10])
 
     def test_uniform_response_and_stale_arm(self):
         rng=np.random.default_rng(4)

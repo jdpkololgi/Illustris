@@ -17,6 +17,17 @@ ROOT = Path(__file__).resolve().parents[2]
 READ = lambda p: json.loads(Path(p).read_text())
 SHELLS = (.01,.25,.35,.45,.55)
 
+def parent_rows(parent_ids,view_ids):
+    """Identity join, never assume that two independently built catalogues share row order."""
+    parent_ids=np.asarray(parent_ids);view_ids=np.asarray(view_ids)
+    order=np.argsort(parent_ids);ordered=parent_ids[order]
+    if len(ordered)==0 or np.any(ordered[1:]==ordered[:-1]):
+        raise ValueError('nonunique/empty P12 parent IDs')
+    j=np.searchsorted(ordered,view_ids)
+    if np.any(j>=len(ordered)) or not np.array_equal(ordered[j],view_ids):
+        raise ValueError('shared tracer missing from P12 parent')
+    return order[j]
+
 def checked(path, digest):
     with Path(path).open('rb') as f:
         if hashlib.file_digest(f,'sha256').hexdigest()!=digest:
@@ -70,7 +81,7 @@ class ViewCap:
             raise ValueError('wrong view receipt')
         checked(CONFIG,receipt['recipe_sha256'])
         with np.load(checked(path.with_suffix('.npz'),receipt['payload_sha256'])) as v:
-            ids,ii=v['TARGETID'],v['parent_row']
+            ids=v['TARGETID']
             self.bits=v['membership_bits'];self.common=v['common_query']
         self.probs=np.array(receipt['probabilities'])
         if self.probs.shape!=(4,5) or np.any((self.probs<0)|(self.probs>1)):
@@ -79,7 +90,7 @@ class ViewCap:
             raise ValueError('common queries must be nonempty, sorted and unique')
         root=loader.root/'phases'/phase
         self.ids=np.load(root/'parent_targetid.npy',mmap_mode='r')
-        if not np.array_equal(self.ids[ii],ids):raise ValueError('shared and P12 parent row mismatch')
+        ii=parent_rows(self.ids,ids)
         self.truth=loader.targets_by_parent(phase)
         self.z=np.load(root/'parent_redshift.npy',mmap_mode='r')
         assignment=loader.phase_records[phase]['inputs']

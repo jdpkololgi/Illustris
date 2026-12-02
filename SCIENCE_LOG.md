@@ -1,5 +1,11 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-12-02 — Staged sampling-robust P12-A posterior wiring
+
+Implemented [OOF export, assembly and posterior fit](workflows/sbi/p12_sampling_oof_v1.py). Exports require the checkpoint and training-only transforms from the encoder omitting the exported phase. Production assembly requires all 20 training phases and all ten paired views; partial assemblies are marked pilot-only. Views must preserve identical TARGETIDs within each core; duplicate rows and in-sample summaries fail closed. The staged posterior consumes physical ordered-coordinate predictions (renormalized with training OOF statistics), with depth confined to residual scale. Independently trained latent coordinate systems are not pooled. P12-B remains the separate latent-conditioned joint arm.
+
+The shared-view/P12 loader now joins tracer identities by TARGETID instead of assuming common catalogue row order. A bounded real-data gate is prepared for both caps of ph000 under omit_ph000 and ph006 under the full contract. Eleven synthetic tests pass, including real small U-Net gradient flow, staged assembly/fit and exact CPU resumed weights. Actual-catalogue replay, GPU checks, convergence and calibration remain unverified. No new scientific scores or released-model changes.
+
 ## 2026-12-02 — P12 sampling challenger implementation checkpoint (not a trained model)
 
 Added separately versioned [configuration](configs/p12_sampling_challengers_v1.json), [loader](workflows/sbi/p12_sampling_loader_v1.py), [model](workflows/sbi/p12_sampling_model_v1.py) and [training entry point](workflows/sbi/p12_sampling_train_v1.py). The new entry point resolves the hash-bound corrected full/omitted-phase contracts rather than using the historical P12-B pilot's hardcoded phases. Scoring retains four shells `[.01,.25,.35,.45,.55]`; the shared CFM/P12 thinning strata are a separate selection-operation definition, not a fifth validation shell. Targets remain ordered-softplus coordinates of per-galaxy real-space R7 tides.
