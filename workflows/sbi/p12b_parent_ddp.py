@@ -52,17 +52,29 @@ class Joint(torch.nn.Module):
         return self.flow.loss(theta,features,location,depth,reference)
 
 
-def fit(loader, parent, output, rank, world, deadline):
+class Supervised(torch.nn.Module):
+    def __init__(self, config):
+        super().__init__()
+        self.encoder = Encoder(config['unet_base'],config['latent_dimensions'])
+
+    def forward(self,x,points,theta,depth,reference):
+        _,location = self.encoder(x,points)
+        return (location-theta).square().mean(-1)
+
+
+def fit(loader, parent, output, rank, world, deadline, supervised=False):
     config = READ(CONFIG)
     binding = dict(source=sha(Path(__file__)),config=sha(CONFIG),world=world,
                    contract=sha(loader.root/'TRAINING_LOADER_READY.json'),
                    selection=sha(loader.root/'transforms/field/selection_manifest.json'),
                    seed=42, view='unmodified_parent')
     path = output/'checkpoint.pt'
+    if supervised:
+        binding['objective'] = 'p12a_supervised'
     state = torch.load(path,map_location='cpu',weights_only=False) if path.exists() else None
     # The first four-GPU segment used the identical update rule without an epoch cap.
     legacy = dict(binding, world=4, source='50243f8e6c37d2979bc3e4a1d76f496aaa70c559dbf5ab076c31ea65f02d5c92')
-    if world==16 and state is None:
+    if world==16 and state is None and not supervised:
         raise ValueError('16-rank continuation requires an existing checkpoint')
     if state and state['binding'] not in (binding, legacy):
         raise ValueError('resume binding mismatch')
@@ -86,10 +98,12 @@ def fit(loader, parent, output, rank, world, deadline):
         raise ValueError('invalid training transform')
     mean,std = (torch.tensor(v,device='cuda') for v in (mean,std))
     torch.manual_seed(42)
-    model = DistributedDataParallel(Joint(config).cuda(),device_ids=[torch.cuda.current_device()])
-    optimizer = torch.optim.AdamW([dict(params=model.module.encoder.parameters(),lr=config['encoder_learning_rate']),
-                                   dict(params=model.module.flow.parameters(),lr=config['posterior_learning_rate'])],
-                                  weight_decay=.0001)
+    network = Supervised(config) if supervised else Joint(config)
+    model = DistributedDataParallel(network.cuda(),device_ids=[torch.cuda.current_device()])
+    groups = [dict(params=network.encoder.parameters(),lr=config['encoder_learning_rate'])]
+    if not supervised:
+        groups.append(dict(params=network.flow.parameters(),lr=config['posterior_learning_rate']))
+    optimizer = torch.optim.AdamW(groups,weight_decay=.0001)
     cursor = 0
     if state:
         model.module.load_state_dict(state['model'])
@@ -134,6 +148,8 @@ def fit(loader, parent, output, rank, world, deadline):
             if rank==0:
                 save(dict(binding=binding,model=model.module.state_dict(),optimizer=optimizer.state_dict(),
                           transform=transform,cursor=cursor),path)
+                if supervised and cursor%size==0:
+                    os.link(path,output/f'epoch{epoch}.pt')
                 print(json.dumps(dict(epoch=epoch,patches=cursor,patches_per_epoch=size,ranks=world,
                                       train_objective_mean=objective_sum.item()/(world*window_updates),
                                       window_updates=window_updates)),flush=True)
@@ -146,6 +162,7 @@ def fit(loader, parent, output, rank, world, deadline):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--supervised',action='store_true')
     args=p.parse_args()
     rank=int(os.environ['LOCAL_RANK'])
     torch.cuda.set_device(rank)
@@ -154,7 +171,7 @@ def main():
         raise ValueError('requires four or sixteen ranks')
     args.output.mkdir(parents=True,exist_ok=True)
     with load_contract('full') as loader:
-        fit(loader,Parent(loader),args.output,dist.get_rank(),dist.get_world_size(),int(os.environ['P12_DEADLINE']))
+        fit(loader,Parent(loader),args.output,dist.get_rank(),dist.get_world_size(),int(os.environ['P12_DEADLINE']),args.supervised)
     dist.barrier()
     dist.destroy_process_group()
 
