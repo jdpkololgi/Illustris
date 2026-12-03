@@ -61,7 +61,9 @@ def fit(loader, parent, output, rank, world, deadline):
     path = output/'checkpoint.pt'
     state = torch.load(path,map_location='cpu',weights_only=False) if path.exists() else None
     # The first four-GPU segment used the identical update rule without an epoch cap.
-    legacy = dict(binding, source='50243f8e6c37d2979bc3e4a1d76f496aaa70c559dbf5ab076c31ea65f02d5c92')
+    legacy = dict(binding, world=4, source='50243f8e6c37d2979bc3e4a1d76f496aaa70c559dbf5ab076c31ea65f02d5c92')
+    if world==16 and state is None:
+        raise ValueError('16-rank continuation requires an existing checkpoint')
     if state and state['binding'] not in (binding, legacy):
         raise ValueError('resume binding mismatch')
     if state:
@@ -84,7 +86,7 @@ def fit(loader, parent, output, rank, world, deadline):
         raise ValueError('invalid training transform')
     mean,std = (torch.tensor(v,device='cuda') for v in (mean,std))
     torch.manual_seed(42)
-    model = DistributedDataParallel(Joint(config).cuda(),device_ids=[rank])
+    model = DistributedDataParallel(Joint(config).cuda(),device_ids=[torch.cuda.current_device()])
     optimizer = torch.optim.AdamW([dict(params=model.module.encoder.parameters(),lr=config['encoder_learning_rate']),
                                    dict(params=model.module.flow.parameters(),lr=config['posterior_learning_rate'])],
                                   weight_decay=.0001)
@@ -118,7 +120,7 @@ def fit(loader, parent, output, rank, world, deadline):
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(),config['gradient_clip'],error_if_nonfinite=True)
         optimizer.step()
-        first = cursor==0
+        first = cursor==(state['cursor'] if state else 0)
         cursor += active
         stop = torch.tensor(int(time.time()>=deadline),device='cuda')
         dist.all_reduce(stop,op=dist.ReduceOp.MAX)
@@ -148,11 +150,11 @@ def main():
     rank=int(os.environ['LOCAL_RANK'])
     torch.cuda.set_device(rank)
     dist.init_process_group('nccl')
-    if dist.get_world_size()!=4:
-        raise ValueError('requires four ranks')
+    if dist.get_world_size() not in (4,16):
+        raise ValueError('requires four or sixteen ranks')
     args.output.mkdir(parents=True,exist_ok=True)
     with load_contract('full') as loader:
-        fit(loader,Parent(loader),args.output,rank,4,int(os.environ['P12_DEADLINE']))
+        fit(loader,Parent(loader),args.output,dist.get_rank(),dist.get_world_size(),int(os.environ['P12_DEADLINE']))
     dist.barrier()
     dist.destroy_process_group()
 
