@@ -30,7 +30,9 @@ class DomainLoss(torch.nn.Module):
                                     noise=noise, t=time).reshape(1)
 
 
-def fit(stage):
+def fit(stage, extend_coarse=False):
+    if extend_coarse and stage != 'coarse':
+        raise ValueError('Continuation requires the coarse stage')
     scratch = Path(os.environ['SCRATCH'])/'abacus'
     reference = scratch/'cfm_parent_panel_v2/62443861/DEPTH_REFERENCE.json'
     if sha256(reference) != REFERENCE_SHA:
@@ -60,14 +62,34 @@ def fit(stage):
     binding = dict(model_schema='cfm-sampling-model-v2',reference_sha256=REFERENCE_SHA,
                    source=os.environ['CFM_SOURCE_REV'],stage=stage,epochs=epochs,seed=17,
                    batch_size=2,gpus=devices,domains=960,view_bit=0,lr=[1e-4,1e-5],ema_decay=.999)
-    (dest/'BINDING.json').write_text(json.dumps(binding,indent=2))
     step = 0
-    for epoch in range(epochs):
+    limit = epochs * (len(samples)//2)
+    if extend_coarse:
+        parent = scratch/'cfm_parent_fit_v2/62462294/coarse/checkpoint_007680.pt'
+        digest = sha256(parent)
+        if digest != '1251ca0face9350e2ca2ac4b3a9f4293984efaa8823c7af4beadf0e12c5303dc':
+            raise ValueError('Parent checkpoint changed')
+        saved = torch.load(parent,map_location='cpu',weights_only=True)
+        if saved['step']!=7680 or saved['stage']!=stage or saved['binding']['reference_sha256']!=REFERENCE_SHA:
+            raise ValueError('Parent training state mismatch')
+        model.load_state_dict(saved['model'])
+        ema.load_state_dict(saved['ema'])
+        optimizer.load_state_dict(saved['optimizer'])
+        torch.set_rng_state(saved['torch_rng'])
+        if len(saved['cuda_rng']) != devices:
+            raise ValueError('Continuation requires identical device count')
+        torch.cuda.set_rng_state_all(saved['cuda_rng'])
+        step = saved['step']
+        limit = 20480
+        binding.update(parent=str(parent),parent_sha256=digest,start_step=step,
+                       terminal_step=limit,epochs=limit/(len(samples)//2),lr=[1e-5,1e-5])
+    (dest/'BINDING.json').write_text(json.dumps(binding,indent=2))
+    for epoch in range(step//(len(samples)//2),math.ceil(limit/(len(samples)//2))):
         order = np.random.default_rng(17+epoch).permutation(len(samples)).reshape(-1,2)
         for i,j in order:
             fields = [torch.cat((a,b)).cuda() for a,b in zip(samples[i],samples[j])]
             batch = (View(*fields[:2]),View(*fields[2:4]),*fields[4:])
-            optimizer.param_groups[0]['lr'] = 1e-5 + 4.5e-5*(1+math.cos(math.pi*step/(epochs*len(order)-1)))
+            optimizer.param_groups[0]['lr'] = 1e-5 if extend_coarse else 1e-5 + 4.5e-5*(1+math.cos(math.pi*step/(epochs*len(order)-1)))
             objective = None
             if parallel is not None:
                 target = fields[5] if stage=='fine' else fields[4]
@@ -78,6 +100,8 @@ def fit(stage):
             step += 1
             if step==1 or step%100==0:
                 print(json.dumps(dict(step=step,loss=loss)),flush=True)
+            if step == limit:
+                break
         path = dest/f'checkpoint_{step:06d}.pt'
         temporary = path.with_suffix('.partial')
         save_checkpoint(temporary,model,ema,optimizer,step,binding)
@@ -89,4 +113,6 @@ def fit(stage):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('stage',choices=('coarse','fine'))
-    fit(parser.parse_args().stage)
+    parser.add_argument('--extend-coarse', action='store_true')
+    args=parser.parse_args()
+    fit(args.stage,args.extend_coarse)
