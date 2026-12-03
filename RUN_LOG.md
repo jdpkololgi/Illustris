@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+62502380: fine-only continuation from the bound 21120 checkpoint of 62499943. Source 807cdc2, detached tmux cfm-fine-more, nid200269, desi_g/shared_interactive, two A100s, 64 logical CPUs, 45 min ceiling. Log /pscratch/sd/d/dkololgi/abacus/cfm_fine_more_91bdX9Xt/run.log. Same 48 development windows and four-epoch stopping rule, maximum terminal step 26880.
+
 62499943: detached cfm-both-extend on nid200381, four A100s, 45 minutes total. Source 4bd46db, logs /pscratch/sd/d/dkololgi/abacus/cfm_extension_5e4mh8tV. Fine resumed and logged updates. Accounting assigned the first two-GPU step all node memory; coarse srun waiting. Launcher subsequently specifies 96G per step for future allocations. Verify both completion receipts and development scores before interpreting stopping points.
 
 2026-12-03 P12-A supervised parent-only encoder segment 62499862, source 8329e7c staged at /pscratch/sd/d/dkololgi/abacus/p12a_parent16_3Ui3x7eg. Four nodes, four A100s and 128 logical CPUs/node, desi_g/regular, four hours, seed 42, no requeue. Single full-fit job; epoch and rolling checkpoints under fit/. OOF fits deferred.
