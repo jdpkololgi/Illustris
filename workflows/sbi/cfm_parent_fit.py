@@ -30,7 +30,9 @@ class DomainLoss(torch.nn.Module):
                                     noise=noise, t=time).reshape(1)
 
 
-def fit(stage, extend_coarse=False, plateau=False):
+def fit(stage, extend_coarse=False, plateau=False, resume_fine=False):
+    if resume_fine and (stage!='fine' or not plateau):
+        raise ValueError('Fine continuation requires fine --plateau')
     if extend_coarse and stage != 'coarse':
         raise ValueError('Continuation requires the coarse stage')
     scratch = Path(os.environ['SCRATCH'])/'abacus'
@@ -80,6 +82,15 @@ def fit(stage, extend_coarse=False, plateau=False):
             previous=means([r for r in prior['results'] if r['step']==expected_step])
             best=float(previous.mean()); best_path=parent
             small=worse=0
+            if resume_fine:
+                expected_step=21120
+                directory=scratch/'cfm_parent_fit_v2/62499943/fine'
+                parent=directory/'checkpoint_021120.pt'
+                expected_hash='701400bfcaec36c494e8f86341eca4bf10aa52fb105d88bfeacc570c21b612f8'
+                last=json.loads((directory/'dev_21120.json').read_text())
+                previous=means(last['results'])
+                best=float(previous.mean());best_path=parent
+                small,worse=last['small'],last['worse']
         digest = sha256(parent)
         if digest != expected_hash:
             raise ValueError('Parent checkpoint changed')
@@ -148,5 +159,6 @@ if __name__=='__main__':
     parser.add_argument('stage',choices=('coarse','fine'))
     parser.add_argument('--extend-coarse', action='store_true')
     parser.add_argument('--plateau', action='store_true')
+    parser.add_argument('--resume-fine-21120',action='store_true')
     args=parser.parse_args()
-    fit(args.stage,args.extend_coarse,args.plateau)
+    fit(args.stage,args.extend_coarse,args.plateau,args.resume_fine_21120)
