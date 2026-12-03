@@ -1,5 +1,13 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## Corrected CFM checkpoint comparison on development phases (2026-12-03)
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| EMA fixed-noise objective, coarse (7680/15360/18240/20480): 0.452859/0.448118/0.447071/0.446377. Fine with true coarse conditioning (7680/11520/13440/15360): 0.077578/0.075634/0.075184/0.074917. | Original-view development, 16 domains per phase, both caps, four matched flow times, whole-window objectives | ph006/012/013 | registered science [0.01,0.55), windows include context | `$SCRATCH/abacus/cfm_plateau/62499226/COMPLETE.json` |
+
+Each successive checkpoint improved on each phase. Final gains are small but consistent. Retain the terminal checkpoints for end-to-end evaluation. This diagnostic measures the factor objectives; density/tidal calibration requires a sampled-coarse ensemble.
+
 ## 2026-12-02 — P12-B parent-only first segment shows continued development loss improvement
 
 Flow-matching loss (row-weighted within cap, equal-cap mean) | fixed held-out parent-view queries in two populated cores | ph006 SGC/NGC | corrected catalogue [0.01,0.55) | /pscratch/sd/d/dkololgi/abacus/p12b_parent_TGUqO8FZ/loss_probe_final.log. For identical 5,357 queries and 16 matched noise/time seeds, mean loss at 0 / 4,600 / 90,200 training patches was 7.0361 / 3.5505 / 3.3238. Both caps improved between early and final weights. Calibration and phase-wide skill remain open.

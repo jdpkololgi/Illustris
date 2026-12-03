@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+62499226 completed 0:0 in 2m55s on nid200269; detached interactive allocation released. Source 6346261, tmux cfm-plateau, 48 development domains, eight EMA checkpoints, four paired times. Receipt `$SCRATCH/abacus/cfm_plateau/62499226/COMPLETE.json`.
+
 2026-12-02 P12-B continuation submitted from c3731b9 and the 90,200-patch checkpoint in /pscratch/sd/d/dkololgi/abacus/p12b_joint16_tOhJbN5a. Slurm verified 62464325 → 62464327 → 62464330 → 62464332 → 62464333 with afterok dependencies. Each requests four nodes, 16 A100s total, 128 logical CPUs/node, desi_g/regular, Scratch, four hours, no requeue. First pending on priority at submission. Target four total epochs. Comparison 62464096 running separately.
 
 Coarse continuation 62464311 submitted from Scratch snapshot `cfm_extend_09af24e_jhwBdgou` at 09af24e. Slurm confirmed pending for priority, two GPUs, 64 logical CPUs, desi_g/shared, 45 minutes. Resumes 62462294 at 7680 and targets 20480 updates at 1e-5. Fine job 62462296 was scheduler-complete at submission verification.
