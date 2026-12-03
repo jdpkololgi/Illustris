@@ -12,7 +12,7 @@ def main():
     root = Path(os.environ['P12_RUN'])
     torch.set_num_threads(16)
     states = [torch.load(root/name, map_location='cpu', weights_only=False)
-              for name in ('loss_probe_early.pt', 'loss_probe_later.pt')]
+              for name in ('loss_probe_early.pt', os.environ.get('P12_PROBE_CHECKPOINT','loss_probe_later.pt'))]
     assert states[0]['binding'] == states[1]['binding']
     assert states[0]['cursor'] < states[1]['cursor']
     assert states[0]['transform'] == states[1]['transform']
