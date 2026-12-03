@@ -60,7 +60,9 @@ def fit(loader, parent, output, rank, world, deadline):
                    seed=42, view='unmodified_parent')
     path = output/'checkpoint.pt'
     state = torch.load(path,map_location='cpu',weights_only=False) if path.exists() else None
-    if state and state['binding'] != binding:
+    # The first four-GPU segment used the identical update rule without an epoch cap.
+    legacy = dict(binding, source='50243f8e6c37d2979bc3e4a1d76f496aaa70c559dbf5ab076c31ea65f02d5c92')
+    if state and state['binding'] not in (binding, legacy):
         raise ValueError('resume binding mismatch')
     if state:
         transform = state['transform']
@@ -94,7 +96,7 @@ def fit(loader, parent, output, rank, world, deadline):
     epoch = 0
     refs = loader.training_epoch(seed=42,epoch=1)
     size = len(refs)
-    while True:
+    while cursor < 4 * size:
         if cursor//size+1 != epoch:
             epoch = cursor//size+1
             refs = loader.training_epoch(seed=42,epoch=epoch)
