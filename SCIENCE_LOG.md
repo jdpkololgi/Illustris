@@ -1,5 +1,9 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-12-02 — P12-B parent-only first segment shows continued development loss improvement
+
+Flow-matching loss (row-weighted within cap, equal-cap mean) | fixed held-out parent-view queries in two populated cores | ph006 SGC/NGC | corrected catalogue [0.01,0.55) | /pscratch/sd/d/dkololgi/abacus/p12b_parent_TGUqO8FZ/loss_probe_final.log. For identical 5,357 queries and 16 matched noise/time seeds, mean loss at 0 / 4,600 / 90,200 training patches was 7.0361 / 3.5505 / 3.3238. Both caps improved between early and final weights. Calibration and phase-wide skill remain open.
+
 ## 2026-12-02 — CFM sampling-challenger implementation passes real-input engineering gate
 
 Paired parent/thinned input replay passed on ph000/ph006 in both caps, including parent native-count parity and development expected-count parity; ph000 uses selection excluding ph000. Full-sized ph000 boundary inputs were separately prepared with OOF response in each cap. The actual coarse velocity and fine endpoint networks each completed a gradient/optimizer/EMA update, followed by an observation-conditioned sampled coarse-to-fine draw. Both returned finite positive density and passed the decoder's float64 coarse-mass closure guard. These are **one-update, NFE=2 engineering checks**, not trained or calibrated posteriors, and they do not establish sampling robustness. Depth references were provisional ph000-patch medians; full-panel production preparation and the final training-only reference remain outstanding. No baseline, exterior or tidal operator changed. Evidence: `/pscratch/sd/d/dkololgi/abacus/cfm_sampling_step1_v2/62433125/SMOKE_COMPLETE.json`; paired replay receipts under `/pscratch/sd/d/dkololgi/abacus/sampling_views_v1/62433125/`. Code snapshot bb96ec9; subsequent 96ff002 adds the complete-panel, observation-only depth-reference fitter and tests but was not used by the smoke run.

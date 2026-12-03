@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+2026-12-02 P12-B final loss probe 62463506 released after scoring the final first-segment checkpoint on CPU. Trainer revision 871a736 adds windowed all-rank training-objective logging at checkpoint boundaries for future segments. Syntax and whitespace checks passed.
+
 2026-12-02: Submitted seed-17 parent-view CFM retraining from d9df09a in `/pscratch/sd/d/dkololgi/abacus/cfm_fit_d9df09a_Xv3DPMVb`. Coarse 62462294 (16 epochs), fine 62462296 (32 epochs). Slurm verified both pending for priority, each requesting two GPUs and 64 logical CPUs for 12 hours on desi_g/shared with Scratch. Maximum 48 GPU-hours total, no requeue. Both use the 960-domain panel and depth reference from 62443861. Epoch checkpoints and final receipts go under `$SCRATCH/abacus/cfm_parent_fit_v2/<jobid>/<stage>`.
 
 2026-12-02 CFM parent preparation job 62443861. Detached tmux cfm-parent-four on login21, source a4783bd. Slurm step .0 running four tasks on nid[200167-200170]. Four exclusive CPU nodes, desi/interactive, Scratch, four hours maximum, release on exit, no retry. Log /pscratch/sd/d/dkololgi/abacus/cfm_parent_a4783bd_pGj89LMT/run.log. The 960 parent receipts and final DEPTH_REFERENCE.json belong under /pscratch/sd/d/dkololgi/abacus/cfm_parent_panel_v2/62443861.
