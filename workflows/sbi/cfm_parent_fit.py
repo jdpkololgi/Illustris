@@ -30,7 +30,7 @@ class DomainLoss(torch.nn.Module):
                                     noise=noise, t=time).reshape(1)
 
 
-def fit(stage, extend_coarse=False):
+def fit(stage, extend_coarse=False, plateau=False):
     if extend_coarse and stage != 'coarse':
         raise ValueError('Continuation requires the coarse stage')
     scratch = Path(os.environ['SCRATCH'])/'abacus'
@@ -64,13 +64,27 @@ def fit(stage, extend_coarse=False):
                    batch_size=2,gpus=devices,domains=960,view_bit=0,lr=[1e-4,1e-5],ema_decay=.999)
     step = 0
     limit = epochs * (len(samples)//2)
-    if extend_coarse:
+    if extend_coarse or plateau:
         parent = scratch/'cfm_parent_fit_v2/62462294/coarse/checkpoint_007680.pt'
+        expected_step=7680
+        expected_hash='1251ca0face9350e2ca2ac4b3a9f4293984efaa8823c7af4beadf0e12c5303dc'
+        if plateau:
+            prior=json.loads((scratch/'cfm_plateau/62499226/COMPLETE.json').read_text())
+            expected_step=20480 if stage=='coarse' else 15360
+            job='62464311' if stage=='coarse' else '62462296'
+            parent=scratch/'cfm_parent_fit_v2'/job/stage/f'checkpoint_{expected_step:06d}.pt'
+            expected_hash=prior['hashes'][f'{stage}_{expected_step}']
+            phases=('ph006','ph012','ph013')
+            def means(rows):
+                return np.array([np.mean([r['loss'] for r in rows if r['phase']==p and r['stage']==stage]) for p in phases])
+            previous=means([r for r in prior['results'] if r['step']==expected_step])
+            best=float(previous.mean()); best_path=parent
+            small=worse=0
         digest = sha256(parent)
-        if digest != '1251ca0face9350e2ca2ac4b3a9f4293984efaa8823c7af4beadf0e12c5303dc':
+        if digest != expected_hash:
             raise ValueError('Parent checkpoint changed')
         saved = torch.load(parent,map_location='cpu',weights_only=True)
-        if saved['step']!=7680 or saved['stage']!=stage or saved['binding']['reference_sha256']!=REFERENCE_SHA:
+        if saved['step']!=expected_step or saved['stage']!=stage or saved['binding']['reference_sha256']!=REFERENCE_SHA:
             raise ValueError('Parent training state mismatch')
         model.load_state_dict(saved['model'])
         ema.load_state_dict(saved['ema'])
@@ -80,16 +94,16 @@ def fit(stage, extend_coarse=False):
             raise ValueError('Continuation requires identical device count')
         torch.cuda.set_rng_state_all(saved['cuda_rng'])
         step = saved['step']
-        limit = 20480
+        limit = step+5760 if plateau else 20480
         binding.update(parent=str(parent),parent_sha256=digest,start_step=step,
                        terminal_step=limit,epochs=limit/(len(samples)//2),lr=[1e-5,1e-5])
     (dest/'BINDING.json').write_text(json.dumps(binding,indent=2))
     for epoch in range(step//(len(samples)//2),math.ceil(limit/(len(samples)//2))):
         order = np.random.default_rng(17+epoch).permutation(len(samples)).reshape(-1,2)
-        for i,j in order:
+        for i,j in order[step%len(order):]:
             fields = [torch.cat((a,b)).cuda() for a,b in zip(samples[i],samples[j])]
             batch = (View(*fields[:2]),View(*fields[2:4]),*fields[4:])
-            optimizer.param_groups[0]['lr'] = 1e-5 if extend_coarse else 1e-5 + 4.5e-5*(1+math.cos(math.pi*step/(epochs*len(order)-1)))
+            optimizer.param_groups[0]['lr'] = 1e-5 if extend_coarse or plateau else 1e-5 + 4.5e-5*(1+math.cos(math.pi*step/(epochs*len(order)-1)))
             objective = None
             if parallel is not None:
                 target = fields[5] if stage=='fine' else fields[4]
@@ -98,6 +112,24 @@ def fit(stage, extend_coarse=False):
                 objective = lambda: parallel(*fields,noise,time).mean()
             loss = train_step(model,ema,optimizer,batch,objective=objective)
             step += 1
+            if plateau and (step-expected_step)%1920==0:
+                from workflows.sbi.cfm_checkpoint_plateau import score
+                path=dest/f'evaluated_{step:06d}.pt'
+                save_checkpoint(path,model,ema,optimizer,step,binding)
+                rows=score({(stage,step):ema})
+                current=means(rows)
+                if not np.isfinite(current).all():raise ValueError('Invalid development scores')
+                gain=1-current.mean()/previous.mean()
+                small=small+1 if gain<.002 and max(1-current/previous)<=.005 else 0
+                worse=worse+1 if gain<0 else 0
+                if current.mean()<best:
+                    best=float(current.mean());best_path=path
+                previous=current
+                report=dict(step=step,phase_means=current.tolist(),gain=gain,small=small,worse=worse,
+                            best_checkpoint=str(best_path),results=rows)
+                (dest/f'dev_{step}.json').write_text(json.dumps(report))
+                print(stage,step,'dev',current,'gain',gain,flush=True)
+                if worse>=2 or small>=2:limit=step
             if step==1 or step%100==0:
                 print(json.dumps(dict(step=step,loss=loss)),flush=True)
             if step == limit:
@@ -106,6 +138,7 @@ def fit(stage, extend_coarse=False):
         temporary = path.with_suffix('.partial')
         save_checkpoint(temporary,model,ema,optimizer,step,binding)
         temporary.rename(path)
+        if step==limit:break
     (dest/'COMPLETE.json').write_text(json.dumps(dict(step=step,checkpoint=str(path),
                                         sha256=sha256(path),binding=binding),indent=2))
 
@@ -114,5 +147,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('stage',choices=('coarse','fine'))
     parser.add_argument('--extend-coarse', action='store_true')
+    parser.add_argument('--plateau', action='store_true')
     args=parser.parse_args()
-    fit(args.stage,args.extend_coarse)
+    fit(args.stage,args.extend_coarse,args.plateau)

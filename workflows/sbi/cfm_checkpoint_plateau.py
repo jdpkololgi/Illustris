@@ -27,6 +27,12 @@ def main():
             model.eval()
             models[stage,step] = model.cuda()
             hashes[f'{stage}_{step}']=sha256(path)
+    results=score(models)
+    (out/'COMPLETE.json').write_text(json.dumps(dict(hashes=hashes,results=results)))
+
+
+@torch.inference_mode()
+def score(models):
     results=[]
     for phase in ('ph006','ph012','ph013'):
         panel=lowz.read_json(ROOT/'data'/phase/'COMPLETE.json')
@@ -64,8 +70,8 @@ def main():
                                                  noise=noise,t=y.new_tensor([t]),validation=True)
                                 results.append(dict(phase=phase,cap=cap,pair=pair,time=t,stage=stage,step=step,loss=float(loss)))
                     print(pair,flush=True)
-    assert len(results)==48*4*8
-    (out/'COMPLETE.json').write_text(json.dumps(dict(hashes=hashes,results=results)))
+    assert len(results)==48*4*len(models)
+    return results
 
 
 if __name__=='__main__':main()
