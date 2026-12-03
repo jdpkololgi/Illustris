@@ -96,6 +96,8 @@ def fit(loader, parent, output, rank, world, deadline):
     epoch = 0
     refs = loader.training_epoch(seed=42,epoch=1)
     size = len(refs)
+    objective_sum = torch.zeros((), dtype=torch.float64, device='cuda')
+    window_updates = 0
     while cursor < 4 * size:
         if cursor//size+1 != epoch:
             epoch = cursor//size+1
@@ -111,6 +113,8 @@ def fit(loader, parent, output, rank, world, deadline):
         weights = torch.as_tensor(b['weight'],device='cuda')
         loss = (loss*weights).sum()*ref.phase_objective_scale/loader.phase_records[ref.phase]['phase_weight_denominator']
         loss = loss*(world/active if rank<active else 0.)
+        objective_sum += loss.detach()
+        window_updates += 1
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(),config['gradient_clip'],error_if_nonfinite=True)
         optimizer.step()
@@ -123,10 +127,16 @@ def fit(loader, parent, output, rank, world, deadline):
             dist.broadcast(check,0)
             if not torch.equal(check,next(model.module.encoder.parameters()).detach()):
                 raise RuntimeError('rank weights disagree')
-        if rank==0 and (first or cursor%100<world or stop.item() or cursor%size==0):
-            save(dict(binding=binding,model=model.module.state_dict(),optimizer=optimizer.state_dict(),
-                      transform=transform,cursor=cursor),path)
-            print(json.dumps(dict(epoch=epoch,patches=cursor,patches_per_epoch=size,ranks=world)),flush=True)
+        if first or cursor%100<world or stop.item() or cursor%size==0:
+            dist.all_reduce(objective_sum)
+            if rank==0:
+                save(dict(binding=binding,model=model.module.state_dict(),optimizer=optimizer.state_dict(),
+                          transform=transform,cursor=cursor),path)
+                print(json.dumps(dict(epoch=epoch,patches=cursor,patches_per_epoch=size,ranks=world,
+                                      train_objective_mean=objective_sum.item()/(world*window_updates),
+                                      window_updates=window_updates)),flush=True)
+            objective_sum.zero_()
+            window_updates = 0
         if stop.item():
             break
 
