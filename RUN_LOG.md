@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+Coherent challenger development wave 1, jobs 62507420 and 62507421, detached tmux cfm-dev-caps-0/1. Source 1ae8154, Scratch snapshot/output /pscratch/sd/d/dkololgi/abacus/cfm_dev_caps_07OeJvnU. Slurm verified 16 active one-GPU tasks per job, four exclusive nodes each, desi_g/interactive, four hours maximum, release on exit, no retry. Indices 0–31 of 192, phase = [ph006,ph012,ph013][index%3], cap = [NGC,SGC][(index//3)%2], draw = index//6. Requires per-draw density, tidal and SCORES.json receipts. Further waves require budget confirmation. Development evaluation pending.
+
 62502380: fine-only continuation from the bound 21120 checkpoint of 62499943. Source 807cdc2, detached tmux cfm-fine-more, nid200269, desi_g/shared_interactive, two A100s, 64 logical CPUs, 45 min ceiling. Log /pscratch/sd/d/dkololgi/abacus/cfm_fine_more_91bdX9Xt/run.log. Same 48 development windows and four-epoch stopping rule, maximum terminal step 26880.
 
 62499943: detached cfm-both-extend on nid200381, four A100s, 45 minutes total. Source 4bd46db, logs /pscratch/sd/d/dkololgi/abacus/cfm_extension_5e4mh8tV. Fine resumed and logged updates. Accounting assigned the first two-GPU step all node memory; coarse srun waiting. Launcher subsequently specifies 96G per step for future allocations. Verify both completion receipts and development scores before interpreting stopping points.
