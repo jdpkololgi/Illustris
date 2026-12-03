@@ -105,12 +105,12 @@ def make_training(stage, reference_receipt, lr=1e-4):
     return model,ema,torch.optim.AdamW(model.parameters(),lr=lr)
 
 
-def train_step(model,ema,optimizer,batch,*,decay=.999,noise=None,t=None):
+def train_step(model,ema,optimizer,batch,*,decay=.999,noise=None,t=None,objective=None):
     """One update; true coarse is permitted only for fine training supervision."""
     if not 0<=decay<1:raise ValueError('Invalid EMA decay')
     local,wide,coarse,fine=batch
     model.train();optimizer.zero_grad(set_to_none=True)
-    loss=model.objective(local,wide,coarse if model.stage=='coarse' else fine,
+    loss=objective() if objective is not None else model.objective(local,wide,coarse if model.stage=='coarse' else fine,
                          coarse_log=None if model.stage=='coarse' else coarse,
                          noise=noise,t=t)
     if not torch.isfinite(loss):raise FloatingPointError('Nonfinite loss')
