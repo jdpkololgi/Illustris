@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+2026-12-02 matched P12 comparison. Regular job 62463925 cancelled while pending with user approval. Replacement 62464096, tmux p12-compare, desi_g/interactive, nid200277, one node/four GPUs/128 logical CPUs, four-hour limit. Immutable evaluator 92f024e, output and interactive.log in /pscratch/sd/d/dkololgi/abacus/p12compare_x498FmyL. Continuation decision requires matched ph012 and ph013 scores. ph006 reported separately.
+
 2026-12-02 P12-B final loss probe 62463506 released after scoring the final first-segment checkpoint on CPU. Trainer revision 871a736 adds windowed all-rank training-objective logging at checkpoint boundaries for future segments. Syntax and whitespace checks passed.
 
 2026-12-02: Submitted seed-17 parent-view CFM retraining from d9df09a in `/pscratch/sd/d/dkololgi/abacus/cfm_fit_d9df09a_Xv3DPMVb`. Coarse 62462294 (16 epochs), fine 62462296 (32 epochs). Slurm verified both pending for priority, each requesting two GPUs and 64 logical CPUs for 12 hours on desi_g/shared with Scratch. Maximum 48 GPU-hours total, no requeue. Both use the 960-domain panel and depth reference from 62443861. Epoch checkpoints and final receipts go under `$SCRATCH/abacus/cfm_parent_fit_v2/<jobid>/<stage>`.
