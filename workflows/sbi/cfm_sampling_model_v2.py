@@ -85,7 +85,7 @@ class Stage(nn.Module):
         self.location=nn.Sequential(nn.Conv3d(2 if stage=='coarse' else 3,16,3,padding=1),
                                     nn.SiLU(),nn.Conv3d(16,1,1))
 
-    def parts(self,local,wide,coarse_log=None):
+    def parts(self,local,wide,coarse_log=None,*,oracle=False):
         j,w=packed(local),packed(wide)
         if self.stage=='coarse':
             if coarse_log is not None: raise ValueError('Coarse model cannot condition on matter')
@@ -93,17 +93,22 @@ class Stage(nn.Module):
             loc=self.location(wide.structural); depth=wide.depth
         else:
             if coarse_log is None or coarse_log.shape!=w[:,:1].shape:raise ValueError('Aligned coarse draw required')
-            cond=Condition(j,w,coarse_log,'training_truth' if self.training else 'sampled')
+            cond=Condition(j,w,coarse_log,'training_truth' if self.training else ('oracle_diagnostic' if oracle else 'sampled'))
             loc=project(self.location(torch.cat([local.structural,cond.coarse_joint()],1)))
             depth=replicate(block_mean(local.depth))
         if depth.shape!=loc.shape or not torch.isfinite(depth).all() or (depth<0).any():
             raise ValueError('Bad expected mass')
         return cond,loc,depth_gain(depth,self.depth_ref)
 
-    def objective(self,local,wide,target,coarse_log=None,*,noise=None,t=None):
+    def objective(self,local,wide,target,coarse_log=None,*,noise=None,t=None,validation=False):
         """Physical training coarse log-mass or fine block-centred log fractions."""
-        if not self.training:raise ValueError('Training mode required')
-        cond,loc,gain=self.parts(local,wide,coarse_log)
+        if validation:
+            if self.training or torch.is_grad_enabled() or noise is None or t is None:
+                raise ValueError('Validation requires eval, fixed noise/time and disabled gradients')
+            cond,loc,gain=self.parts(local,wide,coarse_log,oracle=True)
+        else:
+            if not self.training:raise ValueError('Training mode required')
+            cond,loc,gain=self.parts(local,wide,coarse_log)
         if target.shape!=loc.shape or not torch.isfinite(target).all():raise ValueError('Bad target')
         eps=torch.randn_like(target) if noise is None else noise
         if eps.shape!=target.shape or not torch.isfinite(eps).all():
