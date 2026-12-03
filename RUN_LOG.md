@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+Coarse continuation 62464311 submitted from Scratch snapshot `cfm_extend_09af24e_jhwBdgou` at 09af24e. Slurm confirmed pending for priority, two GPUs, 64 logical CPUs, desi_g/shared, 45 minutes. Resumes 62462294 at 7680 and targets 20480 updates at 1e-5. Fine job 62462296 was scheduler-complete at submission verification.
+
 2026-12-02 matched P12 comparison. Regular job 62463925 cancelled while pending with user approval. Replacement 62464096, tmux p12-compare, desi_g/interactive, nid200277, one node/four GPUs/128 logical CPUs, four-hour limit. Immutable evaluator 92f024e, output and interactive.log in /pscratch/sd/d/dkololgi/abacus/p12compare_x498FmyL. Continuation decision requires matched ph012 and ph013 scores. ph006 reported separately.
 
 2026-12-02 P12-B final loss probe 62463506 released after scoring the final first-segment checkpoint on CPU. Trainer revision 871a736 adds windowed all-rank training-objective logging at checkpoint boundaries for future segments. Syntax and whitespace checks passed.
