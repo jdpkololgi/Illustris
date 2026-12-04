@@ -173,7 +173,10 @@ def score_region(row,cache,cells,chart,models,draws=32):
 
 def main():
     L.c.require_compute();L.phase='ph006';L.freeze()
-    assert L.read(out/'LINKAGE.json')['passed'];profile=L.read(prep/'PROFILE_CHECK.json')
+    gate=L.read(root/'cfm_jade_test_62610486/LINKAGE.json')
+    assert gate['passed'] and gate['n_exact']==256 and gate['trace_sha256']==L.c.sha256(prep/'CENTRAL_TRACE.npz')
+    out.mkdir(exist_ok=True)
+    profile=L.read(prep/'PROFILE_CHECK.json')
     assert profile['supply_pass']
     for rec in [profile[k] for k in ('view_payload','training_selection','angular','parent')]:
         assert L.c.sha256(rec['path'])==rec['sha256']
