@@ -122,7 +122,7 @@ def init_models():
 
 
 @torch.inference_mode()
-def score_region(row,cache,cells,chart,models,draws=32):
+def score_region(row,cache,cells,chart,models,draws=32,first=None):
     cap=row['cap'];mid=np.array(row['center'])+[16,0,0]
     cg=L.Geometry.make([mid],'coarse');fg=L.canvas.geometry([mid])
     origin=np.array(row['grid']['origin_mpc_h'])+np.array(fg.origin)*6.766;sl=L.cuts(row,origin)
@@ -138,7 +138,15 @@ def score_region(row,cache,cells,chart,models,draws=32):
         with np.load(p) as f:views.append((ten(f['joint']),L.p.FieldCondition(ten(f['core']),ten(f['wide']),ten(f['offset']),'wide'),f['support']))
     assert (views[0][2][sl].ravel()[cells]>0).all()
     collected=[[] for _ in views]
-    for draw in range(draws):
+    if first is not None:
+        with np.load(first) as f:
+            np.testing.assert_array_equal(f['cells'],cells)
+            np.testing.assert_array_equal(f['truth'],truth)
+            pred=f['pred']
+            assert pred.shape==(len(views),*truth.shape) and np.isfinite(pred).all()
+            for xx,p in zip(collected,pred):xx.append(p)
+        os.link(first,out/first.name)
+    for draw in range(int(first is not None),draws):
         def noise(g,stage):
             seed=int(L.c.digest(['ph006_cap_draw_v1',cap,stage,draw])[:15],16)
             return torch.randn((1,1,*g.shape),generator=torch.Generator().manual_seed(seed))
@@ -235,7 +243,7 @@ def main():
     L.c.atomic_json(out/'COMPLETE.json',dict(regions=order,draws=32,phase='ph006',seed=27183))
 
 
-def timing():
+def timing(ensemble=False):
     L.c.require_compute();L.phase='ph006';L.freeze()
     key='ph006_NGC_s3_interior_00'
     row=next(r for r in L.rows('NGC') if r['pair_id']==key)
@@ -245,10 +253,15 @@ def timing():
     out.mkdir(exist_ok=False)
     L.c.atomic_json(out/'INPUTS.json',{str(p):L.c.sha256(p) for p in cache})
     chart,models=init_models()
-    score_region(row,cache,cells,chart,models,draws=1)
+    prev=root/'cfm_jade_test_62625423'
+    if ensemble:
+        assert L.read(out/'INPUTS.json')==L.read(prev/'INPUTS.json')
+    score_region(row,cache,cells,chart,models,draws=32 if ensemble else 1,
+                 first=prev/(key+'_draw00.npz') if ensemble else None)
 
 if __name__=='__main__':
     import sys
     if sys.argv[1:]==['--time-one']:timing()
+    elif sys.argv[1:]==['--cached-ensemble']:timing(True)
     elif not sys.argv[1:]:main()
     else:raise SystemExit('expected --time-one or no arguments')
