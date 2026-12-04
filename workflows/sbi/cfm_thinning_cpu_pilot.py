@@ -92,9 +92,10 @@ def thin_views(row, raw, wide, mid, base):
 
 
 @torch.inference_mode()
-def main():
+def main(draw=0,nfe=4,refinement=False):
     L.c.require_compute(); L.phase='ph006'; L.freeze()
     out=Path(os.environ['SCRATCH'])/'abacus'/('cfm_thinning_cpu_'+os.environ['SLURM_JOB_ID'])
+    if refinement:out=out.with_name(out.name+f'_nfe{nfe}_draw{draw:02d}')
     out.mkdir(exist_ok=False); t=time.monotonic()
     row=next(r for r in L.rows('NGC') if r['pair_id']=='ph006_NGC_s0_boundary_00')
     mid=np.asarray(row['center'])+[16,0,0]; cg=L.Geometry.make([mid],'coarse');fg=L.canvas.geometry([mid])
@@ -109,9 +110,9 @@ def main():
         assert L.c.sha256(p)==h
         model.load_state_dict(torch.load(p,map_location='cpu',weights_only=False)['ema']);model.eval()
     def noise(g,stage):
-        seed=int(L.c.digest(['ph006_cap_draw_v1','NGC',stage,0])[:15],16)
+        seed=int(L.c.digest(['ph006_cap_draw_v1','NGC',stage,draw])[:15],16)
         return torch.randn((1,1,*g.shape),generator=torch.Generator().manual_seed(seed))
-    cn,fn=noise(cg,'coarse'),noise(fg,'fine'); nfe=4
+    cn,fn=noise(cg,'coarse'),noise(fg,'fine')
     base=out.parent/'sampling_views_v1/62433125/ph006/NGC'
     def payload(kind,suffix):return L.checked(L.read(L.coord.ROOT/kind/'ph006'/suffix))
     fields={}
@@ -153,13 +154,16 @@ def main():
     prior=exterior.SpatialPrior(tuple(n+64 for n in fg.shape),fit,workers=8)
     offset=tuple(32+s.start for s in sl)
     kernels=L.tidal.kernel(prior.shape,mask.shape,offset=offset)
-    seed=int(L.c.digest(['spatial-exterior-cap-v1','ph006','NGC',0])[:15],16)
+    seed=int(L.c.digest(['spatial-exterior-cap-v1','ph006','NGC',draw])[:15],16)
     scores={}
     for key,rho in fields.items():
         field,diag=exterior.complete_density(rho,support,prior,np.random.default_rng(seed),'learned',32)
         tensor=L.tidal.convolve(field-1,kernels,mask.shape,workers=8)
         np.testing.assert_allclose(tensor[...,[0,3,5]].sum(-1),rho[sl]-1,atol=2e-8)
         pred=np.concatenate((rho[sl][...,None],L.tidal.eigensystem(tensor)),axis=-1)
+        if refinement:
+            scored=mask&(z>=EDGES[0])&(z<EDGES[-1])
+            np.savez(out/(key+'.npz'),pred=pred[scored],truth=truth[scored],cells=np.flatnonzero(scored))
         rows=[]
         for lo,hi in zip(EDGES[:-1],EDGES[1:]):
             m=mask&(z>=lo)&(z<hi)
@@ -168,8 +172,9 @@ def main():
         assert rows
         scores[key]=rows;print(key,rows,flush=True)
     L.c.atomic_json(out/'COMPLETE.json',dict(scores=scores,seconds=time.monotonic()-t,phase='ph006',cap='NGC',
-        region=row['pair_id'],nfe=nfe,checkpoint_hashes=[h for _,h in paths],view_manifest=L.c.sha256(base.with_suffix('.json')),
+        region=row['pair_id'],draw=draw,nfe=nfe,checkpoint_hashes=[h for _,h in paths],view_manifest=L.c.sha256(base.with_suffix('.json')),
         scope='CPU one-window, matched-noise, one-draw timing and sign diagnostic; not production calibration'))
+    return out
 
 
 if __name__=='__main__':main()
