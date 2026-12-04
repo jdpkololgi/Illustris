@@ -63,7 +63,7 @@ def prepare(row,cap,xyz,bits,ang,old_ang,profile,regions):
     wstore=[{k:np.zeros((end-start)//4,'f4') for k in ('expected_counts_random','ntilde_h3_mpc3')} for _ in range(3)]
     get=lambda kind,suffix:L.checked(L.read(L.coord.ROOT/kind/'ph006'/suffix))
     rawpath=get('observations',cap+'_COMPLETE.json'); widepath=get('conditions',cap+'_FACTOR4.json')
-    plan,_,_=lowz.load_plan(); sr=L.read(profile['training_selection']['path']); k=caps.index(cap)
+    plan,_,_=lowz.load_plan(); sr=L.read(Path(profile['training_selection']['path'])); k=caps.index(cap)
     q=np.array(profile['quotas'])[:,k,:]; scale=q/q[1]; scale[1]=1
     se=(np.array(sr['bin_edges'])[:-1]+np.array(sr['bin_edges'])[1:])*.5
     sels=[]
@@ -137,7 +137,6 @@ def score_region(row,cache,cells,chart,models,draws=32):
     for p in cache:
         with np.load(p) as f:views.append((ten(f['joint']),L.p.FieldCondition(ten(f['core']),ten(f['wide']),ten(f['offset']),'wide'),f['support']))
     assert (views[0][2][sl].ravel()[cells]>0).all()
-    from workflows.sbi.lowz_ensemble_scores import metrics
     collected=[[] for _ in views]
     for draw in range(draws):
         def noise(g,stage):
