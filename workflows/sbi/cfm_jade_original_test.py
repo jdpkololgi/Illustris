@@ -144,19 +144,31 @@ def score_region(row,cache,cells,chart,models,draws=32):
             return torch.randn((1,1,*g.shape),generator=torch.Generator().manual_seed(seed))
         cn,fn=noise(cg,'coarse'),noise(fg,'fine')
         for v,(joint,cond,sup) in enumerate(views):
+            def mark(stage):
+                print(row['pair_id'],draw,v,stage,time.monotonic(),flush=True)
+            mark('start coarse')
             z,_=L.coarse_run(models[0],'coarse',[cond],cn.clone(),cg,64)
+            mark('end coarse / start fine')
             fc=L.m.fine_models.Condition(joint,cond.wide,z[cg.crop(0)],'sampled')
             u,_=L.canvas.integrate(models[1],[fc],fn.clone(),fg,64)
+            mark('end fine / start decode')
             a=np.array(fg.origin)//4-cg.origin;b=a+np.array(fg.shape)//4;cs=chart['coarse_logrho']
             mass=(z[(...,*map(slice,a,b))].double()*cs['std'][0]+cs['mean'][0]).exp()
             rho=L.m.decode_density(mass,u.double()*chart['fine_residual']['std'][0])
             assert ((L.block_mean(rho)/mass-1).abs().max()<1e-10) and rho.min()>0
             rho=rho[0,0].numpy()
             seed=int(L.c.digest(['spatial-exterior-cap-v1','ph006',cap,draw])[:15],16)
+            mark('start exterior and tides')
             f,_=exterior.complete_density(rho,sup,prior,np.random.default_rng(seed),'learned',32)
             t=L.tidal.convolve(f-1,kernels,shape,workers=8)
             np.testing.assert_allclose(t[...,[0,3,5]].sum(-1),rho[sl]-1,atol=2e-8)
             collected[v].append(np.concatenate([rho[sl][...,None],L.tidal.eigensystem(t)],axis=-1).reshape(-1,4)[cells])
+            if draws==1:
+                path=out/(row['pair_id']+f'_draw{draw:02d}_view{v}.npz')
+                tmp=path.with_suffix('.partial.npz')
+                np.savez(tmp,pred=collected[v][-1],truth=truth,cells=cells)
+                os.replace(tmp,path)
+            mark('end profile')
         np.savez(out/(row['pair_id']+f'_draw{draw:02d}.npz'),pred=np.stack([x[-1] for x in collected]),truth=truth,cells=cells)
         if draw+1 in (8,16,32):
             rows=[]
@@ -223,4 +235,20 @@ def main():
     L.c.atomic_json(out/'COMPLETE.json',dict(regions=order,draws=32,phase='ph006',seed=27183))
 
 
-if __name__=='__main__':main()
+def timing():
+    L.c.require_compute();L.phase='ph006';L.freeze()
+    key='ph006_NGC_s3_interior_00'
+    row=next(r for r in L.rows('NGC') if r['pair_id']==key)
+    cells=np.load(prep/(key+'.npy'))
+    assert digest(cells)==L.read(prep/'CELLS.json')['pairs'][key]['cell_hash']
+    cache=[root/'cfm_jade_test_62611075'/(key+f'_view{v}.npz') for v in range(3)]
+    out.mkdir(exist_ok=False)
+    L.c.atomic_json(out/'INPUTS.json',{str(p):L.c.sha256(p) for p in cache})
+    chart,models=init_models()
+    score_region(row,cache,cells,chart,models,draws=1)
+
+if __name__=='__main__':
+    import sys
+    if sys.argv[1:]==['--time-one']:timing()
+    elif not sys.argv[1:]:main()
+    else:raise SystemExit('expected --time-one or no arguments')
