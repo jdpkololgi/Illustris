@@ -1,6 +1,7 @@
 """Matched physical-eigenvalue evaluation of the parent P12-B checkpoint."""
 import json
 import os
+import time
 from pathlib import Path
 import numpy as np
 import torch
@@ -51,6 +52,18 @@ def predict(rank,out):
             adapter=loader.field_adapter(ph)
             for group in groups[rank::4]:
                 k=int(core[group[0]])
+                if final:
+                    parts=out/'parts'/ph
+                    parts.mkdir(exist_ok=True,parents=True)
+                    part=parts/f'{k}.npz'
+                    if part.exists():
+                        with np.load(part) as saved:
+                            np.testing.assert_array_equal(saved['i'],group)
+                            result.append(saved['metrics'])
+                        indices.extend(group)
+                        continue
+                    if time.time()>=float(os.environ.get('P12_CPU_STOP','inf')):
+                        return
                 b=parent.patch(ph,k)
                 a,_=adapter.authoritative(k)
                 perm=np.argsort(a)
@@ -64,6 +77,10 @@ def predict(rank,out):
                 t=model.flow.draw(h,loc,depth,d,z)
                 draws=eigenvalues(t*std+mean).transpose(0,1).cpu().numpy()
                 result.append(summarize(draws,b['truth'][take]))
+                if final:
+                    temp=part.with_suffix('.tmp.npz')
+                    np.savez(temp,i=group,metrics=result[-1])
+                    temp.replace(part)
                 indices.extend(group)
             np.savez(out/f'{ph}_{rank}.npz',i=indices,metrics=np.concatenate(result))
             print(ph,rank,'done',flush=True)
