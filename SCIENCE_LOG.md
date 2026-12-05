@@ -1502,3 +1502,7 @@ The epoch-1 seed-42 checkpoint trained one patch at a time. Switching its 13 bac
 | Macro physical R² (λ₁, λ₂, λ₃), equal shell and phase weights. Running moments (−0.1061, −0.0642, −0.0418), patch moments (0.2105, 0.2759, 0.2567) | Paired disjoint development confirmation sample, 192,563 galaxies | ph006/012/013 | [0.01,0.55) | [litept_patch_normalization_20261202, confirmation](docs/evidence/p12/litept_patch_normalization_20261202.json) |
 
 Full-development scoring and convergence remain open. The pinned training job uses the original evaluation rule, including for best-checkpoint selection.
+
+## 2026-12-05 — Frozen P12-A v2 runs on CPU under the registered sampling interventions
+
+Maximum absolute CPU vs archived GPU encoder difference | same parent rows, development replay (two SGC rows and one NGC row) | ph006 | corrected [0.01,0.55) contract, not a shell-wide measurement | /pscratch/sd/d/dkololgi/abacus/p12a_cpu_view_62698398/PILOT_COMPLETE.json. Differences were 2.54e-7 or less in SGC and 4.77e-7 or less in NGC, below 2e-6. Readback verified 109 SGC and one NGC common query across all 19 arms per cap, with finite ordered posterior draws and the intended survey covariate changes. This is encoder numerical parity and posterior pipeline integrity, not draw-by-draw GPU posterior parity or evidence for sampling robustness. No change to VACv2.
