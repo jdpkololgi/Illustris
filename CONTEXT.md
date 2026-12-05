@@ -1,13 +1,13 @@
 # CONTEXT.md — Illustris Live State Dashboard
 
-**Last Modified:** 2026-12-02 (sampling challenger implementations; P12 real-data checks pending).
+**Last Modified:** 2026-12-04 (Paper 3 ready to write).
 Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational receipts are in `RUN_LOG.md`.
 
 ---
 
 ## 1. Active Deliverables & Scope
 
-- **Survey sampling.** Test P12-A (staged), P12-B (joint final candidate), and CFM on paired sampling views. Count-induced bias is unmeasured. [CFM plan](docs/handoff_cfm_sampling_20261202.txt) · [P12 plan](docs/handoff_p12_sampling_20261202.txt).
+- **Survey sampling.** P12 staged/joint tests are separate from the completed regional CFM stress test. [P12 plan](docs/handoff_p12_sampling_20261202.txt).
 
 - **Encoder comparison.** Compare matched development learning curves through epoch 4; see the scorecard below. Preserve active encoder jobs.
 
@@ -24,6 +24,7 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 
 | metric | split_type | phase_set | z_range | artifact_id |
 | --- | --- | --- | --- | --- |
+| Density fair CRPS: training-like 0.223, equal-total 0.213, Loa-like 0.183 | matched regional sampling, 32 draws | Jade ph006 NGC interior | intervention [0.45,0.55) | [scores](docs/evidence/cfm_jade_ph006_ngc_scores32.json) |
 | Macro λ₁ R², seed 42. Epoch 2: U-Net 0.5092, window 0.4562, large-kernel 0.4165. Epoch 3: U-Net 0.5666, window 0.5381 | Whole-phase development, equal phase and shell weights | ph006/012/013 | [0.01,0.55) | [scorecard](docs/evidence/p12/encoder_sweep_matched_20261129.json) (development_curves_20261130) |
 | Assigned mock / catalogue counts: Loa 1.286, Matterhorn 1.110, Nevis 1.106 | assigned Bright, unweighted, same cap/sky mask 410405895931, pooled caps, catalogue-quality references | ph006 vs observed | [0.45,0.55) | [shells](docs/figures/jade_ph006_da2_20261130/shells.csv) |
 | Bright parent / Loa counts in highest shell, v0 0.768, v0.1 0.704, archived v0.1 2.204, official v1 1.881 | observed-space parent r<19.5 / Loa quality25, pooled caps, identical NSIDE256 mask 410405895931, no extra native Y5 cut | ph000 and Loa | [0.45,0.55) | [shell counts](docs/figures/cutsky_parent_nz_20261130/shell_counts.csv) |
@@ -50,7 +51,7 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 1. **Mock selection.** ph006 Loa-era imaging/tile/AltMTL/HPmapcut comparison complete. Multiphase radial selection and spectroscopic success remain. Piat `forFA0.fits`–`forFA24.fits` are readable; private raw cutskies and official single-file v1 have distinct provenance. Producer links from targets to raw revisions remain outstanding.
 2. **Loa/Paper 2.** Use the completed v2 product with its blind calibration limitations and the Abacus training prior documented. A future mock change needs new validation of the galaxy selection, positions, truth links and posterior transfer.
    **P12 step 1 checks passed:** Staged OOF export/assembly/posterior wired; 11 synthetic tests pass. Real loader replay passed on one core per cap of ph000/006, all ten views. Full-size GPU joint/frozen smoke passed exact checkpoint restart; only joint changes encoder weights. Both allocations released. No production retraining/calibration; efficient input materialization and preregistered scoring remain. [Receipts](docs/evidence/p12/sampling_step1_checks_20261202.json).
-3. **Paper 3.** Frozen Loa: 32 draws/cap. [Audit](docs/paper3_cfm_scientific_audit_20261128.md). [Sampling challenger](docs/cfm_sampling_challenger_v1.md): v2 code and both-cap real-input/full-network smoke passed (62433125, released). Twelve lightweight tests pass. No scientific retraining. Full 20-phase panel preparation and final depth reference still required. Receipts in RUN_LOG; graph refresh deferred.
+3. **Paper 3.** Write with the frozen original; trained challenger not promoted. Blind mocks are primary validation; Loa (32 draws/cap) is an application. Jade improved under Loa-like sampling but undercovered; no general transfer claim. [Audit](docs/paper3_cfm_scientific_audit_20261128.md).
 
 ## Pending Ideas
 

@@ -1,5 +1,15 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-12-04 — Paper 3: frozen original CFM under Loa-like radial sampling
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| Density bias / fair CRPS / 90% coverage / mean width: training-like −0.122 / 0.223 / 83.1% / 0.963; Loa radial shape at training total −0.102 / 0.213 / 82.8% / 0.975; Loa-like −0.037 / 0.183 / 84.8% / 0.962 | Paired regional stress test, 8,027 identical cells, fixed truth, one thinning seed (27183), 32 matched noise draws; original seed-17 EMA | Jade ph006 NGC interior | sampling intervention [0.45,0.55); outside unchanged | [complete scores and cell hash](docs/evidence/cfm_jade_ph006_ngc_scores32.json) |
+
+Loa-like sampling improved fair CRPS for all three ordered tides as well as density. The equal-total control improved CRPS less; radial shape matters even at fixed count. Density coverage did not improve by widening its intervals. Nominal 90% tidal coverages were 81.6%, 84.3% and 83.0% under Loa-like sampling. These intervals undercovered in this region. The three views change sampling within one parent, not galaxy formation, tracer bias or cosmology. Neither the cells nor the draws are independent phases. This is a window test, not cap-wide calibration or a perfectly Loa-like mock.
+
+Decision: write Paper 3 with the frozen original. On unthinned development mocks the trained challenger gained pooled coverage but worsened fair CRPS for density and all three tides (ph006/012/013, [0.01,0.55), paired development receipt: `$SCRATCH/abacus/e2e_field_v3/cfm_challenger_calibration_62603783/PAIRED.json`). Do not promote it. Use the [blind mock results](docs/evidence/lowz_cfm_blind_score_table.json) as primary validation and Loa as an application. Additional regions, caps and independent phases would be needed for a general sampling-transfer claim, not to begin writing.
+
 ## Corrected CFM checkpoint comparison on development phases (2026-12-03)
 
 | metric | split_type | phase_set | z_range | artifact_id |
