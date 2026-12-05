@@ -1,0 +1,14 @@
+{
+  "model": "configs/p12a_lowz_blind_v2_freeze.json",
+  "views": "configs/shared_sampling_views_20261202_v1.json",
+  "device": "cpu",
+  "phases": ["ph006","ph012","ph013"],
+  "caps": ["SGC","NGC"],
+  "science_edges": [0.01,0.25,0.35,0.45,0.55],
+  "population": "Fixed parent cores and common retained TARGETIDs across all views and seeds; identical truth and parent evaluation weights. Pilot uses lowest populated eligible core ID per cap of ph006, not for science scoring. Full comparison uses all eligible cores; report missing strata.",
+  "response": "Matched: thin counts and multiply fold radial selection by recorded inclusion probabilities before CIC expectation; multiply full-selection posterior density covariate by the same local inclusion probability. Stale: identical thinned counts, unchanged fold expectation and full-selection density. Geometry, exposure, fold assignment, distance and redshift unchanged.",
+  "draws": "256 draws per row, fixed sorted TARGETIDs within core; reset identical CPU random state before every view, identical chunking; use frozen v2 tau.",
+  "endpoints": "For every phase, shell and true environment report all physical eigenvalue mean errors and paired changes, 50/90 percent widths and coverage, energy score, SBC ranks, and difference of mean predicted P(knot) in true knots versus true voids at threshold 0.2. Separate parent absolute calibration and historical R3 failures from added bias. Report stale separately; not part of acceptance.",
+  "equivalence": "Primary matched arms: paired shell mean error change for each eigenvalue within +/-0.05 parent truth SD (phase/shell); 90 percent coverage loss no more than 0.03 absolute; void-knot discrimination loss no more than 0.05 absolute. These are additional practical margins, not claims that v2 passed the frozen absolute gates. Also report frozen shell gates and truth-class strata separately.",
+  "uncertainty": "Report phases separately, pooling caps by retained galaxy weights; show each view seed separately. For each phase resample registered spatial cores within cap with replacement, 2000 replicates, seed 12851, keeping all paired views and rows together. Use simultaneous 95 percent bootstrap max-deviation bands across shell/metric components within each primary profile and phase (scale by component bootstrap SD); require all profiles/phases and seeds within margins for a bounded robustness claim. Empty strata or intervals crossing a margin are inconclusive, not passes. No independent-volume confirmation."
+}
