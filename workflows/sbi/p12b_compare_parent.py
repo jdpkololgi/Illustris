@@ -26,14 +26,20 @@ def summarize(draws, truth):
 
 @torch.inference_mode()
 def predict(rank,out):
-    torch.set_num_threads(2)
-    torch.cuda.set_device(rank)
-    ck=torch.load(BASE/'p12b_parent_TGUqO8FZ/fit/checkpoint.pt',map_location='cpu',weights_only=False)
-    assert ck['cursor']==90200
-    model=Joint(READ(CONFIG)).cuda().eval()
+    final=os.environ.get('P12_FINAL_CPU')=='1'
+    if final:
+        from workflows.sbi.prepare_cfm_lowz_inputs import require_compute
+        require_compute()
+    torch.set_num_threads(int(os.environ.get('OMP_NUM_THREADS',2)) if final else 2)
+    device='cpu' if final else 'cuda'
+    if not final:torch.cuda.set_device(rank)
+    run='p12b_joint16_tOhJbN5a' if final else 'p12b_parent_TGUqO8FZ'
+    ck=torch.load(BASE/run/'fit/checkpoint.pt',map_location='cpu',weights_only=False)
+    assert ck['cursor']==(1385456 if final else 90200)
+    model=Joint(READ(CONFIG)).to(device).eval()
     model.load_state_dict(ck['model'])
     m,s,d=ck['transform']
-    mean,std=[torch.tensor(v,device='cuda') for v in (m,s)]
+    mean,std=[torch.tensor(v,device=device) for v in (m,s)]
     with load_contract('full') as loader:
         parent=Parent(loader)
         for ph in PH:
@@ -51,10 +57,10 @@ def predict(rank,out):
                 take=perm[np.searchsorted(a[perm],ids[group])]
                 np.testing.assert_array_equal(a[take],ids[group])
                 b['points']=b['points'][...,take,:]
-                x,pts,depth=arrays(b,'cuda')
+                x,pts,depth=arrays(b,device)
                 h,loc=model.encoder(x,pts)
                 torch.manual_seed(37000+int(ph[2:])*100000+k)
-                z=torch.randn(256,len(group),3,device='cuda')
+                z=torch.randn(256,len(group),3,device=device)
                 t=model.flow.draw(h,loc,depth,d,z)
                 draws=eigenvalues(t*std+mean).transpose(0,1).cpu().numpy()
                 result.append(summarize(draws,b['truth'][take]))
