@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+2026-12-06: CPU census 62753301 completed 0:0 in 00:01:02. Formal inference launcher: workflows/sbi/p12a_cpu_formal.slurm; partitions six phase/cap populations among 192 CPU workers, with one atomic output per completed core. No GPU request or job retry. Do not interpret partial shards as a completed phase.
+
 2026-12-05: CPU-only frozen P12-A sampling pilot 62698398 completed and released after 00:05:05; no GPU. Protocol 3d82767, runner bdb784d. Scratch: /pscratch/sd/d/dkololgi/abacus/p12a_cpu_view_62698398/{PILOT_COMPLETE,READBACK}.json. Both caps verified, 38 output shards; no scientific robustness scoring or follow-on submission.
 
 2026-12-03 P12-A supervised parent-only continuation from patch 339248 in /pscratch/sd/d/dkololgi/abacus/p12a_parent16_3Ui3x7eg. Four approved desi_g/regular waves submitted: 62545521 → 62545523 → 62545524 → 62545528. Slurm confirmed afterok dependencies, first pending on priority. Each wave requests 16 A100s on four nodes, 128 logical CPUs/node, four hours, Scratch, no requeue. Target cursor 1385456 (four epochs); per-job logs and continuation.ids in run directory.

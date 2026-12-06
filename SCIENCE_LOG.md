@@ -1,5 +1,9 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-12-06 — Frozen P12-A sampling comparison population fixed
+
+Common retained supported galaxies | repeated within-parent thinning, development, both caps | ph006/012/013 | [0.01,0.55) | `$SCRATCH/abacus/p12a_cpu_census_62753301/CENSUS_COMPLETE.json` (SHA-256 124f24acd82e15427912491ed8b5e58b57146f1660b2a2ee1172ffd156df7ae4). The four registered shells contain 1,565,255 / 611,480 / 24,091 / 2,920 rows; the joint population spans 29,921 phase/cap cores. This is the common-query estimand, not the full parent catalogue. Neither this census nor the CPU parity pilot measures bias. Evaluate the matched and stale expectations separately using the registered protocol; preserve pre-existing absolute-calibration failures.
+
 ## 2026-12-04 — Paper 3: frozen original CFM under Loa-like radial sampling
 
 | metric | split_type | phase_set | z_range | artifact_id |
