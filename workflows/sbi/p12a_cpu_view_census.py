@@ -28,9 +28,9 @@ def main():
             phroot = loader.root / 'phases' / phase
             ids = np.load(phroot / 'parent_targetid.npy', mmap_mode='r')
             z = np.load(phroot / 'parent_redshift.npy', mmap_mode='r')
-            geom = next(p for p in [base / 'p12a_lowz_20261029_v1' / phase / 'p12a_lowz_geometry_response' / 'GEOMETRY_RESPONSE_COMPLETE.json'] if p.is_file())
+            geom = base / 'p12a_lowz_20261029_v1' / phase / 'p12a_lowz_geometry_response' / 'GEOMETRY_RESPONSE_COMPLETE.json'
             marker = json.loads(geom.read_text())
-            assert marker['pass'] and marker['phase'] == phase
+            assert marker['geometry_features_ready'] and marker['phase'] == phase and marker['rows'] == len(ids)
             support = np.load(checked(marker['arrays']['support'], marker['array_sha256']['support']), mmap_mode='r')
             src = loader.phase_records[phase]['inputs']
             with np.load(checked(src['assignment'], src['assignment_sha256'])) as f:
