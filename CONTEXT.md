@@ -50,7 +50,7 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 
 1. **Mock selection.** ph006 Loa-era imaging/tile/AltMTL/HPmapcut comparison complete. Multiphase radial selection and spectroscopic success remain. Piat `forFA0.fits`–`forFA24.fits` are readable; private raw cutskies and official single-file v1 have distinct provenance. Producer links from targets to raw revisions remain outstanding.
 2. **Loa/Paper 2.** Use the completed v2 product with its blind calibration limitations and the Abacus training prior documented. A future mock change needs new validation of the galaxy selection, positions, truth links and posterior transfer.
-   **Frozen P12-A sampling comparison:** CPU pilot passed; census 62753301 covers 2,203,746 common rows, 29,921 cores, both caps, ph006/012/013. Formal CPU runner prepared; no sampling-bias result yet. [Protocol](configs/p12a_v2_sampling_replay_dec05.json). Keep no-count retraining separate.
+   **Frozen P12-A sampling comparison:** CPU pilot passed; census 62753301 covers 2,203,746 common rows, 29,921 cores, both caps, ph006/012/013. Formal inference submitted. Next: verify completeness, then compute registered paired shell scores and spatial-core bootstrap bands. No bias result yet. [Protocol](configs/p12a_v2_sampling_replay_dec05.json).
 3. **Paper 3.** Write with the frozen original; trained challenger not promoted. Blind mocks are primary validation; Loa (32 draws/cap) is an application. Jade improved under Loa-like sampling but undercovered; no general transfer claim. [Audit](docs/paper3_cfm_scientific_audit_20261128.md).
 
 ## Pending Ideas

@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+2026-12-06: Submitted formal P12-A CPU inference array 62754069, tasks 0–23 (12 concurrent), desi/regular, one CPU node and 128 physical cores per task, 12 h/task, no requeue, zero GPUs. Slurm verified 24 pending tasks on submission. Source 8edae47ad7ffcbcf78ea4960b141d4d318ff1ec6. Output: `$SCRATCH/abacus/p12a_formal_62754069/{ph006,ph012,ph013}/{SGC,NGC}`; require all census core outputs and 192 worker receipts before aggregate scoring. No dependent scoring or retry allocation submitted.
+
 2026-12-06: CPU census 62753301 completed 0:0 in 00:01:02. Formal inference launcher: workflows/sbi/p12a_cpu_formal.slurm; partitions six phase/cap populations among 192 CPU workers, with one atomic output per completed core. No GPU request or job retry. Do not interpret partial shards as a completed phase.
 
 2026-12-05: CPU-only frozen P12-A sampling pilot 62698398 completed and released after 00:05:05; no GPU. Protocol 3d82767, runner bdb784d. Scratch: /pscratch/sd/d/dkololgi/abacus/p12a_cpu_view_62698398/{PILOT_COMPLETE,READBACK}.json. Both caps verified, 38 output shards; no scientific robustness scoring or follow-on submission.
