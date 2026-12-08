@@ -1,0 +1,224 @@
+{
+  "1": {
+    "a": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_loa_preparation_61911547/OBSERVED.fits",
+    "b": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_loa_response_61911856/NGC/map_62099144/CAP_MAP.h5:rho_draw0",
+    "c": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_loa_response_61911856/NGC/predictions/draw_001/density/FIELD.h5:rho",
+    "d": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_loa_response_61911856/NGC/map_62099144/CAP_MAP.h5:web_probability[...,2]",
+    "cap": "Loa NGC",
+    "draw_ids": [
+      0,
+      1
+    ],
+    "vote_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "support": "shell >= 0 in CAP_MAP",
+    "selected_by": "fixed Cartesian anchor (-340,-65,110), snapped down to grid; 32 x 32 x 1 cells",
+    "lower": [
+      -345.06600000000003,
+      -67.66000000000008,
+      108.25599999999997
+    ],
+    "upper": [
+      -128.55400000000003,
+      148.85199999999992,
+      115.02199999999998
+    ],
+    "galaxies": 6180,
+    "density_limits": [
+      0.27518068373203275,
+      2.505782051086426
+    ],
+    "units": "Mpc/h; R7 rho/mean; probability",
+    "display": "nearest cell; pooled supported 1st/99th percentiles"
+  },
+  "2": {
+    "inputs": "/global/u2/d/dkololgi/TNG/Illustris/docs/figures/lowz_loa_transfer_61911856/counts.json",
+    "panels": "a,c NGC; b,d SGC",
+    "phases": [
+      "ph006",
+      "ph012",
+      "ph013"
+    ],
+    "support": "common NSIDE 256 random-0 occupied cap/photometric-system pixels",
+    "aggregation": "unweighted counts per original shell; individual phases; phase-specific ratios"
+  },
+  "3": {
+    "inputs": [
+      "configs/lowz_cfm_confirmation_release_v1.json",
+      "docs/paper3_lowz_cfm_development.md"
+    ],
+    "phase": "one seed-17 member in either cap",
+    "panels": "single deployed pathway; arrows follow the same member"
+  },
+  "4": {
+    "inputs": "/global/u2/d/dkololgi/TNG/Illustris/docs/evidence/lowz_cfm_blind_score_table.json",
+    "panels": "a,c ph018; b,d ph019. Top fair_crps; bottom coverage90",
+    "support": "all registered supported cells, both caps, 0.01 <= z < 0.55",
+    "draw_ids": "0-31 per cap and phase; 32 matched count-reference members",
+    "aggregation": "one vote per cell; empirical 5th to 95th percentiles"
+  },
+  "5": {
+    "a": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_cfm_blind_confirmation_v1/blind_score_61911489/ph018_truth.npy",
+    "bc": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_cfm_blind_confirmation_v1/ph018/NGC/predictions/draw_{000..031}/density/FIELD.h5",
+    "de": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/blind_local_power_62103650/{ph018,ph019}.json",
+    "geometry": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_cfm_blind_confirmation_v1/GEOMETRY_FROZEN.json",
+    "support": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_cfm_blind_confirmation_v1/matched_reference_v1/ph018_NGC.h5:ph018_NGC_s0_interior_00",
+    "selected_by": "first registered ph018 pair, local z index 8, member 0",
+    "origin": [
+      -243.57600000000002,
+      -47.36200000000008,
+      -6.7660000000000196
+    ],
+    "slice_z": [
+      47.36199999999998,
+      54.12799999999998
+    ],
+    "pair": "ph018_NGC_s0_interior_00",
+    "density_limits": [
+      0.4507551059126854,
+      2.4807785479604836
+    ],
+    "units": "R7 rho/mean, length Mpc/h; k h/Mpc",
+    "aggregation": "32 draws averaged then median over 16 registered 32x16x16 windows/phase; mean removed on support, zero fluctuation elsewhere",
+    "edges": [
+      0.025,
+      0.1,
+      0.2,
+      0.3,
+      0.363,
+      0.464
+    ]
+  },
+  "6": {
+    "inputs": [
+      "/global/u2/d/dkololgi/TNG/Illustris/docs/evidence/paper3_audit_20261128/regions.csv.gz",
+      "/global/u2/d/dkololgi/TNG/Illustris/docs/evidence/paper3_audit_20261128/heldout_regions.csv.gz",
+      "/global/u2/d/dkololgi/TNG/Illustris/docs/evidence/paper3_audit_20261128/all_phase_scores.csv",
+      "/global/u2/d/dkololgi/TNG/Illustris/docs/evidence/paper3_audit_20261128/heldout_protocol.md",
+      "/global/u2/d/dkololgi/TNG/Illustris/docs/evidence/paper3_audit_20261128/replay_bundle.zip"
+    ],
+    "panels": "columns ph006/012/013/018/019; top mean empirical CRPS; bottom residual rank minus coherent within region",
+    "draw_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "shuffle_seed": 711,
+    "units": "dimensionless filament-indicator covariance; 6.766 Mpc/h per cell",
+    "aggregation": "equal weights over 16 paired regions per phase, same supported endpoints; positive axial lags 1,2,4"
+  },
+  "7": {
+    "a": [
+      "/pscratch/sd/d/dkololgi/abacus/cfm_thinning_refinement_62605993/COMPLETE.json",
+      "/pscratch/sd/d/dkololgi/abacus/cfm_tensor_replay_62608228/COMPLETE.json"
+    ],
+    "bc": "/pscratch/sd/d/dkololgi/abacus/cfm_jade_test_62626515/ph006_NGC_s3_interior_00_scores32.json",
+    "qualification": "two separate one-window ph006 NGC illustrations; matched response only; no stale-response or long radial mode score",
+    "a_region": "ph006_NGC_s0_boundary_00",
+    "a_cells": 5779,
+    "a_z": [
+      0.01,
+      0.15
+    ],
+    "a_draws": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "a_units": "paired prediction shift, mean over identical cells; error bars draw MCSE",
+    "bc_region": "ph006_NGC_s3_interior_00",
+    "bc_cell_sha": "1bf44fcdb9e6d75c2cd093d3888daf5072d81d1167651b195df189b59cb972b7",
+    "bc_cells": 8027,
+    "bc_draws": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "bc_units": "dimensionless mean error and percent central 90% coverage; fixed thinning seed 27183",
+    "bc_intervention": "0.45 <= z < 0.55 only; regional cell aggregate",
+    "unthinned_comparison": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/cfm_challenger_calibration_62603783/PAIRED.json"
+  }
+}

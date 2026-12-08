@@ -1,0 +1,84 @@
+{
+  "fig1.pdf": {
+    "width_mm": 178.542,
+    "height_mm": 166.37,
+    "embedded_fonts": [
+      "GCWXDV+DejaVuSans-Oblique",
+      "BMQQDV+DejaVuSans"
+    ],
+    "minimum_stroke_pt": 0.6,
+    "minimum_effective_dpi": 500.0,
+    "sha256": "96c90af45f6f623216cbddf3159b5c60d4ddaf7adee6e1e74defd8d6c25fd949",
+    "proof_pixels_identical": true
+  },
+  "fig2.pdf": {
+    "width_mm": 178.542,
+    "height_mm": 88.9,
+    "embedded_fonts": [
+      "BMQQDV+DejaVuSans"
+    ],
+    "minimum_stroke_pt": 0.6,
+    "minimum_effective_dpi": null,
+    "sha256": "faf47700d7f29d2994d445cda116805a10633de30ebcc38688d07e77daf14f53",
+    "proof_pixels_identical": true
+  },
+  "fig3.pdf": {
+    "width_mm": 178.542,
+    "height_mm": 43.18,
+    "embedded_fonts": [
+      "GCWXDV+DejaVuSans-Oblique",
+      "BMQQDV+DejaVuSans"
+    ],
+    "minimum_stroke_pt": 0.8,
+    "minimum_effective_dpi": null,
+    "sha256": "db5db435a8daeb04d17570daa89029ac78e4370442fae94f13ba95f8d5bf7247",
+    "proof_pixels_identical": true
+  },
+  "fig4.pdf": {
+    "width_mm": 178.542,
+    "height_mm": 90.17,
+    "embedded_fonts": [
+      "GCWXDV+DejaVuSans-Oblique",
+      "BMQQDV+DejaVuSans"
+    ],
+    "minimum_stroke_pt": 0.6,
+    "minimum_effective_dpi": null,
+    "sha256": "202f3bc09b922f6b5e731df6cf6d97db3d2b5318d834ce3270bec81254446608",
+    "proof_pixels_identical": true
+  },
+  "fig5.pdf": {
+    "width_mm": 178.542,
+    "height_mm": 101.6,
+    "embedded_fonts": [
+      "GCWXDV+DejaVuSans-Oblique",
+      "BMQQDV+DejaVuSans"
+    ],
+    "minimum_stroke_pt": 0.6,
+    "minimum_effective_dpi": 500.0,
+    "sha256": "c29e79a2fce6b7c11dacaedc1b40b0435df3aab8109348e3eddc7d2c717ac5f8",
+    "proof_pixels_identical": true
+  },
+  "fig6.pdf": {
+    "width_mm": 178.542,
+    "height_mm": 88.9,
+    "embedded_fonts": [
+      "BMQQDV+DejaVuSans"
+    ],
+    "minimum_stroke_pt": 0.6,
+    "minimum_effective_dpi": null,
+    "sha256": "bb5795867af51ed168f244866cfae198f78162fda2d5a117397c6206b4d42ac6",
+    "proof_pixels_identical": true
+  },
+  "fig7.pdf": {
+    "width_mm": 178.542,
+    "height_mm": 73.66,
+    "embedded_fonts": [
+      "GCWXDV+DejaVuSans-Oblique",
+      "BMQQDV+DejaVuSans"
+    ],
+    "minimum_stroke_pt": 0.6,
+    "minimum_effective_dpi": null,
+    "sha256": "b042bf6dbfc50aff0426a65ada6c2633f8e335433dc43572b7f0ea7a628a5604",
+    "proof_pixels_identical": true
+  }
+}
