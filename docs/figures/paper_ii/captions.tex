@@ -1,0 +1,48 @@
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{fig1.pdf}
+\caption{Joint tidal-eigenvalue draws for development galaxy 11794 in ph012. The star marks the simulated tide. The lines mark $\lambda_{\rm th}=0.2$. Draws to the right of the vertical line are knots. Draws on or to its left and above the horizontal line are filaments. Below the horizontal line, $\lambda_3$ distinguishes sheets from voids. Bars give the fraction of all 256 complete triplets in each class.}
+\label{fig:posterior-example}
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{fig2.pdf}
+\caption{Construction and application of the per-galaxy estimator. Each mock galaxy pairs an omitted-phase prediction and survey-response descriptors with a real-space tidal label. Dashed arrows show the trained transformations carried to Loa, where each spatial core receives a fixed fold encoder. The observed counts and footprint determine the inputs to the catalogue posterior.}
+\label{fig:estimator}
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{fig3.pdf}
+\caption{Observed BGS Bright surface density per unit redshift in Loa and the assigned DA2 Kibo AltMTL ph000 production mock. Counts have unit weight in bins of $\Delta z=0.01$. Both catalogues use the same random-supported HEALPix pixels ($N_{\rm side}=256$) with matching cap and photometric system, covering 4293.7 and 9684.7 deg$^2$ in the SGC and NGC, respectively. Loa uses Bright targets with galaxy spectra, ZWARN zero and $\Delta\chi^2\ge25$. Lower panels give the assigned-mock to Loa count ratio.}
+\label{fig:tracer-abundance}
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{fig4.pdf}
+\caption{Blind posterior ranks in ph018 and ph019. Upper panels show the empirical rank CDF minus uniform for the three registered softplus coordinates, using equal weight per eligible galaxy. Both phases failed the registered rank criterion. Lower panels show the later shell diagnostic in physical eigenvalues, averaging posterior mean minus truth with natural weights. Horizontal bars span the redshift bins. All three means shift down in the outer shell of ph019.}
+\label{fig:blind-calibration}
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{fig5.pdf}
+\caption{Reliability of assigned knot probabilities (left) and recovery of true knots by the most probable class (right) in the frozen blind samples. The diagonal denotes perfect reliability. Points at right mark lower edges of true-$\lambda_1$ bins with edges 0.2, 0.25, 0.3, 0.4, 0.6 and 9. The vertical line marks the class threshold. Lower panels show unweighted counts in probability bins of width 0.1 and the natural-weight share of true knots in each eigenvalue bin. Reliability and recall use the original natural weights.}
+\label{fig:knot-reliability}
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{fig6.pdf}
+\caption{The same 1,749 NGC Loa galaxies in observed redshift and right ascension, coloured by filament probability and by the full width of the central 68 per cent marginal interval for $\lambda_1$. The strip spans $130^\circ\leq\mathrm{RA}<150^\circ$, $-9^\circ\leq\mathrm{Dec}<-8^\circ$ (one degree thick) and $0.10\leq z<0.25$. All targets in the slice are displayed. Of these, 81 lack posterior support and are shown as grey crosses.}
+\label{fig:loa-slice}
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{fig7.pdf}
+\caption{Mass-matched knot-minus-void difference in quenched fraction for the Loa--Zou CIGALE join, with quenching defined by $\log_{10}(\mathrm{sSFR}/\mathrm{yr}^{-1})<-11$. Panels (a)--(g) give $\log_{10}(M_\star/M_\odot)$ intervals, using class-probability weights and matching in 0.05-dex mass cells. Adjacent $\Delta z=0.02$ bins are shown where the whole slice is complete and the sample passes the population cut. Error bars are 48-region spatial jackknife uncertainties. Panel (g) isolates the highest mass slice. Panel (h) pools complete masses above the rising floor in wider adjacent bins. Its error bars use the same jackknife, recomputed from the joined catalogue.}
+\label{fig:quenching}
+\end{figure*}

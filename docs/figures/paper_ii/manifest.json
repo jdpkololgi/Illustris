@@ -1,0 +1,419 @@
+{
+  "regenerate": "bash workflows/paper_ii/build.sh",
+  "single": "bash workflows/paper_ii/build.sh --fig 4",
+  "textwidth": "508 TeX pt, installed mnras.cls twocolumn",
+  "catalogue_receipt": "/pscratch/sd/d/dkololgi/graphweb_desi/catalogs/loa_v2_recovery_62254230/FULL_VAC_COMPLETE.json",
+  "estimator_sha256": "abc8a850687a4e50f7f1d29184ed255d19d739f640cd8feb496bea2358254ff8",
+  "catalogue_sha256": "57da18c72c4b881c64910f84aa474ca71b8af6c3ac3013033835b76ab7080458",
+  "historical_product": "v1 excluded",
+  "experimental_sampling": "December sampling replay excluded",
+  "figures": {
+    "1": {
+      "caption": "Joint tidal-eigenvalue draws for development galaxy 11794 in ph012. The star marks the simulated tide. The lines mark $\\lambda_{\\rm th}=0.2$. Draws to the right of the vertical line are knots. Draws on or to its left and above the horizontal line are filaments. Below the horizontal line, $\\lambda_3$ distinguishes sheets from voids. Bars give the fraction of all 256 complete triplets in each class.",
+      "metric": "class probability",
+      "split_type": "locked development example",
+      "phase_set": "ph012",
+      "z_range": "[0.01,0.55)",
+      "artifact_id": [
+        "/pscratch/sd/d/dkololgi/abacus/p12a_dev_deploy_9205ab6/PREPARED.json",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_dev_deploy_9205ab6/DEPLOYMENT_RESULT.json",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_dev_deploy_9205ab6/ph012_rows.npz",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_development_table_62094904/selection_sample.npz",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_fmpe_sweep_20261128_095646/runs/cos150_s42/raw_e150.pt",
+        "/global/u2/d/dkololgi/TNG/Illustris/configs/p12a_lowz_blind_v2_freeze.json",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_dev_deploy_9205ab6/draws/adopted_fold_rank6.npz"
+      ],
+      "details": {
+        "parent_node_id": 11794,
+        "cap": 1,
+        "table_index": 346900,
+        "shard": "/pscratch/sd/d/dkololgi/abacus/p12a_dev_deploy_9205ab6/draws/adopted_fold_rank6.npz",
+        "probabilities": [
+          0.0,
+          0.00390625,
+          0.56640625,
+          0.4296875
+        ],
+        "truth": [
+          0.10584289580583572,
+          0.7875146269798279,
+          1.0749025344848633
+        ],
+        "all_draw_shards": "/pscratch/sd/d/dkololgi/abacus/p12a_dev_deploy_9205ab6/draws/adopted_fold_rank*.npz",
+        "selection": "ph012 adopted/fold, both probabilities in [0.25,0.65], minimum parent_node_id then cap then table index; truth read after selection",
+        "weights": "equal draws"
+      },
+      "source_hashes": {
+        "/pscratch/sd/d/dkololgi/abacus/p12a_dev_deploy_9205ab6/PREPARED.json": "9f12a18f0260d06d724778f3f8de4d516d0a6933c446949f387064a32e003acd",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_dev_deploy_9205ab6/DEPLOYMENT_RESULT.json": "578464aeb62cfd3bce79f5015667e4d13141a4e11193f2bb1c46fca3de2b8bea",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_dev_deploy_9205ab6/ph012_rows.npz": "58f4cd7e09722cf2678a31db40e4032e23ca3b542482f87ca8506a1a45cffc38",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_development_table_62094904/selection_sample.npz": "9f792dd000cadffdd72e5270ffa3d6bf172e6f3704aa31006b965acb0b86fef9",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_fmpe_sweep_20261128_095646/runs/cos150_s42/raw_e150.pt": "abc8a850687a4e50f7f1d29184ed255d19d739f640cd8feb496bea2358254ff8",
+        "/global/u2/d/dkololgi/TNG/Illustris/configs/p12a_lowz_blind_v2_freeze.json": "46a53300003439e3e9af907d86a19507d8b71b32ca100337d0894e21924829fe",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_dev_deploy_9205ab6/draws/adopted_fold_rank6.npz": "149c8cf90f36edc2b6719a566a30bc2221cda1679333e8b07fd4a0af12ae8990"
+      },
+      "artwork_check": {
+        "width_mm": 178.542,
+        "minimum_stroke_pt": 0.5,
+        "effective_dpi": null,
+        "embedded_fonts": [
+          "GCWXDV+DejaVuSans-Oblique",
+          "BMQQDV+DejaVuSans"
+        ],
+        "sha256": "e085f601b123905b856c37d825137efa73ce9a9e5041023d87ef6d6ebd586574"
+      }
+    },
+    "2": {
+      "caption": "Construction and application of the per-galaxy estimator. Each mock galaxy pairs an omitted-phase prediction and survey-response descriptors with a real-space tidal label. Dashed arrows show the trained transformations carried to Loa, where each spatial core receives a fixed fold encoder. The observed counts and footprint determine the inputs to the catalogue posterior.",
+      "metric": "estimator construction",
+      "split_type": "training and application",
+      "phase_set": "training folds and Loa",
+      "z_range": "[0.01,0.55)",
+      "artifact_id": [
+        "/global/u2/d/dkololgi/TNG/Illustris/configs/p12a_lowz_blind_v2_freeze.json",
+        "/pscratch/sd/d/dkololgi/graphweb_desi/catalogs/loa_v2_recovery_62254230/FULL_VAC_COMPLETE.json"
+      ],
+      "details": {
+        "selection": "schematic of frozen deployment"
+      },
+      "source_hashes": {
+        "/global/u2/d/dkololgi/TNG/Illustris/configs/p12a_lowz_blind_v2_freeze.json": "46a53300003439e3e9af907d86a19507d8b71b32ca100337d0894e21924829fe",
+        "/pscratch/sd/d/dkololgi/graphweb_desi/catalogs/loa_v2_recovery_62254230/FULL_VAC_COMPLETE.json": "558e4228a57c19d1ba299d00838131aaa2ef968d6bf78fc1c08df1a9c0033357"
+      },
+      "artwork_check": {
+        "width_mm": 178.542,
+        "minimum_stroke_pt": 0.65,
+        "effective_dpi": null,
+        "embedded_fonts": [
+          "EVICAO+DejaVuSans-Bold",
+          "BMQQDV+DejaVuSans"
+        ],
+        "sha256": "19146433c9957ecd90c644f27ba8e34bdbe61b94231c1b9bf481b55b0c40a904"
+      }
+    },
+    "3": {
+      "caption": "Observed BGS Bright surface density per unit redshift in Loa and the assigned DA2 Kibo AltMTL ph000 production mock. Counts have unit weight in bins of $\\Delta z=0.01$. Both catalogues use the same random-supported HEALPix pixels ($N_{\\rm side}=256$) with matching cap and photometric system, covering 4293.7 and 9684.7 deg$^2$ in the SGC and NGC, respectively. Loa uses Bright targets with galaxy spectra, ZWARN zero and $\\Delta\\chi^2\\ge25$. Lower panels give the assigned-mock to Loa count ratio.",
+      "metric": "surface density and count ratio",
+      "split_type": "common random-supported cap pixels",
+      "phase_set": "ph000 and Loa",
+      "z_range": "[0.01,0.55)",
+      "artifact_id": [
+        "/global/u2/d/dkololgi/TNG/Illustris/docs/figures/astra_bgs_nz_20261130/counts.json"
+      ],
+      "details": {
+        "mask_sha256": "410405895931174e1eabc544b693a3f5a65a45155ccf1f189f350f0d5c2c3950",
+        "selections": {
+          "Loa": "DA2 loa-v1 v2.1 BGS_BRIGHT_full_HPmapcut, Z_not4clus, BGS_TARGET bit 2 (value), ZWARN=0, DELTACHI2>=25, SPECTYPE=GALAXY; prepared OBSERVED.fits.",
+          "Matterhorn": "DA3 matterhorn-v2 v0.1 full HPmapcut Bright, same quality and target selection as Loa.",
+          "Nevis": "DA3 nevis-v2test 0.2 full HPmapcut Bright, same quality and target selection as Loa.",
+          "Matterhorn clustering": "DA3 matterhorn-v2 v0.1 nonKP BGS_BRIGHT_clustering.dat.fits, Z, unweighted.",
+          "Our post-FA": "Frozen ph000 observed geometry from DA2 altmtl0/kibo-v1/mock0 BGS_BRIGHT_full_HPmapcut.dat.fits.",
+          "Valeria pre-FA Bright": "Y5 ph000 CutSky BGS v0, observed-space Z, R_MAG_APP<19.5.",
+          "v0.1 pre-FA Bright": "SecondGen ph000 CutSky BGS v0.1, IN_Y5!=0, observed-space Z, R_MAG_APP<19.5.",
+          "Valeria post-FA Bright": "DA3 Matterhorn AltMTL BGS_ANY, RSD-space Z, TARGETID join to masked forFA0.fits; (BGS_TARGET & 2)!=0.",
+          "Valeria post-FA ANY": "Same DA3 Matterhorn AltMTL parent with all target classes."
+        },
+        "split_type": "unweighted observed-space galaxies on identical NSIDE256 RING random-supported cap/PHOTSYS pixels",
+        "files": {
+          "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_loa_preparation_61911547/ANGULAR.npz": {
+            "bytes": 1204919,
+            "mtime_ns": 1795521387000000000
+          },
+          "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/coupled_20260918_v1/observations/ph000/angular/angular_generation_1789765238332083649.npz": {
+            "bytes": 1203782,
+            "mtime_ns": 1789765238000000000
+          },
+          "/global/cfs/cdirs/desi/users/vtorresg/astra-mocks-kp/data/LSScats/z/BGS_ANY_0_clustering.ran.fits": {
+            "bytes": 3445470720,
+            "mtime_ns": 1793736594190462115
+          },
+          "/global/cfs/cdirs/desi/survey/catalogs/DA3/LSS/matterhorn-v2/LSScats/v0.1/nonKP/BGS_BRIGHT_0_clustering.ran.fits": {
+            "bytes": 3711421440,
+            "mtime_ns": 1791026947000000000
+          },
+          "/global/cfs/cdirs/desi/survey/catalogs/DA3/LSS/nevis-v2test/LSScats/0.2/BGS_BRIGHT_0_full_HPmapcut.ran.fits": {
+            "bytes": 8820918720,
+            "mtime_ns": 1795063270000000000
+          },
+          "/global/cfs/cdirs/desi/users/vtorresg/astra-mocks-kp/data/LSScats/FA_files/forFA0.fits": {
+            "bytes": 3163916160,
+            "mtime_ns": 1793804045991801645
+          },
+          "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_loa_preparation_61911547/OBSERVED.fits": {
+            "bytes": 250747200,
+            "mtime_ns": 1795521451000000000
+          },
+          "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/coupled_20260918_v1/observations/ph000/observed_geometry.fits": {
+            "bytes": 233184960,
+            "mtime_ns": 1789762757000000000
+          },
+          "/global/cfs/cdirs/desi/users/vtorresg/astra-mocks-kp/data/LSScats/z/BGS_ANY_clustering.dat.fits": {
+            "bytes": 1438410240,
+            "mtime_ns": 1793736383425413960
+          },
+          "/global/cfs/cdirs/desi/users/vtorresg/astra-mocks-kp/data/cutsky/z/cutsky_BGS_z0.200_AbacusSummit_base_c000_ph000.fits": {
+            "bytes": 2437876800,
+            "mtime_ns": 1793734891757190962
+          },
+          "/global/cfs/cdirs/desi/cosmosim/SecondGenMocks/AbacusSummit/CutSky/BGS/v0.1/z0.200/cutsky_BGS_z0.200_AbacusSummit_base_c000_ph000.fits": {
+            "bytes": 6645378240,
+            "mtime_ns": 1706807554000000000
+          },
+          "/global/cfs/cdirs/desi/survey/catalogs/DA3/LSS/matterhorn-v2/LSScats/v0.1/nonKP/BGS_BRIGHT_clustering.dat.fits": {
+            "bytes": 1057135680,
+            "mtime_ns": 1791026657000000000
+          },
+          "/global/cfs/cdirs/desi/survey/catalogs/DA3/LSS/matterhorn-v2/LSScats/v0.1/BGS_BRIGHT_full_HPmapcut.dat.fits": {
+            "bytes": 7574699520,
+            "mtime_ns": 1791024562000000000
+          },
+          "/global/cfs/cdirs/desi/survey/catalogs/DA3/LSS/nevis-v2test/LSScats/0.2/BGS_BRIGHT_full_HPmapcut.dat.fits": {
+            "bytes": 7073596800,
+            "mtime_ns": 1795101365000000000
+          },
+          "/global/cfs/cdirs/desi/cosmosim/SecondGenMocks/AbacusSummit/CutSky/BGS/v0/z0.200/cutsky_BGS_z0.200_AbacusSummit_base_c000_ph000.fits": {
+            "bytes": 6624452160,
+            "mtime_ns": 1697456423000000000
+          }
+        },
+        "phase": "ph000",
+        "area_deg2": [
+          4293.668921341852,
+          9684.714283797304
+        ],
+        "footprint_method": "Existing Loa and ph000 angular maps, intersected with random index 0 for Valeria post-FA and Matterhorn Bright clustering, and GOODHARDLOC rows in Nevis full HPmapcut random index 0. Same winning cap/PHOTSYS at NSIDE=256 required across all five surveys/maps; assigned galaxy sky position must agree with pixel cap. Nonempty pixels define area, with no fractional edge corrections."
+      },
+      "source_hashes": {
+        "/global/u2/d/dkololgi/TNG/Illustris/docs/figures/astra_bgs_nz_20261130/counts.json": "01e10afae201458a5a276ea848a33bfb886768bde6508666a234258d995043c8"
+      },
+      "artwork_check": {
+        "width_mm": 178.542,
+        "minimum_stroke_pt": 0.6,
+        "effective_dpi": null,
+        "embedded_fonts": [
+          "GCWXDV+DejaVuSans-Oblique",
+          "BMQQDV+DejaVuSans"
+        ],
+        "sha256": "07d48fba1398d12a3484193a5b83b839d298475867eec074ea8884942d1a46a3"
+      }
+    },
+    "4": {
+      "caption": "Blind posterior ranks in ph018 and ph019. Upper panels show the empirical rank CDF minus uniform for the three registered softplus coordinates, using equal weight per eligible galaxy. Both phases failed the registered rank criterion. Lower panels show the later shell diagnostic in physical eigenvalues, averaging posterior mean minus truth with natural weights. Horizontal bars span the redshift bins. All three means shift down in the outer shell of ph019.",
+      "metric": "rank CDF minus uniform and shell mean bias",
+      "split_type": "sealed blind eligible galaxies",
+      "phase_set": "ph018 and ph019 separately",
+      "z_range": "[0.01,0.55)",
+      "artifact_id": [
+        "/pscratch/sd/d/dkololgi/abacus/p12a_blind_v2_62190393/readout/BLIND_RESULT.json",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_blind_v2_62190393/predictions/BOTH_PHASES_FROZEN.json",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_blind_v2_62190393/truth/TRUTH_JOIN_COMPLETE.json",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_blind_shell_diag/SHELL_DIAG.json",
+        "/global/u2/d/dkololgi/TNG/Illustris/configs/p12a_lowz_blind_v2_freeze.json",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_fmpe_sweep_20261128_095646/runs/cos150_s42/raw_e150.pt"
+      ],
+      "details": {
+        "sorted_targetid_int64_le_sha256": {
+          "ph018": "9d482ce0548109437524f126d37b78ec74db647409fe80bde33e70f75dcaac3e",
+          "ph019": "55476100d35bd0f25401eb0ab2e8657a1b7e09f3fa63b82c27894d3ea75a432b"
+        },
+        "rows": {
+          "ph018": 24480,
+          "ph019": 24470
+        },
+        "selection": "registered truth-eligible, row identities checked against prediction seal; unweighted ranks, natural-weight physical biases"
+      },
+      "source_hashes": {
+        "/pscratch/sd/d/dkololgi/abacus/p12a_blind_v2_62190393/readout/BLIND_RESULT.json": "01876dccea8ffa17117adc4714090a829bedd3cc11e912e9ee391914ca8d50e8",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_blind_v2_62190393/predictions/BOTH_PHASES_FROZEN.json": "c58a5ffab65d5f4807f1f3fb318f98e11ff65926629ee9835916f30179163413",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_blind_v2_62190393/truth/TRUTH_JOIN_COMPLETE.json": "ccf9a3babbb9b6babf69e817f04e7f08a560d885af720805c5d93b9be18fe38f",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_blind_shell_diag/SHELL_DIAG.json": "86147474a6331bcea2502794bfb754f007f5fbc7cecb401ae0fadc961f986e15",
+        "/global/u2/d/dkololgi/TNG/Illustris/configs/p12a_lowz_blind_v2_freeze.json": "46a53300003439e3e9af907d86a19507d8b71b32ca100337d0894e21924829fe",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_fmpe_sweep_20261128_095646/runs/cos150_s42/raw_e150.pt": "abc8a850687a4e50f7f1d29184ed255d19d739f640cd8feb496bea2358254ff8"
+      },
+      "artwork_check": {
+        "width_mm": 178.542,
+        "minimum_stroke_pt": 0.6,
+        "effective_dpi": null,
+        "embedded_fonts": [
+          "GCWXDV+DejaVuSans-Oblique",
+          "BMQQDV+DejaVuSans"
+        ],
+        "sha256": "6d88ab940cf570c152ff0b6ac4a8bfeffdd9e720ee0c1f8570e0f7317664c244"
+      }
+    },
+    "5": {
+      "caption": "Reliability of assigned knot probabilities (left) and recovery of true knots by the most probable class (right) in the frozen blind samples. The diagonal denotes perfect reliability. Points at right mark lower edges of true-$\\lambda_1$ bins with edges 0.2, 0.25, 0.3, 0.4, 0.6 and 9. The vertical line marks the class threshold. Lower panels show unweighted counts in probability bins of width 0.1 and the natural-weight share of true knots in each eigenvalue bin. Reliability and recall use the original natural weights.",
+      "metric": "knot reliability and recall",
+      "split_type": "sealed blind eligible galaxies",
+      "phase_set": "ph018 and ph019 separately",
+      "z_range": "[0.01,0.55)",
+      "artifact_id": [
+        "/pscratch/sd/d/dkololgi/abacus/p12a_knot_diag/KNOT_DIAG.json",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_blind_v2_62190393/truth/TRUTH_JOIN_COMPLETE.json",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_blind_v2_62190393/predictions/BOTH_PHASES_FROZEN.json"
+      ],
+      "details": {
+        "true_knot_bin_counts": {
+          "ph018": [
+            367,
+            279,
+            383,
+            339,
+            227
+          ],
+          "ph019": [
+            384,
+            262,
+            382,
+            347,
+            272
+          ]
+        },
+        "selection": "eligible blind rows, original bins, probability bins retained at n>20",
+        "weights": "natural",
+        "sorted_targetid_int64_le_sha256": {
+          "ph018": "9d482ce0548109437524f126d37b78ec74db647409fe80bde33e70f75dcaac3e",
+          "ph019": "55476100d35bd0f25401eb0ab2e8657a1b7e09f3fa63b82c27894d3ea75a432b"
+        }
+      },
+      "source_hashes": {
+        "/pscratch/sd/d/dkololgi/abacus/p12a_knot_diag/KNOT_DIAG.json": "9aa1708ca3e8b558dc53a66ad61657a479155d9a1d36fa33ee1f060dcaebfb9d",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_blind_v2_62190393/truth/TRUTH_JOIN_COMPLETE.json": "ccf9a3babbb9b6babf69e817f04e7f08a560d885af720805c5d93b9be18fe38f",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_blind_v2_62190393/predictions/BOTH_PHASES_FROZEN.json": "c58a5ffab65d5f4807f1f3fb318f98e11ff65926629ee9835916f30179163413"
+      },
+      "artwork_check": {
+        "width_mm": 178.542,
+        "minimum_stroke_pt": 0.6,
+        "effective_dpi": null,
+        "embedded_fonts": [
+          "GCWXDV+DejaVuSans-Oblique",
+          "BMQQDV+DejaVuSans"
+        ],
+        "sha256": "94c7a1706c210b4a116b1b7b17772b035e9eb01824fe9527f4fbb2397537fbc8"
+      }
+    },
+    "6": {
+      "caption": "The same 1,749 NGC Loa galaxies in observed redshift and right ascension, coloured by filament probability and by the full width of the central 68 per cent marginal interval for $\\lambda_1$. The strip spans $130^\\circ\\leq\\mathrm{RA}<150^\\circ$, $-9^\\circ\\leq\\mathrm{Dec}<-8^\\circ$ (one degree thick) and $0.10\\leq z<0.25$. All targets in the slice are displayed. Of these, 81 lack posterior support and are shown as grey crosses.",
+      "metric": "filament probability and marginal interval width",
+      "split_type": "full catalogue geometry slice",
+      "phase_set": "Loa NGC",
+      "z_range": "[0.10,0.25)",
+      "artifact_id": [
+        "/pscratch/sd/d/dkololgi/graphweb_desi/catalogs/loa_v2_recovery_62254230/FULL_VAC_COMPLETE.json",
+        "/pscratch/sd/d/dkololgi/graphweb_desi/catalogs/loa_v2_recovery_62254230/DESI_LOA_P12A_LOWZ_V2.fits"
+      ],
+      "details": {
+        "selection": "NGC RA [130,150), z [0.10,0.25); lowest integer one-degree Dec bin from -20 to 79 with at least 500 galaxies and five unsupported: [-9,-8); all rows, no weights or thinning",
+        "n": 1749,
+        "unsupported": 81,
+        "id_sha256": "72e4e465c65c2be62ba450050bf56ea80666f3d02d592311d7eb18ecdc87a203"
+      },
+      "source_hashes": {
+        "/pscratch/sd/d/dkololgi/graphweb_desi/catalogs/loa_v2_recovery_62254230/FULL_VAC_COMPLETE.json": "558e4228a57c19d1ba299d00838131aaa2ef968d6bf78fc1c08df1a9c0033357"
+      },
+      "artwork_check": {
+        "width_mm": 178.542,
+        "minimum_stroke_pt": 0.6,
+        "effective_dpi": 480.0,
+        "embedded_fonts": [
+          "GCWXDV+DejaVuSans-Oblique",
+          "BMQQDV+DejaVuSans"
+        ],
+        "sha256": "2cd371730c6e0fdc70daf8eb81eb3f826887a88de595b5c13c8449c4fe9c3cb0"
+      }
+    },
+    "7": {
+      "caption": "Mass-matched knot-minus-void difference in quenched fraction for the Loa--Zou CIGALE join, with quenching defined by $\\log_{10}(\\mathrm{sSFR}/\\mathrm{yr}^{-1})<-11$. Panels (a)--(g) give $\\log_{10}(M_\\star/M_\\odot)$ intervals, using class-probability weights and matching in 0.05-dex mass cells. Adjacent $\\Delta z=0.02$ bins are shown where the whole slice is complete and the sample passes the population cut. Error bars are 48-region spatial jackknife uncertainties. Panel (g) isolates the highest mass slice. Panel (h) pools complete masses above the rising floor in wider adjacent bins. Its error bars use the same jackknife, recomputed from the joined catalogue.",
+      "metric": "matched quenched fraction contrast",
+      "split_type": "observational mass-complete join",
+      "phase_set": "Loa",
+      "z_range": "[0.01,0.55)",
+      "artifact_id": [
+        "/global/u2/d/dkololgi/GraphWeb_DESI/docs/figures/loa_v2_ssfr_v2/SSFR_ENV_V2.json",
+        "/pscratch/sd/d/dkololgi/graphweb_desi/outputs/loa_v2_cigale_62261394/join/DESI_LOA_P12A_CIGALE_JOIN.fits",
+        "/pscratch/sd/d/dkololgi/graphweb_desi/outputs/loa_v2_cigale_62261394/join/JOIN.json",
+        "/global/u2/d/dkololgi/GraphWeb_DESI/workflows/presentation/loa_v2_ssfr_env_v2.py"
+      ],
+      "details": {
+        "mass_complete_z_ranges": {
+          "9.0-9.5": [
+            0.01,
+            0.05
+          ],
+          "9.5-10.0": [
+            0.01,
+            0.09
+          ],
+          "10.0-10.5": [
+            0.01,
+            0.11
+          ],
+          "10.5-10.75": [
+            0.01,
+            0.19
+          ],
+          "10.75-11.0": [
+            0.03,
+            0.23
+          ],
+          "11.0-11.25": [
+            0.03,
+            0.31
+          ],
+          "11.25-11.5": [
+            0.05,
+            0.39
+          ]
+        },
+        "selection": "saved slices.Knot and raw_vs_matched.matched_pp",
+        "weights": "P_WEB, population-weighted matched mass cells",
+        "errors": "48 spatial regions, delete one; all archived fixed-slice estimates/errors and pooled estimates replayed",
+        "pooled_errors_pp": [
+          1.2436260736688642,
+          0.4893256644726121,
+          0.3156769220691301,
+          0.2544255724806831,
+          0.23698312037411973,
+          0.21660655389204256,
+          0.24717288231940476,
+          0.5728607201759334,
+          1.15024762230159,
+          1.4621559577172376,
+          1.7613298940749047
+        ]
+      },
+      "source_hashes": {
+        "/global/u2/d/dkololgi/GraphWeb_DESI/docs/figures/loa_v2_ssfr_v2/SSFR_ENV_V2.json": "2e13473167cd42bdbfd490701f692e08d62c2dbe1eda173c19ab0fc87b441735",
+        "/pscratch/sd/d/dkololgi/graphweb_desi/outputs/loa_v2_cigale_62261394/join/JOIN.json": "4be16da0683623f602c781424b15a968135f8ca3904f41b0027ac4ca57e2d6d7",
+        "/global/u2/d/dkololgi/GraphWeb_DESI/workflows/presentation/loa_v2_ssfr_env_v2.py": "9780de28791b44e43c07c10313fc87e7a5c375cae2aefdfba67214a862d6372f"
+      },
+      "artwork_check": {
+        "width_mm": 178.542,
+        "minimum_stroke_pt": 0.6,
+        "effective_dpi": null,
+        "embedded_fonts": [
+          "BMQQDV+DejaVuSans"
+        ],
+        "sha256": "f0cfd7a3e05d34b463af25586392a9bb306a4436ce6f0152cbe26c1fe9f3030c"
+      }
+    }
+  },
+  "artwork": {
+    "width_mm": 178.5415801854158,
+    "font": "DejaVu Sans, embedded TrueType",
+    "font_pt": 8,
+    "dense_marks_dpi": 480
+  },
+  "source_sha256": {
+    "render.py": "04247660d64e1b3aed5f12ed63e2b60a0435319a4ec6d14635768927723ba64a",
+    "check_artwork.py": "d9d0731425194813f96b9e14e86dc6123b2423f0f63fe72a55c71d9b1322a032",
+    "prepare.py": "1052cdc6411e50899e48d5848a56a1844e52ae5ada3850a6950425629a28be8f",
+    "quenching.py": "90bfd0c90296ea591118137ec1111f1b9b38a239d9997fb9369db5a390aef963",
+    "figures.py": "e9b18e4ab6608c93ec8324d4465a39ae6351b3aff78cd650af34f6dc4b6e287c"
+  },
+  "proof": {
+    "pages": 4,
+    "figures": 7,
+    "documentclass": "mnras"
+  }
+}
