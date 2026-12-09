@@ -1,0 +1,131 @@
+\documentclass[fleqn,usenatbib]{mnras}
+\usepackage{graphicx,amsmath,capt-of}
+\begin{document}\onecolumn
+\begin{center}\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth]{loa-comoving-slab.pdf}
+\makeatletter\let\@makecaption\SFB@makefigurecaption\makeatother\captionof{figure}{Loa tidal environments in a contiguous NGC volume centred on $(\mathrm{RA},\mathrm{Dec})=(155^\circ,15^\circ)$. The locator marks its direction and angular span. Each map shows the same 1,442 galaxies (1,442 supported), with no thinning, in Planck18 comoving coordinates projected along and east of the central sightline. The slab is 10 Mpc thick in the transverse north direction. Each dot gives a marginal posterior median. The training labels are tidal eigenvalues calculated from the simulation matter field at the galaxy position, with smoothing scale $7\,h^{-1}\,\mathrm{Mpc}$. The common colour scale crosses grey at the class threshold 0.2 and saturates at the pooled 0.5 and 99.5 percentiles. Empty sky carries no estimate. The catalogue contains 7,813,715 targets over $0.01\le z<0.55$, including 7,749,237 with 256 joint draws each.}
+\label{fig:loa-comoving-slab}
+\end{minipage}\end{center}
+
+\begin{center}\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth]{one-galaxy-posterior.pdf}
+\makeatletter\let\@makecaption\SFB@makefigurecaption\makeatother\captionof{figure}{Joint tidal-eigenvalue draws for development galaxy 11794 in ph012. The star marks the true mock eigenvalues. The lines mark $\lambda_{\rm th}=0.2$. Draws to the right of the vertical line are knots. Draws on or to its left and above the horizontal line are filaments. Below the horizontal line, $\lambda_3$ distinguishes sheets from voids. Bars give the fraction of all 256 complete triplets in each class.}
+\label{fig:one-galaxy-posterior}
+\end{minipage}\end{center}
+
+\clearpage
+\begin{center}\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth]{estimator-pipeline.pdf}
+\makeatletter\let\@makecaption\SFB@makefigurecaption\makeatother\captionof{figure}{Construction and application of the per-galaxy estimator. Each mock galaxy pairs an omitted-phase prediction and survey-response descriptors with a real-space tidal label. Dashed arrows show the trained transformations carried to Loa, where each spatial core receives a fixed fold encoder. The observed counts and footprint determine the inputs to the catalogue posterior.}
+\label{fig:estimator-pipeline}
+\end{minipage}\end{center}
+
+\begin{center}\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth]{core-ownership.pdf}
+\makeatletter\let\@makecaption\SFB@makefigurecaption\makeatother\captionof{figure}{Ownership and context for Loa TARGETID 39627624103807735. In the Cartesian slice, solid blue and orange squares (cores 18058 and 18788) are adjacent $64\,h^{-1}\,\mathrm{Mpc}$ cores with unique galaxy ownership. The star belongs to the blue core. Dashed and dot-dashed outlines show their overlapping inputs. Cells are 5 comoving Mpc wide. Each side extends by 48 cells (240 Mpc) before outward alignment to multiples of eight cells and clipping to the cap grid. The schematic shows galaxies (dots) and cell centres (crosses). Both galaxies lie inside the observed footprint. The angular mask at the cell centre permits reporting for only the left galaxy. The dashed blue computational boundary marks ownership.}
+\label{fig:core-ownership}
+\end{minipage}\end{center}
+
+\clearpage
+\begin{center}\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth]{encoder-channels.pdf}
+\makeatletter\let\@makecaption\SFB@makefigurecaption\makeatother\captionof{figure}{The three fields supplied to the frozen encoder around Loa TARGETID 39627624103807735, in network order. The 5 Mpc plane spans Cartesian $Z$ from -90.1 to -85.1 comoving Mpc. The star and orange square mark the same galaxy and output core in every map. Panel (a) preserves absolute tracer abundance through the standardised log count. Panel (b) compares counts with the fold-specific expectation. The black contour traces the valid contrast domain. Zero outside it is assigned by construction, whereas zero inside can indicate equal observed and expected counts. Panel (c) gives the smoothly tapered exposure. Saturation in (a,b) changes the display only.}
+\label{fig:encoder-channels}
+\end{minipage}\end{center}
+
+\begin{center}\begin{minipage}{\textwidth}
+\centering
+\makeatletter\let\@makecaption\SFB@maketablecaption\makeatother\captionof{table}{From observed quantities to the three inputs of the frozen Loa encoder, in network order.}
+\label{tab:loa-encoder-inputs}
+\begin{tabular}{@{}p{0.19\textwidth}p{0.47\textwidth}p{0.29\textwidth}@{}}
+\hline
+Encoder input & Value in cell $i$ & Physical meaning\\
+\hline
+Observed galaxy count &
+$\displaystyle X_{{\rm count},i}=\frac{\ln(1+N_i)-\mu_f}{\max(\sigma_f,10^{-6})}$ &
+Absolute tracer abundance on the training-fold scale.\\[5pt]
+Count contrast &
+$\displaystyle L_i=\begin{cases}
+ \ln[(N_i+\epsilon)/(E_i+\epsilon)] & i\ \text{valid},\\
+ 0 & \text{otherwise},
+\end{cases}$\par
+$\displaystyle X_{{\rm contrast},i}=\mathrm{clip}\!\left[\exp\!\left(\mathrm{clip}[L_i,-20,4]\right)-1,-1,20\right]$ &
+Excess or deficit relative to the survey expectation.\\[5pt]
+Survey exposure & $X_{{\rm exposure},i}=A_{{\rm apod},i}$ &
+Continuous taper at the survey boundary.\\
+\hline
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.98\textwidth}\small
+$N_i$ is the non-negative cloud-in-cell tracer count. It can be fractional because a galaxy contributes to neighbouring cells.
+$\mu_f$ and $\sigma_f$ are the frozen mean and standard deviation of the log-count field for encoder fold $f$.
+$E_i$ is the expected count from that fold's radial selection and matched cloud-in-cell response.
+A valid cell has positive binary exposure and a valid radial-selection bin.
+$\mathrm{clip}[x,a,b]=\min(b,\max(a,x))$. The verified selection manifest gives $\epsilon=0.001$. The network receives $A_{{\rm apod},i}$ directly.
+\end{minipage}
+\end{minipage}\end{center}
+
+\clearpage
+\begin{center}\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth]{blind-sbc-tarp.pdf}
+\makeatletter\let\@makecaption\SFB@makefigurecaption\makeatother\captionof{figure}{Blind validation against true mock eigenvalues. Panels (a)--(c) show unweighted ranks from 256 draws in the registered coordinates \citep{Cook2006,Talts2018}. Dotted steps give the descriptive uniform reference for the discrete ranks. The strict KS criterion failed in both phases. The largest mean-rank shift in ph018 is upward in the first gap (0.5072). In ph019 the first gap shifts down (0.4969). Panel (d) compares joint empirical and nominal coverage using random reference points \citep{Lemos2023}. We replay the first 10,000 eligible rows per phase in their frozen order with equal weights. The checkpoint standardises the three target coordinates. TARP then rescales each coordinate by its truth range and uses Euclidean distance to one uniform unit-cube reference per galaxy (seed 42, no bootstrap). The largest signed departures are $-0.0171$ at 0.789 in ph018 and $+0.0129$ at 0.590 in ph019, both within the registered 0.05 tolerance. The diagonal is an identity reference. Galaxies share spatial structure. No independent-galaxy uncertainty bands are shown.}
+\label{fig:blind-sbc-tarp}
+\end{minipage}\end{center}
+
+\clearpage
+\begin{center}\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth]{class-reliability.pdf}
+\makeatletter\let\@makecaption\SFB@makefigurecaption\makeatother\captionof{figure}{Reliability of the four class probabilities in the frozen blind samples. Each point compares the natural-weight mean assigned probability with the natural-weight frequency of the true class. The diagonal denotes equality. Both phases use the same ten probability bins, with unity included in the last bin. Open points denote 1--20 galaxies. Empty bins have no frequency estimate. Lower strips give unweighted counts, including zero, with small horizontal offsets to distinguish phases.}
+\label{fig:class-reliability}
+\end{minipage}\end{center}
+
+\clearpage
+\begin{center}\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fixed-mass-quenching.pdf}
+\makeatletter\let\@makecaption\SFB@makefigurecaption\makeatother\captionof{figure}{Mass-matched knot-minus-void difference in quenched fraction for the Loa--Zou CIGALE join, with quenching defined by $\log_{10}(\mathrm{sSFR}/\mathrm{yr}^{-1})<-11$. Panels (a)--(g) give $\log_{10}(M_\star/M_\odot)$ intervals, using class-probability weights and matching in 0.05-dex mass cells. Adjacent $\Delta z=0.02$ bins are shown where the whole slice is complete and the sample passes the population cut. Error bars are 48-region spatial jackknife uncertainties. Panel (g) isolates the highest mass slice. Panel (h) pools complete masses above the rising floor in wider adjacent bins. Its error bars use the same jackknife, recomputed from the joined catalogue.}
+\label{fig:fixed-mass-quenching}
+\end{minipage}\end{center}
+
+\clearpage\appendix\section{Supporting diagnostics}
+\begin{center}\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth]{tracer-abundance.pdf}
+\makeatletter\let\@makecaption\SFB@makefigurecaption\makeatother\captionof{figure}{Observed BGS Bright surface density per unit redshift in Loa and the assigned DA2 Kibo AltMTL ph000 production mock. Counts have unit weight in bins of $\Delta z=0.01$. Both catalogues use the same random-supported HEALPix pixels ($N_{\rm side}=256$) with matching cap and photometric system, covering 4293.7 and 9684.7 deg$^2$ in the SGC and NGC, respectively. Loa uses Bright targets with galaxy spectra, ZWARN zero and $\Delta\chi^2\ge25$. Lower panels give the assigned-mock to Loa count ratio. This measures tracer-selection mismatch. Its consequences for tidal bias require separate mock validation.}
+\label{fig:tracer-abundance}
+\end{minipage}\end{center}
+
+\begin{center}\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth]{blind-shell-bias.pdf}
+\makeatletter\let\@makecaption\SFB@makefigurecaption\makeatother\captionof{figure}{Post-readout localisation in physical eigenvalue coordinates. Each point gives the natural-weight mean of posterior mean minus true mock eigenvalue. Horizontal bars span the registered redshift shells. All three posterior means are displaced downward in the outer shell of ph019. This measures mock bias. Coverage in DESI remains unknown.}
+\label{fig:blind-shell-bias}
+\end{minipage}\end{center}
+
+\clearpage
+\begin{center}\begin{minipage}{84mm}
+\centering
+\includegraphics[width=84mm]{knot-threshold-recall.pdf}
+\makeatletter\let\@makecaption\SFB@makefigurecaption\makeatother\captionof{figure}{Recovery of true mock knots by the most probable class. Points give natural-weight recall in bins with edges 0.2, 0.25, 0.3, 0.4, 0.6 and 9. The dotted line marks the knot threshold.}
+\label{fig:knot-threshold-recall}
+\end{minipage}\end{center}
+
+\begin{center}\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth]{old-slice-audit.pdf}
+\makeatletter\let\@makecaption\SFB@makefigurecaption\makeatother\captionof{figure}{Audit of the previous Loa slice, $130^\circ\le {\rm RA}<150^\circ$, $-9^\circ\le {\rm Dec}<-8^\circ$, $0.10\le z<0.25$. Random counts sum the 18-catalogue angular map by pixel centre. Parent counts require a Bright target with a redshift in the interval. The spectroscopic-quality cut leaves 1,749 of 1,764. All lie on supported target pixels. For 81 targets (crosses) the containing cell centre falls outside angular support. The highlighted redshift bin contains 43 distinct catalogue redshifts. The northern neighbouring strip also shows an excess there. The southern strip contains just six galaxies across the full redshift interval. A common rounded value cannot explain the feature. Its physical origin remains ambiguous.}
+\label{fig:old-slice-audit}
+\end{minipage}\end{center}
+
+\clearpage
+\input{boundary_review.tex}
+\bibliographystyle{mnras}\bibliography{calibration_refs}
+\end{document}

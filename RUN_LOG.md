@@ -546,3 +546,7 @@ Interactive CPU 62297152 (desi/interactive, 1 h requested, ~25 min used, release
 2026-12-08 — Paper III artwork produced on nid200027 in CPU allocation 62889293 (desi/interactive, one task, 8 logical CPUs, 30 min ceiling, no GPU or retry). Rendered the seven submission PDFs and assembled the inspected seven-page proof from them. Per-file dimensions, font embedding, effective raster resolution, proof equality and SHA-256 receipts: docs/figures/paper3_rasti/artwork_checks.json. Graphify AST refresh on this node stopped at the repository filesystem flock (errno 524); global graph refresh deferred. Allocation relinquished on completion.
 
 2026-12-08 — Paper II manuscript figures rendered and checked on nid200014, desi interactive CPU allocation 62889280, one task with eight logical CPUs, released after 13m57s (COMPLETED, 0:0). Frozen readout and catalogue bindings, panel selections, artwork hashes and four-page MNRAS proof are in docs/figures/paper_ii/. Rebuild with bash workflows/paper_ii/build.sh. The optional repository index refresh encountered GPFS flock errno 524 on the compute node. No global index was published.
+
+## 2026-12-09 — Paper II revision proof
+
+Interactive CPU allocation 62923487, desi. Step 12 completed the final rebuild and proof QA. Transfer ZIP SHA-256 8828e47f9a469342b794e88e646ac1811c8c2177dce0c9ef94867ce72052e05f. Step 13 failed on the graphify repository flock (errno 524). Allocation released after 23m37s with final scheduler status FAILED from the last step.

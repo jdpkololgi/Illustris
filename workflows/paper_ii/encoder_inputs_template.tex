@@ -1,0 +1,32 @@
+\begin{table*}
+\centering
+\caption{From observed quantities to the three inputs of the frozen Loa encoder, in network order.}
+\label{tab:loa-encoder-inputs}
+\begin{tabular}{@{}p{0.19\textwidth}p{0.47\textwidth}p{0.29\textwidth}@{}}
+\hline
+Encoder input & Value in cell $i$ & Physical meaning\\
+\hline
+Observed galaxy count &
+$\displaystyle X_{{\rm count},i}=\frac{\ln(1+N_i)-\mu_f}{\max(\sigma_f,10^{-6})}$ &
+Absolute tracer abundance on the training-fold scale.\\[5pt]
+Count contrast &
+$\displaystyle L_i=\begin{cases}
+ \ln[(N_i+\epsilon)/(E_i+\epsilon)] & i\ \text{valid},\\
+ 0 & \text{otherwise},
+\end{cases}$\par
+$\displaystyle X_{{\rm contrast},i}=\mathrm{clip}\!\left[\exp\!\left(\mathrm{clip}[L_i,-20,4]\right)-1,-1,20\right]$ &
+Excess or deficit relative to the survey expectation.\\[5pt]
+Survey exposure & $X_{{\rm exposure},i}=A_{{\rm apod},i}$ &
+Continuous taper at the survey boundary.\\
+\hline
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.98\textwidth}\small
+$N_i$ is the non-negative cloud-in-cell tracer count. It can be fractional because a galaxy contributes to neighbouring cells.
+$\mu_f$ and $\sigma_f$ are the frozen mean and standard deviation of the log-count field for encoder fold $f$.
+$E_i$ is the expected count from that fold's radial selection and matched cloud-in-cell response.
+A valid cell has positive binary exposure and a valid radial-selection bin.
+$\mathrm{clip}[x,a,b]=\min(b,\max(a,x))$. The verified selection manifest gives $\epsilon=@EPS@$. The network receives $A_{{\rm apod},i}$ directly.
+\end{minipage}
+\end{table*}

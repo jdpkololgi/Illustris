@@ -1,0 +1,33 @@
+\subsection*{Boundary checks on the previous slice}
+
+Of the 1,764 parent Bright entries with a recorded redshift in the slice, 1,749 pass the spectroscopic cuts. All 1,749 have target-coordinate support. For 81 the centre of the enclosing Cartesian cell falls outside the cap mask. The remaining 1,668 have a posterior. At RA $135$--$136^\circ$ there are no counted randoms or parents. At $136$--$137^\circ$ one occupied pixel contributes only 20 randoms and there are no parents. Coverage accounts for these gaps. Where randoms are abundant, the counts alone cannot separate cosmic structure, targeting and spectroscopic selection.
+
+In $0.155\le z<0.156$ the old strip contains 43 galaxies with 43 distinct unrounded redshifts. The adjacent degree to the north contains 74 distinct redshifts in the same bin. The southern degree contains no galaxies in that bin and only six in the full redshift interval. The apparent horizontal feature survives the use of catalogue redshifts. The two slices have different sampling densities, so this check does not identify the cause.
+
+\begin{center}\small\begin{tabular}{r r r r r r c c}\hline
+TARGETID & RA ($^\circ$) & Dec ($^\circ$) & $z$ & Target pixel & Centre pixel & Target & Centre\\\hline
+39627570366383242 & 139.18342 & -8.93347 & 0.12198436 & 453516 & 454539 & 1 & 0 \\
+39627570366383911 & 139.27067 & -8.87564 & 0.10683662 & 453516 & 454539 & 1 & 0 \\
+39627570370578757 & 139.53408 & -8.92759 & 0.22432655 & 453517 & 454540 & 1 & 0 \\
+39627570374774443 & 139.79656 & -8.96808 & 0.21462866 & 454541 & 455566 & 1 & 0 \\
+39627570383161888 & 140.26694 & -8.93406 & 0.12338497 & 453519 & 454542 & 1 & 0 \\
+39627570349605015 & 138.03906 & -8.90585 & 0.16302681 & 454536 & 454536 & 1 & 1 \\
+39627570349605943 & 138.09699 & -8.89961 & 0.16198865 & 453513 & 454536 & 1 & 1 \\
+39627570374770771 & 139.55727 & -8.94920 & 0.21417103 & 453517 & 453517 & 1 & 1 \\
+39627570374771695 & 139.63425 & -8.88933 & 0.22148828 & 453517 & 453517 & 1 & 1 \\
+39627570395743010 & 140.92919 & -8.89685 & 0.22676824 & 453521 & 454545 & 1 & 1 \\
+\hline\end{tabular}\end{center}
+
+All ten targets are in the NGC. The pixel fields are HEALPix RING indices at $N_{\rm side}=256$. The last two columns give angular target support and the deployed cell-centre decision. Full-precision row values and the RA-binned counts are supplied as CSV files.
+
+\subsection*{Development mocks}
+
+The same cell-centre rule reproduces the archived support flag for every active parent in ph006, ph012 and ph013. The counts below are unweighted. The outcome is target-coordinate angular support with a centre outside the reporting domain.
+
+\begin{center}\small\begin{tabular}{l r r r}\hline Phase & Active parents & Target in, centre out & Such rows in frozen draw sample\\\hline
+ph006 & 7,321,104 & 59,726 & 0 \\
+ph012 & 7,397,791 & 61,074 & 0 \\
+ph013 & 7,332,552 & 59,255 & 0 \\
+\hline\end{tabular}\end{center}
+
+The development table applies centre support before sampling. The archived adopted-fold draws therefore cannot test calibration for the omitted edge galaxies. An edge evaluation would require replaying the frozen fold encoder and posterior on those parent IDs, joining the true mock eigenvalues and comparing errors and coverage with supported controls matched in phase, redshift and local tracer abundance. Independent spatial blocks would be needed for uncertainties. These results do not quantify DESI coverage.

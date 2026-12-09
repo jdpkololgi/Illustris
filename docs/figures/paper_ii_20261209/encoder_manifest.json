@@ -1,0 +1,111 @@
+{
+  "fold": "ph010",
+  "checkpoint": "/pscratch/sd/d/dkololgi/abacus/p12a_lowz_oof_ph010_61979976/oof/unet/seed_42/arm_a_checkpoint.pt",
+  "checkpoint_sha256": "468a48967f2b6b655ed6c8fed91ccdf0de6f7593d07eace9d40ec9afa2b15782",
+  "selection_sha256": "fb12dca0f0c5f0556975f50cf84de4fa36a4f4b2ea4c8cc80b81d16a0225d7b7",
+  "terminal_summary_sha256": "49041a87de4f43c2d58c49351727f3e121dff3f58d0568eb5fcfc6738a2039b3",
+  "normalization": {
+    "mean": 0.03287771143460629,
+    "policy": "zscore",
+    "std": 0.14407653626658756
+  },
+  "epsilon": 0.001,
+  "core": 18058,
+  "neighbour": 18788,
+  "query": 39627624103807735,
+  "ra": 129.8331375395086,
+  "dec": -6.845321568554943,
+  "z": 0.17137551371084717,
+  "xyz": [
+    -463.1003512118564,
+    555.1770804663561,
+    -86.788842412164
+  ],
+  "core_lower": [
+    -511.2525769542219,
+    505.43625349364174,
+    -131.30394970555545
+  ],
+  "neighbour_lower": [
+    -416.6619768951027,
+    505.43625349364174,
+    -131.30394970555545
+  ],
+  "pitch_mpc": 94.59060005911913,
+  "cell_mpc": 5.0,
+  "alignment": 8,
+  "halo_cells": 48,
+  "grid": {
+    "origin_mpc": [
+      -2308.4739780774853,
+      -2237.691148220813,
+      -415.0757498829128
+    ],
+    "shape": [
+      548,
+      833,
+      534
+    ],
+    "cell_mpc": 5.0,
+    "padding_mpc": 40.0,
+    "voxel_count": 243762456
+  },
+  "voxel_start": [
+    359,
+    548,
+    56
+  ],
+  "voxel_stop": [
+    379,
+    568,
+    76
+  ],
+  "patch_lo": [
+    304,
+    496,
+    8
+  ],
+  "patch_hi": [
+    432,
+    616,
+    128
+  ],
+  "neighbour_patch_lo": [
+    328,
+    496,
+    8
+  ],
+  "neighbour_patch_hi": [
+    448,
+    616,
+    128
+  ],
+  "plane_z_mpc": [
+    -90.07574988291282,
+    -85.07574988291282
+  ],
+  "fraction_binary_in_core": 0.7325000166893005,
+  "channel_order": [
+    "standardised log1p CIC counts",
+    "clipped count contrast",
+    "apodized exposure"
+  ],
+  "tensor_sha256": "696b8b6de3444699dda507ce9660a6c44b691de6383a892ef14ec8650da24fec",
+  "replay_prediction": [
+    -0.22955355579238537,
+    0.011804240731400989,
+    0.3926806654368783
+  ],
+  "catalogue_prediction": [
+    -0.22955361008644104,
+    0.011804123409092426,
+    0.39268040657043457
+  ],
+  "field_sha256": "8d1a08d717395e3f503d48d4f9f5ccbc3feeba157a35126da0ed23f4f643bf4c",
+  "production_code": {
+    "/pscratch/sd/d/dkololgi/graphweb_desi/catalogs/loa_v2_recovery_62254230/src/workflows/p12a_vac/lowz_full_vac.py": "55a3695a56f92c13db40da14ddcc6f61679f0b85fd4d6d84ca4ed87c5037a70d",
+    "/pscratch/sd/d/dkololgi/graphweb_desi/catalogs/loa_v2_recovery_62254230/src/workflows/p12a_vac/loa_v2_model.py": "83f265ca16b7cda728a8a7141dd2c621f4a4c1651f59db1f4513bf438731e2e4",
+    "/global/u2/d/dkololgi/TNG/Illustris/workflows/abacus_tweb/p8_train_unet_patch.py": "5d5d79bd1a35353f116128f638628d540b70502c5fb1e5022846acc5768f8d37",
+    "/global/u2/d/dkololgi/TNG/Illustris/workflows/abacus_tweb/p6_field_patch_utils.py": "119a1dd753049e73e207563ea4c930c0ee4f6d3a87cadf9053397e469acfdd14"
+  }
+}

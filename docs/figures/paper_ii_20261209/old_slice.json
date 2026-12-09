@@ -1,0 +1,87 @@
+{
+  "original_sha256": "72e4e465c65c2be62ba450050bf56ea80666f3d02d592311d7eb18ecdc87a203",
+  "parent": "/global/cfs/cdirs/desi/survey/catalogs/DA2/LSS/loa-v1/LSScats/v2.1/BGS_BRIGHT_full_HPmapcut.dat.fits",
+  "angular": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_loa_preparation_61911547/ANGULAR.npz",
+  "cross_target_by_centre_false_true": [
+    [
+      0,
+      0
+    ],
+    [
+      81,
+      1668
+    ]
+  ],
+  "counts": [
+    1764,
+    1749,
+    1668
+  ],
+  "feature": {
+    "z_bounds": [
+      0.15500000000000005,
+      0.15600000000000006
+    ],
+    "counts": [
+      0,
+      43,
+      74
+    ],
+    "unique_z": [
+      0,
+      43,
+      74
+    ],
+    "ra_bins": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      5,
+      4,
+      5,
+      2,
+      1,
+      0,
+      1,
+      12,
+      9,
+      2,
+      1
+    ],
+    "z_examples": [
+      0.1553225914655317,
+      0.15567495923105096,
+      0.15543795549861048,
+      0.15514249828048624,
+      0.15585168175135503,
+      0.15594265840038957,
+      0.1552995678681582,
+      0.155353801764266,
+      0.15570635184104198,
+      0.1551272714075813
+    ]
+  },
+  "src": "/pscratch/sd/d/dkololgi/graphweb_desi/catalogs/loa_v2_recovery_62254230/src/workflows/p12a_vac/lowz_full_inputs.py",
+  "rand_ra": "sum of NGC random counts by pixel centre; target and quality counts by exact coordinates",
+  "grid": {
+    "origin_mpc": [
+      -2308.4739780774853,
+      -2237.691148220813,
+      -415.0757498829128
+    ],
+    "shape": [
+      548,
+      833,
+      534
+    ],
+    "cell_mpc": 5.0,
+    "padding_mpc": 40.0,
+    "voxel_count": 243762456
+  }
+}

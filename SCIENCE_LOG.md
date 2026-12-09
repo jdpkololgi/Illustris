@@ -1510,3 +1510,12 @@ Full-development scoring and convergence remain open. The pinned training job us
 ## 2026-12-05 — Frozen P12-A v2 runs on CPU under the registered sampling interventions
 
 Maximum absolute CPU vs archived GPU encoder difference | same parent rows, development replay (two SGC rows and one NGC row) | ph006 | corrected [0.01,0.55) contract, not a shell-wide measurement | /pscratch/sd/d/dkololgi/abacus/p12a_cpu_view_62698398/PILOT_COMPLETE.json. Differences were 2.54e-7 or less in SGC and 4.77e-7 or less in NGC, below 2e-6. Readback verified 109 SGC and one NGC common query across all 19 arms per cap, with finite ordered posterior draws and the intended survey covariate changes. This is encoder numerical parity and posterior pipeline integrity, not draw-by-draw GPU posterior parity or evidence for sampling robustness. No change to VACv2.
+
+## 2026-12-09 — Paper II Loa slice and cell-centre support audit
+
+| metric | split_type | phase_set | z_range | artifact_id |
+| --- | --- | --- | --- | --- |
+| 1,764 Bright parent entries with a recorded redshift, 1,749 quality-selected, 1,668 with posteriors. All 81 withheld rows have angular support at the target and lack it at the enclosing cell centre. | Exact original NGC slice, RA [130,150), Dec [-9,-8), unit weights, sorted TARGETID SHA-256 72e4e465c65c2be62ba450050bf56ea80666f3d02d592311d7eb18ecdc87a203 | Loa v2 | [0.10,0.25) | [Parent and random counts](docs/figures/paper_ii_20261209/old_slice_ra.csv), [catalogue row trace](docs/figures/paper_ii_20261209/old_slice_rows.csv) |
+| Exact replay of archived centre support across each active parent census. The frozen adopted-fold development draw samples contain zero target-inside, centre-outside cases in each phase. | Active parent census and its separately identified locked development draw subset, both caps, reported within phase | ph006, ph012, ph013 separately | [0.01,0.55) | [Parent counts](docs/figures/paper_ii_20261209/mock_support_population.json), [draw membership](docs/figures/paper_ii_20261209/development_edges.json) |
+
+The original strip contains 43 distinct unrounded redshifts in [0.155,0.156). The neighbouring northern degree contains 74 distinct redshifts in that interval. Angular coverage differs between the strips, and the physical origin of the feature remains unresolved. Measuring posterior performance for excluded edge galaxies requires frozen inference on the discrepant parent IDs with matched mock truth and supported controls. [Audit and ten-row trace](docs/figures/paper_ii_20261209/boundary_review.tex).

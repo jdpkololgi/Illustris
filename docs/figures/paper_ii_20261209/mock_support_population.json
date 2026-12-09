@@ -1,0 +1,44 @@
+{
+  "ph006": {
+    "n": 7321104,
+    "cross_target_by_centre_false_true": [
+      [
+        0,
+        0
+      ],
+      [
+        59726,
+        7261378
+      ]
+    ],
+    "angular": "/pscratch/sd/d/dkololgi/abacus/p12a_r7_20phase_20261027_v1/ph006/p3b_random_response_v1/angular/randoms_n18.npz"
+  },
+  "ph012": {
+    "n": 7397791,
+    "cross_target_by_centre_false_true": [
+      [
+        0,
+        0
+      ],
+      [
+        61074,
+        7336717
+      ]
+    ],
+    "angular": "/pscratch/sd/d/dkololgi/abacus/p12a_r7_20phase_20261027_v1/ph012/p3b_random_response_v1/angular/randoms_n18.npz"
+  },
+  "ph013": {
+    "n": 7332552,
+    "cross_target_by_centre_false_true": [
+      [
+        0,
+        0
+      ],
+      [
+        59255,
+        7273297
+      ]
+    ],
+    "angular": "/pscratch/sd/d/dkololgi/abacus/p12a_r7_20phase_20261027_v1/ph013/p3b_random_response_v1/angular/randoms_n18.npz"
+  }
+}

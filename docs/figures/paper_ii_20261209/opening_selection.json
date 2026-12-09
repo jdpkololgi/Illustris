@@ -1,0 +1,36 @@
+{
+  "ra": 155,
+  "dec": 15,
+  "axis": [
+    -0.875426098065593,
+    0.4082178936767349,
+    0.25881904510252074
+  ],
+  "east": [
+    -0.4226182617406995,
+    -0.9063077870366499,
+    0.0
+  ],
+  "north": [
+    0.23456971600980447,
+    -0.10938165494661502,
+    0.9659258262890683
+  ],
+  "fraction_13deg": 0.9981133948962367,
+  "components": 1,
+  "rectangular_ray_coverage": 1.0,
+  "selection": "maximise fraction of NGC random-supported nside256 pixels within 13 degrees among fixed RA 145:195 step 10, Dec 15:45 step 5; smallest RA,Dec wins ties. No posterior or target density in choice.",
+  "radial_mpc": [
+    550,
+    750
+  ],
+  "east_mpc": [
+    -90,
+    90
+  ],
+  "trial_thickness_mpc": [
+    10,
+    20
+  ],
+  "candidate_n": 2888
+}

@@ -1,0 +1,136 @@
+{
+  "metric": "mean posterior minus truth and mean absolute error per eigenvalue",
+  "split_type": "locked development, adopted fold, natural weights",
+  "phase_set": [
+    "ph006",
+    "ph012",
+    "ph013"
+  ],
+  "z_range": "[0.01,0.55)",
+  "artifact_id": "/pscratch/sd/d/dkololgi/abacus/p12a_dev_deploy_9205ab6/draws/adopted_fold_rank*.npz",
+  "phases": {
+    "ph006": {
+      "groups": {
+        "target0_centre0": {
+          "n": 0,
+          "parent_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mean_bias": null,
+          "mae": null
+        },
+        "target0_centre1": {
+          "n": 0,
+          "parent_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mean_bias": null,
+          "mae": null
+        },
+        "target1_centre0": {
+          "n": 0,
+          "parent_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mean_bias": null,
+          "mae": null
+        },
+        "target1_centre1": {
+          "n": 20000,
+          "parent_sha": "244635f515fe3a28ff2c307f2cccb21c4d6ab8e2c35ce30569a3d4f8ac10e0e9",
+          "mean_bias": [
+            0.0011821863008663058,
+            -0.0014603013405576348,
+            -0.0020959200337529182
+          ],
+          "mae": [
+            0.0672321766614914,
+            0.0744941309094429,
+            0.08411593735218048
+          ]
+        }
+      },
+      "inputs": [
+        "/pscratch/sd/d/dkololgi/abacus/p12a_r7_20phase_20261027_v1/ph006/p3b_random_response_v1/angular/randoms_n18.npz",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_lowz_20261029_v1/ph006/p3_fields/field_manifest.json",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_dev_deploy_9205ab6/ph006_rows.npz"
+      ]
+    },
+    "ph012": {
+      "groups": {
+        "target0_centre0": {
+          "n": 0,
+          "parent_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mean_bias": null,
+          "mae": null
+        },
+        "target0_centre1": {
+          "n": 0,
+          "parent_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mean_bias": null,
+          "mae": null
+        },
+        "target1_centre0": {
+          "n": 0,
+          "parent_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mean_bias": null,
+          "mae": null
+        },
+        "target1_centre1": {
+          "n": 25000,
+          "parent_sha": "6ec9c28c98a62d5a41865d97b09bfc987d5bacf6da9d1c55ab7e546db63e2ac1",
+          "mean_bias": [
+            -0.0009399736882187426,
+            -0.0009632311994209886,
+            -0.0013428634265437722
+          ],
+          "mae": [
+            0.06953511387109756,
+            0.07487958669662476,
+            0.08696384727954865
+          ]
+        }
+      },
+      "inputs": [
+        "/pscratch/sd/d/dkololgi/abacus/p12a_r7_20phase_20261027_v1/ph012/p3b_random_response_v1/angular/randoms_n18.npz",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_lowz_20261029_v1/ph012/p3_fields/field_manifest.json",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_dev_deploy_9205ab6/ph012_rows.npz"
+      ]
+    },
+    "ph013": {
+      "groups": {
+        "target0_centre0": {
+          "n": 0,
+          "parent_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mean_bias": null,
+          "mae": null
+        },
+        "target0_centre1": {
+          "n": 0,
+          "parent_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mean_bias": null,
+          "mae": null
+        },
+        "target1_centre0": {
+          "n": 0,
+          "parent_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mean_bias": null,
+          "mae": null
+        },
+        "target1_centre1": {
+          "n": 25000,
+          "parent_sha": "65d3b84657f385b05b140f2d8ccbbf4fe51500f43939d71059c86d430fdb1430",
+          "mean_bias": [
+            0.0015080913435667753,
+            0.0004451482673175633,
+            -0.0007192160119302571
+          ],
+          "mae": [
+            0.06932525336742401,
+            0.07478439807891846,
+            0.08431679010391235
+          ]
+        }
+      },
+      "inputs": [
+        "/pscratch/sd/d/dkololgi/abacus/p12a_r7_20phase_20261027_v1/ph013/p3b_random_response_v1/angular/randoms_n18.npz",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_lowz_20261029_v1/ph013/p3_fields/field_manifest.json",
+        "/pscratch/sd/d/dkololgi/abacus/p12a_dev_deploy_9205ab6/ph013_rows.npz"
+      ]
+    }
+  }
+}
