@@ -550,3 +550,7 @@ Interactive CPU 62297152 (desi/interactive, 1 h requested, ~25 min used, release
 ## 2026-12-09 — Paper II revision proof
 
 Interactive CPU allocation 62923487, desi. Step 12 completed the final rebuild and proof QA. Transfer ZIP SHA-256 8828e47f9a469342b794e88e646ac1811c8c2177dce0c9ef94867ce72052e05f. Step 13 failed on the graphify repository flock (errno 524). Allocation released after 23m37s with final scheduler status FAILED from the last step.
+
+## 2026-12-09 — Physical rank and joint coverage figure
+
+CPU allocation 62926686, nid200099, completed and released after 2m36s. Final build and print preview steps 3 and 4. Figure outputs in docs/figures/paper_ii_physical_ranks. Graph refresh failed at the filesystem lock (errno 524).

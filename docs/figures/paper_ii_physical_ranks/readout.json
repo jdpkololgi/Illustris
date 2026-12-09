@@ -1,0 +1,154 @@
+{
+  "metric": "rank histogram and TARP coverage",
+  "split_type": "frozen truth-eligible blind galaxies",
+  "phase_set": [
+    "ph018",
+    "ph019"
+  ],
+  "z_range": "[0.01,0.55)",
+  "artifact_id": "/pscratch/sd/d/dkololgi/abacus/p12a_blind_v2_62190393/readout/BLIND_RESULT.json",
+  "estimator_sha256": "abc8a850687a4e50f7f1d29184ed255d19d739f640cd8feb496bea2358254ff8",
+  "tau": 1.0013011472195785,
+  "rank_weights": "equal per eligible galaxy",
+  "tarp_n_per_phase": 10000,
+  "rank_distance": "total variation in percentage points across ten discrete-reference bins",
+  "bootstrap": "2000 cap-stratified multinomial resamples of occupied 300 Mpc cubes, origin (0,0,0), equal cube probability, cap galaxy fractions fixed",
+  "phases": {
+    "ph018": {
+      "eligible": 24480,
+      "row_sha256": "9d482ce0548109437524f126d37b78ec74db647409fe80bde33e70f75dcaac3e",
+      "tarp_order_sha256": "2702b58b7224d022e177a6492d0ff10782f1a9fa47de68ce37fb9a0552630b04",
+      "quantities": [
+        "lambda1",
+        "lambda2",
+        "lambda3",
+        "gap21",
+        "gap32"
+      ],
+      "rank_mean": [
+        0.49625347860498364,
+        0.5042515573937908,
+        0.5074445338031046,
+        0.5072414024203431,
+        0.503286643433415
+      ],
+      "total_variation_pp": [
+        0.9270809491111613,
+        1.1898381272093799,
+        1.3828647542025903,
+        1.256230767274484,
+        1.2614283716080448
+      ],
+      "max_signed_bin_excess_pp": [
+        0.3990075277841357,
+        0.630817502098116,
+        0.6920920119020374,
+        0.8514057373922329,
+        -0.5446199231962559
+      ],
+      "max_bin_indices": [
+        2,
+        9,
+        9,
+        9,
+        2
+      ],
+      "numerical_rank_differences": [
+        0,
+        0,
+        0
+      ],
+      "registered_gates": {
+        "marginal": true,
+        "mean": true,
+        "sbc": false,
+        "shell": true,
+        "tarp": true
+      },
+      "registered_ks": [
+        0.012377450980392168,
+        0.01756535947712423,
+        0.012893178104575131
+      ],
+      "tarp_max": 0.01709999999999956,
+      "bootstrap_seed": 300018,
+      "occupied_by_cap": {
+        "0": 204,
+        "1": 388
+      },
+      "coverage68": [
+        0.6706000000000002,
+        0.6599478864896137,
+        0.6814097659344899
+      ]
+    },
+    "ph019": {
+      "eligible": 24470,
+      "row_sha256": "55476100d35bd0f25401eb0ab2e8657a1b7e09f3fa63b82c27894d3ea75a432b",
+      "tarp_order_sha256": "b3dfd8c72fb0f2cac85009237c99ea6a726e15cb08b88456345ba1f4e17ef7a9",
+      "quantities": [
+        "lambda1",
+        "lambda2",
+        "lambda3",
+        "gap21",
+        "gap32"
+      ],
+      "rank_mean": [
+        0.5028381372599101,
+        0.49871989298120145,
+        0.4968197665508786,
+        0.49686127145484266,
+        0.4974053049652636
+      ],
+      "total_variation_pp": [
+        1.0110052967263958,
+        0.7635014048807487,
+        0.941532472860438,
+        1.1961283490146761,
+        1.070873729286556
+      ],
+      "max_signed_bin_excess_pp": [
+        -0.3292366258055998,
+        -0.4100947877095598,
+        0.4644454656619154,
+        -0.586694737779446,
+        0.5861699945458501
+      ],
+      "max_bin_indices": [
+        0,
+        7,
+        4,
+        9,
+        3
+      ],
+      "numerical_rank_differences": [
+        0,
+        0,
+        0
+      ],
+      "registered_gates": {
+        "marginal": true,
+        "mean": true,
+        "sbc": false,
+        "shell": true,
+        "tarp": true
+      },
+      "registered_ks": [
+        0.008079408459337967,
+        0.010370479158152812,
+        0.012354094299141805
+      ],
+      "tarp_max": 0.012900000000000356,
+      "bootstrap_seed": 300019,
+      "occupied_by_cap": {
+        "0": 194,
+        "1": 386
+      },
+      "coverage68": [
+        0.6880000000000002,
+        0.6786166652173987,
+        0.6976679655507413
+      ]
+    }
+  }
+}

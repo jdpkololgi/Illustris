@@ -1519,3 +1519,12 @@ Maximum absolute CPU vs archived GPU encoder difference | same parent rows, deve
 | Exact replay of archived centre support across each active parent census. The frozen adopted-fold development draw samples contain zero target-inside, centre-outside cases in each phase. | Active parent census and its separately identified locked development draw subset, both caps, reported within phase | ph006, ph012, ph013 separately | [0.01,0.55) | [Parent counts](docs/figures/paper_ii_20261209/mock_support_population.json), [draw membership](docs/figures/paper_ii_20261209/development_edges.json) |
 
 The original strip contains 43 distinct unrounded redshifts in [0.155,0.156). The neighbouring northern degree contains 74 distinct redshifts in that interval. Angular coverage differs between the strips, and the physical origin of the feature remains unresolved. Measuring posterior performance for excluded edge galaxies requires frozen inference on the discrepant parent IDs with matched mock truth and supported controls. [Audit and ten-row trace](docs/figures/paper_ii_20261209/boundary_review.tex).
+
+## Paper II physical posterior ranks on the frozen blind rows
+
+| metric | split_type | phase_set | z_range | artifact_id |
+| --- | --- | --- | --- | --- |
+| Ten-bin total-variation distance from the discrete rank reference in percentage points, ordered λ1, λ2, λ3, gap21, gap32: 0.93, 1.19, 1.38, 1.26, 1.26 | frozen truth-eligible v2, 24,480 unit-weight rows | ph018 | [0.01,0.55) | [readout and row hash](docs/figures/paper_ii_physical_ranks/readout.json) |
+| Same metric and ordering: 1.01, 0.76, 0.94, 1.20, 1.07 | frozen truth-eligible v2, 24,470 unit-weight rows | ph019 | [0.01,0.55) | [readout and row hash](docs/figures/paper_ii_physical_ranks/readout.json) |
+
+Direct physical decoding reproduced all individual archived λ1 and transformed-gap ranks. The uppermost first-gap bin changes from excess to deficit across the skies. All three physical ranks lie closer to uniform than both gap ranks only in ph019. The first 10,000 eligible galaxies per phase recover the archived TARP curves. [Per-bin frequencies](docs/figures/paper_ii_physical_ranks/rank_values.csv) and [pointwise cap-stratified spatial bootstrap limits](docs/figures/paper_ii_physical_ranks/tarp_values.csv).
