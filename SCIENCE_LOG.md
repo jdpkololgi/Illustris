@@ -1528,3 +1528,14 @@ The original strip contains 43 distinct unrounded redshifts in [0.155,0.156). Th
 | Same metric and ordering: 1.01, 0.76, 0.94, 1.20, 1.07 | frozen truth-eligible v2, 24,470 unit-weight rows | ph019 | [0.01,0.55) | [readout and row hash](docs/figures/paper_ii_physical_ranks/readout.json) |
 
 Direct physical decoding reproduced all individual archived λ1 and transformed-gap ranks. The uppermost first-gap bin changes from excess to deficit across the skies. All three physical ranks lie closer to uniform than both gap ranks only in ph019. The first 10,000 eligible galaxies per phase recover the archived TARP curves. [Per-bin frequencies](docs/figures/paper_ii_physical_ranks/rank_values.csv) and [pointwise cap-stratified spatial bootstrap limits](docs/figures/paper_ii_physical_ranks/tarp_values.csv).
+
+## 2026-12-10 — Joint frozen encoder output in three matched skies
+
+| metric | split_type | phase_set | z_range | artifact_id |
+| --- | --- | --- | --- | --- |
+| Sliced Wasserstein distance (0.0364, 0.0350, 0.0040, pair order at right) | supported observed rows, Loa-population standardisation in three-way common sampling cells, primary bins | Loa–ph018, Loa–ph019, ph018–ph019 | [0.01, 0.25) | [paired comparison and balance](docs/figures/paper_ii_encoder_overlap/overlap.csv) |
+| Sliced Wasserstein distance (0.0248, 0.0256, 0.0075, pair order at right) | supported observed rows, Loa-population standardisation in three-way common sampling cells, primary bins | Loa–ph018, Loa–ph019, ph018–ph019 | [0.25, 0.35) | [paired comparison and balance](docs/figures/paper_ii_encoder_overlap/overlap.csv) |
+| Sliced Wasserstein distance (0.0367, 0.0367, 0.0058, pair order at right) | supported observed rows, Loa-population standardisation in three-way common sampling cells, primary bins | Loa–ph018, Loa–ph019, ph018–ph019 | [0.35, 0.45) | [paired comparison and balance](docs/figures/paper_ii_encoder_overlap/overlap.csv) |
+| Sliced Wasserstein distance (0.0283, 0.0290, 0.0195, pair order at right) | supported observed rows, Loa-population standardisation in three-way common sampling cells, primary bins | Loa–ph018, Loa–ph019, ph018–ph019 | [0.45, 0.55) | [paired comparison and balance](docs/figures/paper_ii_encoder_overlap/overlap.csv) |
+
+Below z=0.45 the two Loa distances exceed the mock-pair reference under both matching choices, with larger mean second and third encoder eigenvalues in Loa. In the outer shell tighter matching retains 18.2 per cent of Loa and the Loa–ph019 distance is comparable to the mock-pair value. One pair supplies a descriptive reference. These comparisons do not establish the galaxy–matter relation in DESI.

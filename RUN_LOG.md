@@ -554,3 +554,7 @@ Interactive CPU allocation 62923487, desi. Step 12 completed the final rebuild a
 ## 2026-12-09 — Physical rank and joint coverage figure
 
 CPU allocation 62926686, nid200099, completed and released after 2m36s. Final build and print preview steps 3 and 4. Figure outputs in docs/figures/paper_ii_physical_ranks. Graph refresh failed at the filesystem lock (errno 524).
+
+## 2026-12-10 — Paper II matched encoder comparison
+
+CPU allocation 62966512, nid200072, released after the matched run, plot and proof inspection, and numerical shift check. Figure bundle in docs/figures/paper_ii_encoder_overlap. Graphify refresh failed at the filesystem lock (errno 524).
