@@ -1,0 +1,45 @@
+{
+  "archive": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_loa_response_61911856/SGC/predictions/draw_000",
+  "start": [
+    48,
+    160,
+    88
+  ],
+  "size": [
+    96,
+    96,
+    4
+  ],
+  "endpoint_exact": true,
+  "coarse_mean": -0.047219543392093735,
+  "coarse_std": 0.30584600333544293,
+  "fine_std": 0.2866426076778136,
+  "inputs": {
+    "cap": "SGC",
+    "draw": 0,
+    "job": "61912247",
+    "matter_truth_available": false,
+    "method": "80436676ce3cc07e4364a1ee62d524452a0635e2e08fb12975d5167b8a437be1",
+    "phase": "Loa",
+    "response": "53a5ddc80bf1b2a54486c807237e1820a82c6ff9b03222bda8bd1db34aac2bec",
+    "response_manifest": "2b82368046841046d1dddfb7e0bcb74401f63ca50adcf21b7f6e48a2db0ba451",
+    "runner": "01a4ed3372075d7486586e275377e6b20587c6c1f2ee4a4489f150adc66d2844"
+  },
+  "display_offset": [
+    32,
+    32
+  ],
+  "display_shape": [
+    64,
+    64
+  ],
+  "selection": "maximum supported fraction on coarse-aligned 64-square crops",
+  "display_supported": 3860,
+  "origin_mpc_h": [
+    74.42600000000004,
+    -223.27800000000002,
+    -118.40499999999997
+  ],
+  "supported": 6289,
+  "z_index": 90
+}

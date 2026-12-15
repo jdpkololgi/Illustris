@@ -1,0 +1,58 @@
+{
+  "catalogue": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_loa_preparation_61911547/OBSERVED.fits",
+  "caps": {
+    "NGC": {
+      "centre_ra_dec": [
+        185.0,
+        25.0
+      ],
+      "galaxies": 120096,
+      "targetid_sha256": "4455c04bd2f1c2b68c09a7641f7d1fd68bbd77bf3cbb19700308dc83380fe6e5",
+      "map": {
+        "bytes": 347119855,
+        "mtime_ns": 1795794066000000000,
+        "path": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_loa_response_61911856/NGC/map_62099144/CAP_MAP.h5",
+        "sha256": "24d391a8be5de8f806244501548dd915d3f99ee19e348d5072e72e8754f35d43"
+      },
+      "draws": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_loa_response_61911856/NGC/predictions/draw_{000..007}/density/FIELD.h5"
+    },
+    "SGC": {
+      "centre_ra_dec": [
+        10.0,
+        -10.0
+      ],
+      "galaxies": 111093,
+      "targetid_sha256": "a0d82796768ecc94661eb2e271f87dbd9882fb7ddb625c6543a11ae381cd6fae",
+      "map": {
+        "bytes": 164763157,
+        "mtime_ns": 1795793960000000000,
+        "path": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_loa_response_61911856/SGC/map_62099144/CAP_MAP.h5",
+        "sha256": "72e8a8c3831fd6f8a017f25b54778bbf7ca7b0124c82bb07e98e205a3ce6aa05"
+      },
+      "draws": "/pscratch/sd/d/dkololgi/abacus/e2e_field_v3/lowz_loa_response_61911856/SGC/predictions/draw_{000..007}/density/FIELD.h5"
+    }
+  },
+  "angular_half_width": 65,
+  "radius_Mpc": 1400,
+  "thickness_Mpc": 20,
+  "cosmology": "pinned c000 DESI, h=.6766",
+  "field": "mean of supported native cells sampled at -7.5,-2.5,2.5,7.5 Mpc; 5 Mpc display grid",
+  "counts": "all selected positions, 10 Mpc square bins, area proportional to count",
+  "cutout_Mpc": [
+    -510,
+    -150,
+    450,
+    810
+  ],
+  "draws": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "filament": "slab average over the 32-draw probability"
+}

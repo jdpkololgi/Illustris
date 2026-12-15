@@ -1,0 +1,51 @@
+{
+  "detail.pdf": {
+    "width_mm": 178.542,
+    "embedded": true,
+    "minimum_stroke": 0.44999998807907104,
+    "minimum_dpi": 449.99995755625696,
+    "transparent": true
+  },
+  "fig1_positions.pdf": {
+    "width_mm": 178.542,
+    "embedded": true,
+    "minimum_stroke": 0.4000000059604645,
+    "minimum_dpi": 449.999986810127,
+    "transparent": true
+  },
+  "fig1_counts.pdf": {
+    "width_mm": 178.542,
+    "embedded": true,
+    "minimum_stroke": 0.4000000059604645,
+    "minimum_dpi": 449.9999881325284,
+    "transparent": true
+  },
+  "fig3.pdf": {
+    "width_mm": 178.542,
+    "embedded": true,
+    "minimum_stroke": 0.44999998807907104,
+    "minimum_dpi": 449.99999426216755,
+    "transparent": true
+  },
+  "fig1_both.pdf": {
+    "width_mm": 178.542,
+    "embedded": true,
+    "minimum_stroke": 0.4000000059604645,
+    "minimum_dpi": 449.999986810127,
+    "transparent": true
+  },
+  "loa_draws.webp": {
+    "frames": 10,
+    "size": [
+      1012,
+      1074
+    ]
+  },
+  "loa_flow.webp": {
+    "frames": 67,
+    "size": [
+      1056,
+      960
+    ]
+  }
+}
