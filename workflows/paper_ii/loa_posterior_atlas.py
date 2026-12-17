@@ -183,7 +183,7 @@ for ax,(title,val,cmap,lim) in zip(axes.flat,items):
     else:
         sc=ax.scatter(x,y,s=.6,c=val,cmap=cmap,vmin=lim[0],vmax=lim[1],rasterized=True)
         bar=fig.colorbar(sc,ax=ax,orientation='horizontal',fraction=.045,pad=.025)
-        if title=='Most probable class':bar.set_ticks(range(4),web)
+        if title=='Most probable class':bar.set_ticks(range(4),labels=web)
     for radius in [.15,.35,.55]:
         t=np.linspace(-.483,.483,120)
         ax.plot(radius*np.sin(t),radius*np.cos(t),color='white',alpha=.45,lw=.5)
