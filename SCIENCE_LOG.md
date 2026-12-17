@@ -1,5 +1,9 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-12-17 — P12-A v2 shear beyond scalar density
+
+Residual shear R² P12-A vs three-aperture counts 0.701 vs 0.086 / 0.693 vs 0.079 | post-hoc selection-weighted matched eligible rows, both caps | ph018 (24,480) / ph019 (24,470) | [0.01,0.55) | `$SCRATCH/abacus/shear_63360604/scores.json`, code 2c874e3. Subtract training E[q|δ,shell,cap] separately at truth and inside each joint draw. Counts use 5,10,20 Mpc/h, survey covariates and no self; no explicit aperture-edge volume correction. Different architecture and supervision; no claim of mechanism, orientation recovery or Loa calibration. Secondary check: subtract weighted means separately from true q and predicted mean q in up to 50 equal-count true-density bins per cap/shell (min 15 rows); within-bin R² 0.679 / 0.686, lowest to highest shell 0.711→0.340 / 0.709→0.311. Previously opened phases, not fresh confirmation.
+
 ## 2026-12-06 — Frozen P12-A sampling comparison population fixed
 
 Common retained supported galaxies | repeated within-parent thinning, development, both caps | ph006/012/013 | [0.01,0.55) | `$SCRATCH/abacus/p12a_cpu_census_62753301/CENSUS_COMPLETE.json` (SHA-256 124f24acd82e15427912491ed8b5e58b57146f1660b2a2ee1172ffd156df7ae4). The four registered shells contain 1,565,255 / 611,480 / 24,091 / 2,920 rows; the joint population spans 29,921 phase/cap cores. This is the common-query estimand, not the full parent catalogue. Neither this census nor the CPU parity pilot measures bias. Evaluate the matched and stale expectations separately using the registered protocol; preserve pre-existing absolute-calibration failures.

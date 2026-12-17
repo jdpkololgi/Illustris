@@ -1,6 +1,6 @@
 # CONTEXT.md — Illustris Live State Dashboard
 
-**Last Modified:** 2026-12-06 (frozen P12-A sampling comparison).
+**Last Modified:** 2026-12-17 (shear controls).
 Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational receipts are in `RUN_LOG.md`.
 
 ---
@@ -57,3 +57,4 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 
 - **Candidate Theory Paper (with Ofer & Krishna):** Compare nonlinear volume-weighted Abacus ordered tidal-eigenvalue 1-point PDFs and auto/cross-power spectra against Gaussian predictions (Doroshkevich 1970; Lee & Shandarin 1998; Desjacques & Smith 2008). Existing pilot: `workflows/tidal_statistics/` & `docs/abacus_tidal_statistics_20261006.md` (`c000/ph000` $z=0.2$, $512^3$ integrated abs diff `0.428/0.343/0.355` vs `~0.001` Gaussian control). Keep cleanly separate from Paper 2 per-galaxy VAC; observational measurement requires coherent CFM fields or hierarchical reweighting, never stacked FMPE draws.
 - **Historical baselines & archival context:** See `docs/log_archive/CONTEXT_2026_pre_nov22.md` and `docs/log_archive/SCIENCE_LOG_2026_pre_nov.md`.
+| Residual shear R² v2 0.701/0.693 vs counts 0.086/0.079 | post-hoc matched, both caps | ph018/019 | [0.01,0.55) | $SCRATCH/abacus/shear_63360604/scores.json |

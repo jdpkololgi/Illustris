@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+2026-12-17: CPU 63360604 released. Initial mask path missing three training phases; rebuilt all using corrected campaign. Scored both phases, training-only references. Outputs $SCRATCH/abacus/shear_63360604/{scores.json,shear.png}.
+
 2026-12-07: Formal CPU inference array 62754069 completed (24/24 exit 0; all 29,921 files and 192 worker receipts present). CPU score array 62816618 submitted, one task per development phase, desi/regular, 64 CPUs/node, 2 h/task, no requeue. Scorer 54a95c9; outputs `$SCRATCH/abacus/p12a_scores_62816618/<phase>/COMPLETE.json`. Counts alone are not an ID readback or calibration result.
 
 2026-12-06: Submitted formal P12-A CPU inference array 62754069, tasks 0–23 (12 concurrent), desi/regular, one CPU node and 128 physical cores per task, 12 h/task, no requeue, zero GPUs. Slurm verified 24 pending tasks on submission. Source 8edae47ad7ffcbcf78ea4960b141d4d318ff1ec6. Output: `$SCRATCH/abacus/p12a_formal_62754069/{ph006,ph012,ph013}/{SGC,NGC}`; require all census core outputs and 192 worker receipts before aggregate scoring. No dependent scoring or retry allocation submitted.
