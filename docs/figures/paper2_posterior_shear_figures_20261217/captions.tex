@@ -1,0 +1,20 @@
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{posterior-uncertainty-reliability.pdf}
+\caption{Posterior width and realised error for the three ordered tidal eigenvalues in two previously examined, held-out AbacusSummit skies. Mock 1 (ph018) contains 24,480 galaxies and Mock 2 (ph019) contains 24,470. For each eigenvalue and redshift interval, we sort galaxies by the standard deviation of their 256 WebNet draws and divide them into six groups of nearly equal size. Each point compares the root mean square posterior standard deviation with the root mean square error of the posterior mean relative to the tidal eigenvalues calculated from the simulation matter field at the galaxy position, smoothed at $7\,h^{-1}\,\mathrm{Mpc}$. Both axes use the same galaxies and selection weights. Broader posteriors generally identify galaxies with larger errors. Above the dashed equality line the realised error, including any systematic offset, exceeds the predicted scatter. This is particularly apparent for the broadest posteriors at $0.45\leq z<0.55$ in Mock 1.}
+\label{fig:posterior-uncertainty-reliability}
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{posterior-contraction.pdf}
+\caption{Posterior contraction for the three ordered eigenvalues, density contrast $\delta=\sum_i\lambda_i$ and shear amplitude $q=[((\lambda_1-\lambda_2)^2+(\lambda_2-\lambda_3)^2+(\lambda_3-\lambda_1)^2)/2]^{1/2}$. We compute $\delta$ and $q$ within each joint WebNet draw. For each galaxy we divide the posterior standard deviation by the selection-weighted standard deviation of the corresponding true quantity in the training sample within the same Galactic cap and redshift interval, then subtract this ratio from unity. Symbols show medians and bars span the 16th to 84th percentiles across galaxies. The bars describe population dispersion. Negative values indicate posteriors broader than the reference. Points are offset about the midpoints of intervals with edges 0.01, 0.25, 0.35, 0.45 and 0.55. We use selection weights for Mock 1 (ph018) and Mock 2 (ph019) and equal weights for the 102,400 supported Loa galaxies in the atlas sample. Median contraction declines with redshift for all five quantities. Loa widths describe the information WebNet assigns under the adopted mock model. Their calibration in the survey remains unknown.}
+\label{fig:posterior-contraction}
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{tidal-shear-and-geometry.pdf}
+\caption{Recovery of density and tidal anisotropy in two previously examined AbacusSummit skies, Mock 1 (ph018) and Mock 2 (ph019). Panels (a)--(f) compare WebNet with boosted trees using neighbour counts within 5, 10 and $20\,h^{-1}\,\mathrm{Mpc}$ and survey descriptors. Points are selection-weighted means in 20 nearly equal-count bins of truth. Dashed lines show equality. The upper and lower $R^2$ values in each panel refer to WebNet and neighbour counts, respectively, evaluated on individual galaxies. We subtract the training mean shear at fixed density, redshift interval and Galactic cap from the true shear and separately within each joint draw before averaging. Counts recover much of the density variation, while WebNet also recovers substantial residual shear. Panels (g) and (h) compare separate boosted trees trained on identical rows with common survey descriptors and fine radial counts. We add angular summaries either after independently rotating neighbours about the query sightline within the survey mask or using their original directions. Rotations preserve separation and the line-of-sight component. Original directions increase residual-shear $R^2$ relative to scrambled directions by 0.154 and 0.157, respectively. Paired 95 per cent spatial bootstrap intervals for these differences are $[0.143,0.167]$ and $[0.143,0.170]$, resampling cores within each sky for one scrambling realisation. The angular arrangement carries shear information. This control leaves open how WebNet uses that information.}
+\label{fig:tidal-shear-and-geometry}
+\end{figure*}

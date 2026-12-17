@@ -1547,3 +1547,7 @@ Direct physical decoding reproduced all individual archived λ1 and transformed-
 | Sliced Wasserstein distance (0.0283, 0.0290, 0.0195, pair order at right) | supported observed rows, Loa-population standardisation in three-way common sampling cells, primary bins | Loa–ph018, Loa–ph019, ph018–ph019 | [0.45, 0.55) | [paired comparison and balance](docs/figures/paper_ii_encoder_overlap/overlap.csv) |
 
 Below z=0.45 the two Loa distances exceed the mock-pair reference under both matching choices, with larger mean second and third encoder eigenvalues in Loa. In the outer shell tighter matching retains 18.2 per cent of Loa and the Loa–ph019 distance is comparable to the mock-pair value. One pair supplies a descriptive reference. These comparisons do not establish the galaxy–matter relation in DESI.
+
+## 2026-12-17 — Posterior atlas sign correction
+
+Weighted posterior mean minus truth, negative for all three ordered eigenvalues | eligible held-out rows, both caps | ph019 | [0.45,0.55) | [posterior.json, ph019.bias final row](docs/figures/paper2_posterior_shear_figures_20261217/posterior.json). The companion text for atlas Figure 2b reverses the sign. The frozen replay agrees with the archived shell diagnostic. [Source bindings and comparison keys](docs/figures/paper2_posterior_shear_figures_20261217/manifest.json).

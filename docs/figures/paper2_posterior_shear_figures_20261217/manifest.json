@@ -1,0 +1,146 @@
+{
+  "regenerate": [
+    "python atlas_publication_plots.py .",
+    "pdflatex proof.tex",
+    "pdflatex proof.tex"
+  ],
+  "replay": "On an allocated Perlmutter CPU in cosmic_env run atlas_publication_data.py then atlas_publication_shear.py. Render in the named Scratch output folder and compile proof.tex there before atlas_publication_check.py.",
+  "table_order": "posterior.json: reliability[shell][eigenvalue][group][field], contraction[shell][quantity][percentile], training_sd[cap][shell][quantity]. Cap 0 south, 1 north. shear.json: phase[quantity].bins[bin][field], angular.phases[phase].all.r2[model][metric].",
+  "scripts": {
+    "atlas_publication_data.py": "c84cf7514e865ff9cf154f73153c16e4c2c4f8813abab7fac09d3666ef474909",
+    "atlas_publication_plots.py": "c15daab1ee08d1a67d8c07771191a7336cb1e18fae55d7fdac3ad80ef0e7ee74",
+    "atlas_publication_check.py": "54e6317b88ecce851fdc902aaf609942c5a9c7b8b0b0b63f347bd3a93c1a8380",
+    "atlas_publication_shear.py": "0ca6aaa4996e91406cce31c16be5b5a8343dde56fee594d251c4e08cea8147dd"
+  },
+  "source_commit": "b65457c",
+  "sources": {
+    "/pscratch/sd/d/dkololgi/Loa_atlas_63358110/Posterior_atlas.pdf": "ffaa3786b25a25530887a5df365a6db0b9c775fe587dd9e71eba7131f74fecaf",
+    "/pscratch/sd/d/dkololgi/abacus/p12a_blind_v2_62190393/inputs/ROWS_READY.json": "44c251ca184a9ad3fb5e169a663d9d46a0f0903b8323c4829dfb813e0cf06a70",
+    "/pscratch/sd/d/dkololgi/abacus/p12a_blind_v2_62190393/truth/TRUTH_JOIN_COMPLETE.json": "ccf9a3babbb9b6babf69e817f04e7f08a560d885af720805c5d93b9be18fe38f",
+    "/pscratch/sd/d/dkololgi/abacus/p12a_blind_v2_62190393/predictions/BOTH_PHASES_FROZEN.json": "c58a5ffab65d5f4807f1f3fb318f98e11ff65926629ee9835916f30179163413",
+    "/pscratch/sd/d/dkololgi/abacus/p12a_oof_fmpe_20261128_f036ce3/P12A_DATASET_READY.json": "52e23cff33ae010b081a00f14e7c48241c23554143886ba94eddbfa201788325",
+    "/pscratch/sd/d/dkololgi/Loa_TWeb_VAC_v2/manifest.json": "9dd5115957412bec535b0779f88a4d866d088160d3a3be6e468a58260cfbf85f",
+    "/pscratch/sd/d/dkololgi/Loa_TWeb_VAC_v2/SHA256SUMS": "d049868174cbcf72104d28bc959d8b631927beb0ee410cd52d68f197a6c7cec4",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/scores.json": "1bf6cf268b017719ed27be529a29bd4e100e8e0588f47eebad90ead9c293d762",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/geometry.json": "a0499194faea7c297891e4d08320fcc8c54d428a93e609d871ddc0b7747cb02b",
+    "/pscratch/sd/d/dkololgi/abacus/p12a_blind_shell_diag/SHELL_DIAG.json": "86147474a6331bcea2502794bfb754f007f5fbc7cecb401ae0fadc961f986e15",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph000.npz": "7e8f49f20151eadb18e38ed3a2053297d6ac2e8114fe8bccceb06dee42eb2f3d",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph001.npz": "cf196f972025d5f0daf5ff9d168b660293384f58a5abe8d45c2afc45b3353210",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph002.npz": "78d24dbf74023551d436931f6f2e73730f738630e4b20a6fc2c17c50cc9a4512",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph003.npz": "adad4ec57e2ca20f595d7305982c059704dae240265395ef0bf952aa90ef3c36",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph004.npz": "916dc7da94caaf7e295cc74137b73778e4920f05983ae81555fb5f9c9ff68614",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph005.npz": "d7951ca1b9fc407b1418f8b3d5c06d400b335caf4b10fb8ef02a8e7dc805781a",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph007.npz": "d8ecb464c7f546e2fb3494f3ce9eb598ad53820e912d63e026c8c67f11d850b0",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph008.npz": "6a1b35746aafeb17ce5bba88e2f98a141da072093314bd7113f29ca1678a4ce7",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph009.npz": "673c13ed7366fb8d856fb120b3e1bf5e93e2250e1135a1e3438ac3c560e28983",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph010.npz": "63ab5abcdc36b08f2ac4f0f86d1be43f0441a5c4089029facce3e2e7890bbc7a",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph011.npz": "2b667095840319bc8cb9fc0d703cb7d36dc4dab1a69013adf7fdb72f80019f1a",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph014.npz": "18a61f21de6b89fe546dcaad5438d5b1c6918dd13020277ec8034b24854d7884",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph015.npz": "80ece4f17a6084249cf4a95c037602e1047e8d7b406f2a5a8d8174b773767e39",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph016.npz": "7843d3317110729607ffe2d1fb3bf59b96dbebfa1e269089e08f3b80e1ca0d25",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph017.npz": "7d441776a0a537f3fc8763678b61bdfa01765acf07554aa947883772d5de852f",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph020.npz": "b1c56867aebb9bd722416733ad1a2b11fe30b3d3b90fdcc5e8f314eaa88b05e6",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph021.npz": "73421e58b8fd8146bed0ece72c3ece3685b0df51f14c5105de2b3c197179165a",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph022.npz": "20a7dfdb085c3a7d996c4d93f486b28a4fddcf9c8ee42c36dd1b28806b56275d",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph023.npz": "4ef8b0a54e10ee6c5c53a995f64430d9840cf4b714b469b9da1720d04fef929d",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph024.npz": "87a122ac9917ef14e5eaee6b92842ec0842a8985c97e08a5b86f24b26d67ec4d",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph018.npz": "15460ce8768761894e13e678f092a05de6dc09ed7ec4c0c051baff4c355d0aff",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63360604/ph019.npz": "9fb6442dc7c13e617e240ebea5fb05b733a3bf29f2e92908c30b8ed8922e273a",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph000.npz": "7d0b96015a2f5ab96e2f9b011dbec7db32c879c528b5a9b9ac26ad3c8e7fd065",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph001.npz": "44fda5319917e92dbb8293fc7dd248ca1e30556ddcc87d951acd7ae3919e449f",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph002.npz": "3a3c44f8767fe77cd03859017b527b743f06257445f8be1121352706df984305",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph003.npz": "509d2c2f79f96f49403d4397a7fcbcff2ddb637e85ebe0a682439e2d2316349b",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph004.npz": "e001b855b42fa59e97335d6e9d9df6bb1781b763e6d5e1ca2935a0f7c3fde782",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph005.npz": "17f08f1539fb9ce7d96b46f5cd135d735fa5debb69be07e75e4f4c7d7743c237",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph007.npz": "c6984cd757d4fb0e200796247fa116f78813f6e6876f1260d19685d2b7e2986e",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph008.npz": "01e7ef151169db3dc72e242d433b71b7a71f8555be0762cbb4e1a081af528ec2",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph009.npz": "11cb34398e4f6543577fd56a49aab31781171e2295dc33b078f027cf018df3b8",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph010.npz": "fb627a99971f4a0425615d80d1e0bd4efeb7a9845a6605794cbf99a5fd1248bf",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph011.npz": "22c0c44be1c87f70393b738cc09d8699b097a85eae479c84f66db1f6db4a4c7a",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph014.npz": "dd7f7b30454bfec0fc7730435bc5112d668d15d26beab48bddbe9e96cc6a35e9",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph015.npz": "0e636ca6f9e20aac9bde27bf8085e50a6e235dbb08e0995327ea279ddc65f4d9",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph016.npz": "b5bdb3b3dd9e19486910c73e48a5f47818b2f08c9079d7da81e205382b06ecfc",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph017.npz": "3a3559c9533b9875d54295b454fe68463c0f44ce8ad2111e7559a63b316bc434",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph020.npz": "1da21c7daae3086f9330d8311128f477a8fa396362d9bc2e2573d065e0831172",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph021.npz": "5812ec146e8841162bfce9969c75770ce37914cbd7a835313fd2682f0301b411",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph022.npz": "f286a281716713fc037f613cb7c39c040fdcc390575647f24fc7c0ca0bc3b7ab",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph023.npz": "7a8c999ebe902750defc4d2abe32775fb4f8da78265705e9a975104e79491f81",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph024.npz": "48647dd87a997f3d35392aaa4717f14a6a2a35fe41b19adc50d181988818b213",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph018.npz": "6edb512f4c79933fb2f7630cb9bc7c81b8984ed01fc20e4f5debfd32ac5a1193",
+    "/pscratch/sd/d/dkololgi/abacus/shear_63364291/ph019.npz": "2269bf16504f7d361e9d17b13433be6bd3935fb69c965fdb23286a16e6c96dab"
+  },
+  "atlas_vector_checks": {
+    "rms_max_abs": 3.7050917889303037e-13,
+    "median_max_abs": 5.825895321720509e-13,
+    "interval_max_abs": 2.2612085537332405e-09
+  },
+  "artwork": {
+    "posterior-uncertainty-reliability": {
+      "width_mm": 178.5415783352322,
+      "min_label_pt": 8.5,
+      "min_line_pt": 0.6000000238418579
+    },
+    "posterior-contraction": {
+      "width_mm": 178.5415783352322,
+      "min_label_pt": 8.0,
+      "min_line_pt": 0.6000000238418579
+    },
+    "tidal-shear-and-geometry": {
+      "width_mm": 178.5415783352322,
+      "min_label_pt": 8.5,
+      "min_line_pt": 0.5
+    }
+  },
+  "estimator": "abc8a850687a4e50f7f1d29184ed255d19d739f640cd8feb496bea2358254ff8",
+  "tau": 1.0013011472195785,
+  "draws": 256,
+  "smoothing": "7 h^-1 Mpc, matter snapshot z=0.2",
+  "sample": "previously inspected, eligible, both caps, natural weights; Loa unit weights, 400 complete blocks of 256 supported galaxies, seed 817",
+  "bias": "posterior mean minus truth",
+  "uncertainty": "six equal-count groups by marginal SD (ddof=0); weighted RMS width and weighted RMSE on identical rows; no bootstrap bars",
+  "contraction": "1 - draw SD / weighted training truth SD by cap and shell, 2 million rows. Weighted midpoint-CDF population quantiles; negative values included. delta=sum(lambda), q=sqrt(4.5 var(lambda)), draw by draw.",
+  "shear": "20 equal-count truth bins; weighted galaxy R2 in WebNet, counts order. q minus interpolated weighted mean in 100 equal-count density bins per cap and shell, applied to each draw and truth. 20,000 per training phase, seed 721. Three apertures 5/10/20 h^-1 Mpc excluding self, no volume correction.",
+  "angular": "Identical training indices. Survey descriptors (z, log fitted density, cap, log1p boundary distance), aperture features and ten 2 h^-1 Mpc shells. Dipole magnitude and min/max direction-tensor eigenvalues at 5/10/15/20 h^-1 Mpc. One independent azimuth scramble per neighbour, mask and cap rejection, retain original after 500 failures. Paired core bootstrap, fixed variance, 1000 replicates seed 421.",
+  "claims": [
+    {
+      "metric": "RMS widths, RMSE, contraction",
+      "split_type": "eligible held-out",
+      "phase_set": "ph018",
+      "z_range": "[0.01,0.55)",
+      "artifact_id": "posterior.json",
+      "ordered_id_sha256": "fec404f5066d9d4fc80346a08aa2f1c7605c2ffcc8c98f868e6e004a05c41ce6"
+    },
+    {
+      "metric": "RMS widths, RMSE, contraction",
+      "split_type": "eligible held-out",
+      "phase_set": "ph019",
+      "z_range": "[0.01,0.55)",
+      "artifact_id": "posterior.json",
+      "ordered_id_sha256": "a953b204f911e4c1ee8ceb51cbfaf63b7d3d2fa4078fa3f085a8f20b9b550ae0"
+    },
+    {
+      "metric": "galaxy R2 and paired differences",
+      "split_type": "exploratory matched eligible",
+      "phase_set": "ph018",
+      "z_range": "[0.01,0.55)",
+      "artifact_id": "shear.json",
+      "ordered_id_sha256": "fec404f5066d9d4fc80346a08aa2f1c7605c2ffcc8c98f868e6e004a05c41ce6"
+    },
+    {
+      "metric": "galaxy R2 and paired differences",
+      "split_type": "exploratory matched eligible",
+      "phase_set": "ph019",
+      "z_range": "[0.01,0.55)",
+      "artifact_id": "shear.json",
+      "ordered_id_sha256": "a953b204f911e4c1ee8ceb51cbfaf63b7d3d2fa4078fa3f085a8f20b9b550ae0"
+    },
+    {
+      "metric": "contraction",
+      "split_type": "supported catalogue blocks",
+      "phase_set": "Loa",
+      "z_range": "[0.01,0.55)",
+      "artifact_id": "posterior.json",
+      "ordered_id_sha256": "7f7eb20ff49d6d21f44bc574fe344907c5fe3fc63b88a0a0caf95bbb6636dd1c"
+    }
+  ]
+}
