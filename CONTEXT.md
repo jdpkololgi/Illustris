@@ -9,7 +9,7 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 
 - **Survey sampling.** P12 staged/joint tests are separate from the completed regional CFM stress test. [P12 plan](docs/handoff_p12_sampling_20261202.txt).
 
-- **Encoder comparison.** Compare matched development learning curves through epoch 4; see the scorecard below. Preserve active encoder jobs.
+- **Shear.** Directional signal detected; direct P12-A ablation outstanding.
 
 - **BGS mock selection.** Inputs: AbacusSummit SecondGen BGS CutSky v0.1 / DA2 Kibo AltMTL; truth at each galaxy's real-space position. Bright parent undersupplies high z; Jade ph006 DA2 replay has a high-z excess and mid-z deficit. [Inventory](docs/figures/cutsky_parent_nz_20261130/manifest.json).
 - **Paper 2 — per-galaxy VAC for DR2 Loa BGS_BRIGHT.** The corrected v2 catalogue was produced and checked. Strict simulation-based calibration failed on both blind phases, and the shell-mean bias gate R3 failed on ph019. Retain v1 and disclose the high-redshift limitation with v2. The latest Loa quenching analysis finds a mass-dependent environmental contrast at fixed stellar mass. Details are in `SCIENCE_LOG.md`.
@@ -25,6 +25,7 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 | metric | split_type | phase_set | z_range | artifact_id |
 | --- | --- | --- | --- | --- |
 | Residual shear R² v2 0.701/0.693 vs counts 0.086/0.079 | post-hoc matched, both caps | ph018/019 | [0.01,0.55) | $SCRATCH/abacus/shear_63360604/scores.json |
+| Residual shear ΔR² +0.154/+0.157 | post-hoc trees, original vs scrambled | ph018/019 | [0.01,0.55) | $SCRATCH/abacus/shear_63364291/geometry.json |
 | Density fair CRPS: training-like 0.223, equal-total 0.213, Loa-like 0.183 | matched regional sampling, 32 draws | Jade ph006 NGC interior | intervention [0.45,0.55) | [scores](docs/evidence/cfm_jade_ph006_ngc_scores32.json) |
 | Macro λ₁ R², seed 42. Epoch 2: U-Net 0.5092, window 0.4562, large-kernel 0.4165. Epoch 3: U-Net 0.5666, window 0.5381 | Whole-phase development, equal phase and shell weights | ph006/012/013 | [0.01,0.55) | [scorecard](docs/evidence/p12/encoder_sweep_matched_20261129.json) (development_curves_20261130) |
 | Assigned mock / catalogue counts: Loa 1.286, Matterhorn 1.110, Nevis 1.106 | assigned Bright, unweighted, same cap/sky mask 410405895931, pooled caps, catalogue-quality references | ph006 vs observed | [0.45,0.55) | [shells](docs/figures/jade_ph006_da2_20261130/shells.csv) |

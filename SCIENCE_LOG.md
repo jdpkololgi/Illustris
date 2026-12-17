@@ -1,5 +1,9 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-12-17 — Neighbour azimuth control
+
+Residual shear R² radial / scrambled / original 0.090/0.123/0.278 and 0.087/0.122/0.279 | post-hoc weighted matched trees, both caps | ph018/019 | [0.01,0.55) | `$SCRATCH/abacus/shear_63364291/geometry.json` and geometry.png. Fit on 20 × 20k training rows. Independent neighbour rotations around each query sightline preserve radii and line-of-sight components within mask. Original minus scrambled 95% paired core bootstrap intervals [0.143,0.167]/[0.143,0.170] (fixed variance, one scramble, within phase); similar interior. Density R² slightly lower with original directions (0.736/0.727 vs 0.755/0.742). Directional information exists beyond radial counts; this does not isolate frozen P12-A's mechanism.
+
 ## 2026-12-17 — P12-A v2 shear beyond scalar density
 
 Residual shear R² P12-A vs three-aperture counts 0.701 vs 0.086 / 0.693 vs 0.079 | post-hoc selection-weighted matched eligible rows, both caps | ph018 (24,480) / ph019 (24,470) | [0.01,0.55) | `$SCRATCH/abacus/shear_63360604/scores.json`, code 2c874e3. Subtract training E[q|δ,shell,cap] separately at truth and inside each joint draw. Counts use 5,10,20 Mpc/h, survey covariates and no self; no explicit aperture-edge volume correction. Different architecture and supervision; no claim of mechanism, orientation recovery or Loa calibration. Secondary check: subtract weighted means separately from true q and predicted mean q in up to 50 equal-count true-density bins per cap/shell (min 15 rows); within-bin R² 0.679 / 0.686, lowest to highest shell 0.711→0.340 / 0.709→0.311. Previously opened phases, not fresh confirmation.

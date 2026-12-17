@@ -562,3 +562,5 @@ CPU allocation 62926686, nid200099, completed and released after 2m36s. Final bu
 CPU allocation 62966512, nid200072, released after the matched run, plot and proof inspection, and numerical shift check. Figure bundle in docs/figures/paper_ii_encoder_overlap. Graphify refresh failed at the filesystem lock (errno 524).
 
 2026-12-15 — Paper III SGC draw 0 replay, 63239925 on nid200256, desi_g/shared_interactive, one 80 GB A100, 3 h ceiling. Density step completed 0:0 in 01:32:42. Full density, support and coverage arrays equal the archive. Saved 33 states per stage in $SCRATCH/abacus/e2e_field_v3/paper3_replay_63239925/ with VERIFIED.json. Log $SCRATCH/abacus/paper3_replay_63239925.log. The first frame renderer misindexed the slice; corrected its end indices and rendered successfully from saved states. Fan and trajectory artwork in docs/figures/paper3_visuals_v2/. Graphify failed on flock errno 524, global refresh deferred. Allocation relinquished.
+
+2026-12-17 — CPU 63364291 nid200073 released after workflows.paper_ii.angular_control prepare and score; 22 phases, $SCRATCH/abacus/shear_63364291/geometry.{json,png}, inputs shear_63360604.
