@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "/pscratch/sd/d/dkololgi/graphweb_desi/outputs/loa_v2_cigale_62261394/join/DESI_LOA_P12A_CIGALE_JOIN.fits": "dd77b51346c3a29c3ae2fc372f7a0b9edd8f4209e9dcf6f70e92414dbce3e632",
+    "/pscratch/sd/d/dkololgi/graphweb_desi/outputs/loa_v2_cigale_62261394/join/JOIN.json": "4be16da0683623f602c781424b15a968135f8ca3904f41b0027ac4ca57e2d6d7",
+    "/pscratch/sd/d/dkololgi/paper2_standardised_20261218/data/SSFR_ENV_V2.json": "2e13473167cd42bdbfd490701f692e08d62c2dbe1eda173c19ab0fc87b441735",
+    "/global/homes/d/dkololgi/GraphWeb_DESI/workflows/presentation/loa_v2_ssfr_env_v2.py": "9780de28791b44e43c07c10313fc87e7a5c375cae2aefdfba67214a862d6372f",
+    "/pscratch/sd/d/dkololgi/paper2_standardised_20261218/fixed-mass-quenching.pdf": "79c3928d5a8d3f3f4470ada9a3c6fada9a513f2efb0c385e8a746d009a5fc8b7",
+    "/pscratch/sd/d/dkololgi/paper2_standardised_20261218/data/original.json": "7868be6f89e79da2d7fbb33bd81687a45d2fc544df36a7bbdaa9a0d9780e1b59",
+    "/pscratch/sd/d/dkololgi/paper2_standardised_20261218/workflows/paper_ii/standardise.py": "989933f7e661d9c05c629cfd9e4d2bc3d1319cf0a2529e909f6e45ae017749ad",
+    "/pscratch/sd/d/dkololgi/paper2_standardised_20261218/workflows/paper_ii/figures.py": "3a77067e41b7cf92135deddcf1ccdae3608544b10ba2e68ebdf4403b9d73a147",
+    "/pscratch/sd/d/dkololgi/paper2_standardised_20261218/workflows/paper_ii/quenching.py": "90bfd0c90296ea591118137ec1111f1b9b38a239d9997fb9369db5a390aef963",
+    "/pscratch/sd/d/dkololgi/paper2_standardised_20261218/workflows/paper_ii/paper_style.py": "c105f4ffcef79c05acd5988ff1407933b9f783597479954a2b1b81545e87edf0"
+  },
+  "quality_rows": 7276148,
+  "joined": 7813715,
+  "limits": 54,
+  "max_abs_pp": [
+    0.0,
+    0.0
+  ],
+  "selection": "Loa v2 supported Zou CIGALE",
+  "region_columns": "N, then for void and knot: sum p, sum pQ, sum p^2, sum p^2(1-Q)",
+  "hashes": {
+    "regions.npz": "fb4c10c1b1af1d0ce5120aef328b0262736d4ff566a3b3888e34ae0ff0f4827a",
+    "reproduction.csv": "b7c114682978647ca043206db0741efb1a82cf80e855d389189b497871acfa53",
+    "coverage.csv": "bf04cb3b141168cdb92c0ada5e64ddf2ac65d4fcef5ebd1891fc29dd334025a1"
+  }
+}

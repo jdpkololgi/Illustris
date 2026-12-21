@@ -1,0 +1,32 @@
+Paper II | Loa environmental quenching | December 2026
+
+Standardised quenching fractions, excess and efficiency | observed supported CIGALE quality sample, mass complete in each bin | Loa v2 both caps | [0.01,0.55), bin limits in coverage.csv | paper2_quenching_efficiency_202612/measurements.csv
+
+In all 15 fixed-redshift bins with at least two eligible mass slices, the end-to-end excess falls while central efficiency rises. Intermediate points need not be monotonic. Compared mass intervals vary with redshift. The original 48 angular regions are constructed afresh per bin, so matching deletion indices across bins would not provide valid slope errors.
+
+At 0.15 <= z < 0.17, from log mass [10.50,10.75) to [11.25,11.50), the void star-forming fraction falls from 54.58 to 11.75 per cent. Excess falls from 13.32 +/- 0.54 to 4.40 +/- 0.84 percentage points. Efficiency rises from 24.41 +/- 0.93 to 37.45 +/- 6.16 per cent. The exact product identity accounts for the -8.92 point change. The reference term contributes -13.25 points and the efficiency term contributes +4.33. Each term uses the endpoint change of one factor times the endpoint average of the other. This accounting has no causal interpretation.
+
+At log mass [11.25,11.50), from [0.05,0.07) to [0.37,0.39), the knot fraction falls from 96.30 to 80.33 per cent, the void fraction from 94.84 to 71.89 per cent. The absolute excess grows from 1.46 +/- 1.55 to 8.44 +/- 1.01 points. Efficiency is 28.23 +/- 26.62 and 30.01 +/- 2.92 per cent respectively. There is no sustained rise. The first two effective void star-forming populations are about 22 and 43. The earliest reference fraction reaches 4.71 per cent under deletion. Later bins support descriptive estimates. The final interval has about 1420 effective star-forming void galaxies. Large low-redshift errors preclude a precise endpoint comparison. Posterior weights, catalogue selections, masses and SFRs are held fixed. The jackknife does not quantify their systematic errors. Voids need not be free from environmental quenching.
+
+Literature context
+
+Peng et al. (2010), equation 3 and figure 5, use a low-density blue reference fraction and report approximately mass-independent efficiency in SDSS. The Loa central trend tends upwards but these data alone do not establish a conflict. https://arxiv.org/pdf/1003.4747
+Van der Burg et al. (2020), equation 10, call the normalised quantity quenched fraction excess. Their GOGREEN cluster versus field analysis at z=1.0 to 1.4 reports increasing efficiency with mass. https://arxiv.org/pdf/2004.10757
+Chartab et al. (2020) also report increasing efficiency with mass in CANDELS. The author's thesis chapter 2, equation 2.11, compares star-forming fractions in the top and bottom density quartiles. Neither density quartiles nor cluster selection correspond directly to posterior T-web probabilities. https://arxiv.org/abs/1912.04890 and https://escholarship.org/content/qt46j2611n/qt46j2611n.pdf
+Nandi & Pandey use the same sSFR threshold and compare SDSS sheets, filaments and clusters. Their elevated cluster fractions agree qualitatively with the ordering seen here. Their divergence above log mass 11.5 lies beyond our fixed slices. https://arxiv.org/pdf/2507.18614
+Paulino-Afonso et al. (2018), figure 9, use the same threshold and report weaker absolute environmental differences at high mass in a superstructure. These last two comparisons concern fractions rather than the standardised ratio. https://arxiv.org/pdf/1805.07371
+
+Measurements and jackknife tables use fractions. Multiply by 100 for plotting. Reproduction fields ending in _pp use percentage points. Intervals are lower inclusive, upper exclusive. Fixed slices require 1500 rows and full completeness. The pooled mass floor rounds the maximum sub-bin limit up to 0.05 dex. Limits use the 95th percentile of log mass + 0.4(r-19.5) in the faintest fifth of each 0.01 redshift interval. Fine cells need 50 galaxies and positive total weight in both classes. Read mask as text from low to high mass. n_used counts eligible galaxies. Class weight sums raw probabilities over eligible cells. Kish effective sizes use final weights p_ic N_j / W_cj where W_cj sums class probabilities over galaxies in that cell. The _sf_neff columns use those same weights restricted to star-forming galaxies.
+
+Flags are descriptive and never exclude points. small_reference means the full or any deleted reference fraction falls below 0.05. uncertain_reference means within three standard errors of zero. sparse_sf means effective void star-forming size below 50. large_se means efficiency standard error above 0.10. influential means one squared centred deletion exceeds one quarter of the total. cell_change means an eligibility mask changed under deletion. undefined and invalid_jk indicate non-finite ratios. All deletions are retained. trace.csv gives five star-forming and five quenched examples with positive void probability from the earliest panel (g) interval.
+
+Replay from extracted bundle with Python 3.11, NumPy, Astropy, Matplotlib, PyMuPDF and TeX Live 2024 with mnras.cls. The archived regions suffice for all calculations after the catalogue replay.
+
+python workflows/paper_ii/efficiency.py .
+python workflows/paper_ii/efficiency_plots.py .
+pdflatex -halt-on-error proof.tex
+pdflatex -halt-on-error proof.tex
+python workflows/paper_ii/efficiency_check.py .
+
+To recreate the regional summaries first on an approved Perlmutter CPU allocation in cosmic_env, use the original paths in sources.json and run
+srun -n1 -c8 python workflows/paper_ii/efficiency_data.py .

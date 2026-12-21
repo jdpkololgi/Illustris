@@ -566,3 +566,5 @@ CPU allocation 62966512, nid200072, released after the matched run, plot and pro
 2026-12-17 — CPU 63364291 nid200073 released after workflows.paper_ii.angular_control prepare and score; 22 phases, $SCRATCH/abacus/shear_63364291/geometry.{json,png}, inputs shear_63360604.
 
 2026-12-17 — Paper II posterior and shear publication figures. CPU 63368490 on nid200055 completed and released after 6m33s. Frozen draws, deterministic three-aperture baseline replay, geometry readout, vector checks and MNRAS proof verified. Graphify update failed at flock errno 524. $SCRATCH/paper2_posterior_shear_figures_20261217.zip SHA256 ef42797e44d6b609980c7f441484e18d984760ee2d945164cecabcd67f5bae0f.
+
+2026-12-21 | 63621223 nid200062 desi/interactive CPU | srun -n1 -c8 python -B workflows/paper_ii/efficiency_{data,plots,check}.py and efficiency.py, TeX Live 2024 | replay, ratios, render, proof and independent checks exit 0 | /pscratch/sd/d/dkololgi/paper2_quenching_efficiency_202612/{replay.log,results.log,proof.log,checks.json}. Graphify update failed twice at flock errno 524, graph_final.log. Allocation relinquished.

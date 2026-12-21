@@ -1,0 +1,39 @@
+{
+  "points": 72,
+  "deletions": 3456,
+  "max_difference": 5.551115123125783e-15,
+  "undefined": 0,
+  "maximum_identity_error": 2.7755575615628914e-17,
+  "flag_counts": {
+    "cell_change": 2,
+    "influential": 16,
+    "large_se": 4,
+    "none": 50,
+    "small_reference": 1,
+    "sparse_sf": 2
+  },
+  "pages": 3,
+  "artwork": {
+    "fixed-mass-quenching-A": [
+      178.54,
+      167.13
+    ],
+    "fixed-mass-quenching-B": [
+      178.54,
+      102.11
+    ],
+    "fixed-mass-quenched-fractions": [
+      178.54,
+      107.7
+    ],
+    "quenching-versus-mass": [
+      178.54,
+      69.09
+    ]
+  },
+  "art_pt_including_scripts": [
+    6.0,
+    8.0,
+    8.5
+  ]
+}
