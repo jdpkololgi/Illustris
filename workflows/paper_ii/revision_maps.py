@@ -4,7 +4,16 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import Normalize,TwoSlopeNorm,LinearSegmentedColormap
 from matplotlib.patches import Rectangle,Polygon
 from figures import grid,title,BLUE,RED
-from revision_data import OUT,CACHE,read,fingerprint
+from prepare import ROOT, SCR, read
+import hashlib
+
+OUT = ROOT/"docs/figures/paper_ii_20261209"
+CACHE = SCR/"paper_ii_revision_20261209"
+
+
+def fingerprint(ids):
+    return hashlib.sha256(np.asarray(np.sort(ids), dtype="<i8").tobytes()).hexdigest()
+
 
 
 def locate(a,ra,dec):
@@ -23,7 +32,7 @@ def opening(thickness=10,size=3):
     k=(d["north"]>=-thickness/2)&(d["north"]<thickness/2)
     good=k&d["ok"]; q=d["q"][good]
     lo,hi=np.quantile(q,[.005,.995]); norm=TwoSlopeNorm(vcenter=.2,vmin=lo,vmax=hi)
-    cmap=LinearSegmentedColormap.from_list("tide",["#213e85","#97978d","#a52512"])
+    cmap=LinearSegmentedColormap.from_list("tide",["#71b5ea","#807e79","#860d12"])
     fig,axes=grid(2,2,4.75)
     a=axes.flat[0];locate(a,meta["ra"],meta["dec"])
     a.plot([d["ra"][k].min(),d["ra"][k].max()],[meta["dec"]]*2,color=RED,lw=2)
@@ -45,7 +54,7 @@ def rect(a,lo,hi,**kw):
 
 def geometry():
     m=read(OUT/"encoder_manifest.json"); side=m["pitch_mpc"]; t=np.array(m["xyz"][:2])
-    fig,axs=grid(1,3,2.65,gridspec_kw=dict(width_ratios=[1,1.28,1.1]))
+    fig,axs=grid(1,3,2.65,gridspec_kw=dict(width_ratios=[1,1.28,1.25]))
     a,b,c=axs;locate(a,m["ra"],m["dec"]);title(a,0,"Query footprint")
     origin=np.array(m["grid"]["origin_mpc"])[:2]
     for core,key,col,style in [(m["core_lower"],"",BLUE,"--"),(m["neighbour_lower"],"neighbour_",RED,"-.")]:
@@ -59,8 +68,8 @@ def geometry():
     for x in [0,1]:rect(c,[x,0],[x+1,1],edgecolor=".53",lw=.6)
     c.plot([0,2],[1.05,.22],c="black",lw=1.1);c.plot([1.13,1.13],[0,1.13],ls="--",c=BLUE)
     c.scatter([.5,1.5],[.5,.5],marker="x",s=28,c="black");c.scatter([.55,1.5],[.33,.22],s=20,c=BLUE)
-    c.text(.48,-.09,"Posterior\nreported",ha="center",va="top")
-    c.text(1.53,-.09,"Target retained;\nposterior unavailable",ha="center",va="top",fontsize=7)
+    c.text(.41,-.09,"Posterior\nreported",ha="center",va="top")
+    c.text(1.56,-.09,"Target retained;\nposterior\nunavailable",ha="center",va="top",fontsize=8)
     c.text(1.52,.83,"Unobserved",ha="center");title(c,2,"Footprint edge")
     cap=rf"Ownership and context for Loa TARGETID {m['query']}. In the Cartesian slice, solid blue and orange squares (cores {m['core']} and {m['neighbour']}) are adjacent $64\,h^{{-1}}\,\mathrm{{Mpc}}$ cores with unique galaxy ownership. The star belongs to the blue core. Dashed and dot-dashed outlines show their overlapping inputs. Cells are 5 comoving Mpc wide. Each side extends by 48 cells (240 Mpc) before outward alignment to multiples of eight cells and clipping to the cap grid. The schematic shows galaxies (dots) and cell centres (crosses). Both galaxies lie inside the observed footprint. The angular mask at the cell centre permits reporting for only the left galaxy. The dashed blue computational boundary marks ownership."
     return fig,cap,dict(core=m["core"],neighbour=m["neighbour"],query=m["query"])
@@ -73,7 +82,8 @@ def tensor():
     fig=plt.figure(figsize=(508/72.27,3.05))
     axs=[fig.add_axes([.066+.316*j,.34,.27,.59]) for j in range(3)]
     vals=v["vals"]; limits=[(float(vals[0].min()),float(np.quantile(vals[0],.995))),(-1,4),(0,1)]
-    for j,(a,z,lab,cm) in enumerate(zip(axs,vals,["Standardised log count","Count contrast","Survey exposure"],["viridis","RdBu_r","cividis"])):
+    contrast=LinearSegmentedColormap.from_list("contrast",["#092558","#2471a1","#f7f7f7","#e49a64","#b53c16"])
+    for j,(a,z,lab,cm) in enumerate(zip(axs,vals,["Standardised log count","Count contrast","Survey exposure"],["viridis",contrast,"cividis"])):
         lower,upper=limits[j]; norm=TwoSlopeNorm(0,lower,upper) if j==1 else Normalize(lower,upper)
         im=a.imshow(z.T,origin="lower",extent=extent,norm=norm,cmap=cm,interpolation="nearest",rasterized=True)
         if j==1:

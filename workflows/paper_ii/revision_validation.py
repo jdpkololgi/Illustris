@@ -2,7 +2,10 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from figures import grid,title,BLUE,RED,PH,read,KNOT,SHELL
-from revision_data import CACHE,OUT,COLS
+from revision_maps import CACHE, OUT
+COLS = ("Void", "Sheet", "Filament", "Knot")
+
+from paper_style import MOCKS
 
 STYLES=[dict(color=BLUE,ls="-",marker="o"),dict(color=RED,ls="--",marker="s")]
 
@@ -25,8 +28,8 @@ def calibration():
     return fig,cap,dict(source="blind_readout.json")
 
 
-def reliability():
-    data=read(OUT/"blind_readout.json")["phases"]
+def reliability(source=OUT/"blind_readout.json"):
+    data=read(source)["phases"]
     fig=plt.figure(figsize=(508/72.27,5.75),layout="constrained")
     gs=fig.add_gridspec(2,2);handles=[]
     for i,name in enumerate(COLS):
@@ -37,36 +40,36 @@ def reliability():
             rows=data[ph]["reliability"][name]
             n=np.array([r["n"] for r in rows]);x=np.array([r["p"] for r in rows],float);y=np.array([r["frequency"] for r in rows],float)
             s=STYLES[j]
-            line,=a.plot(x,y,ls=s["ls"],c=s["color"],label=ph)
+            line,=a.plot(x,y,ls=s["ls"],c=s["color"],label=MOCKS[j])
             for small in (False,True):
                 keep=(n>0)&((n<=20)==small)
                 a.scatter(x[keep],y[keep],marker=s["marker"],s=11,edgecolors=s["color"],facecolors="white" if small else s["color"],lw=.7,zorder=4)
             b.plot(np.arange(.05,1,.1)+(j-.5)*.018,n,**s,ms=3,mfc="white" if j else BLUE,lw=.8)
-            if i==0:handles.append(line)
+            if i==0:handles.append(plt.Line2D([],[],**s,ms=4))
         a.tick_params(labelbottom=False);a.set(xlim=(-.025,1.025),ylim=(-.04,1.04),ylabel="Observed fraction")
         b.set(yscale="symlog",ylim=(-.1,40000),yticks=[0,10,1000],yticklabels=["0","10","1000"],xlabel="Assigned class probability",ylabel="Rows")
         title(a,i,name)
-    fig.legend(handles,PH,loc="outside upper center",ncol=2)
+    fig.legend(handles,MOCKS,loc="outside upper center",ncol=2)
     return fig,r"Reliability of the four class probabilities in the frozen blind samples. Each point compares the natural-weight mean assigned probability with the natural-weight frequency of the true class. The diagonal denotes equality. Both phases use the same ten probability bins, with unity included in the last bin. Open points denote 1--20 galaxies. Empty bins have no frequency estimate. Lower strips give unweighted counts, including zero, with small horizontal offsets to distinguish phases.",dict(source="blind_readout.json")
 
 
-def shell():
-    fig,axs=grid(1,3,2.25,sharey=True);d=read(SHELL)
+def shell(source=SHELL):
+    fig,axs=grid(1,3,2.25,sharey=True);d=read(source)
     for i,a in enumerate(axs):
         a.axhline(0,color=".5",ls=":")
         for ph,s in zip(PH,STYLES):
             edges=np.array(d[ph]["shell_z"])
-            a.errorbar(edges.mean(1),d[ph]["v2"][f"l{i+1}"]["shell_mean_bias"],xerr=np.diff(edges).ravel()/2,**s,label=ph,ms=4)
+            a.errorbar(edges.mean(1),d[ph]["v2"][f"l{i+1}"]["shell_mean_bias"],xerr=np.diff(edges).ravel()/2,**s,label=MOCKS[PH.index(ph)],ms=4)
         title(a,i,rf"Physical $\lambda_{i+1}$");a.set_xlabel("Observed redshift")
     axs[0].set_ylabel("Mean posterior − truth");fig.legend(*axs[0].get_legend_handles_labels(),loc="outside upper center",ncol=2)
-    return fig,r"Post-readout localisation in physical eigenvalue coordinates. Each point gives the natural-weight mean of posterior mean minus true mock eigenvalue. Horizontal bars span the registered redshift shells. All three posterior means are displaced downward in the outer shell of ph019. This measures mock bias. Coverage in DESI remains unknown.",dict(source=str(SHELL))
+    return fig,r"Post-readout localisation in physical eigenvalue coordinates. Each point gives the natural-weight mean of posterior mean minus true mock eigenvalue. Horizontal bars span the registered redshift shells. All three posterior means are displaced downward in the outer shell of Mock 2. This measures mock bias. Coverage in DESI remains unknown.",dict(source=str(SHELL))
 
 
 def recall():
     fig,a=plt.subplots(figsize=(84/25.4,2.45),layout="constrained");d=read(KNOT)
     a.axvline(.2,ls=":",color=".35")
     for ph,s in zip(PH,STYLES):
-        rows=d[ph]["true_knots_by_truth_l1"];a.plot([r["l1"][0] for r in rows],[r["recall"] for r in rows],**s,label=ph,ms=4)
+        rows=d[ph]["true_knots_by_truth_l1"];a.plot([r["l1"][0] for r in rows],[r["recall"] for r in rows],**s,label=MOCKS[PH.index(ph)],ms=4)
     a.set(xlabel=r"True $\lambda_1$ (bin lower edge)",ylabel="Knot recall",ylim=(0,1));a.legend()
     return fig,r"Recovery of true mock knots by the most probable class. Points give natural-weight recall in bins with edges 0.2, 0.25, 0.3, 0.4, 0.6 and 9. The dotted line marks the knot threshold.",dict(source=str(KNOT))
 

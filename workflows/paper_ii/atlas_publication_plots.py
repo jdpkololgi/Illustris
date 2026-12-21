@@ -9,16 +9,11 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import AutoMinorLocator, MaxNLocator
 import numpy as np
 
-WIDTH = 508/72.27
-COLOURS = ["#176296", "#bf5100", "#00775c", "#904782"]
+from paper_style import WIDTH, COLOURS, REDSHIFT, MARKERS, SAMPLES, PREDICTORS, apply
+apply()
 PHASES = ["ph018", "ph019"]
 LABELS = ["λ₁", "λ₂", "λ₃", r"$\delta$", r"$q$"]
-plt.rcParams.update({"font.family":"DejaVu Serif", "mathtext.fontset":"dejavuserif",
-                     "font.size":9, "axes.labelsize":9.5, "xtick.labelsize":8.5,
-                     "ytick.labelsize":8.5, "legend.fontsize":8.5, "legend.frameon":False,
-                     "axes.linewidth":.65, "pdf.fonttype":42, "lines.linewidth":1.15,
-                     "xtick.direction":"in", "ytick.direction":"in", "xtick.top":True,
-                     "ytick.right":True, "figure.facecolor":"white"})
+
 
 
 def finish(fig, folder, stem):
@@ -43,17 +38,17 @@ def reliability(folder, data):
         ax.set(xlim=(lo, hi), ylim=(lo, hi), aspect="equal")
         ax.plot([lo,hi],[lo,hi],"--",color=".35",lw=.9)
         for k, (left,right) in enumerate(zip(data["edges"],data["edges"][1:])):
-            ax.plot(*values[i,k,j,:,:2].T, color=COLOURS[k], marker="os^D"[k],
+            ax.plot(*values[i,k,j,:,:2].T, color=REDSHIFT[k], marker="os^D"[k],
                     ms=3.7, ls=["-",":","-.",(0,(4,1,1,1,1,1))][k],
-                    markeredgewidth=.65, mfc="white" if k%2 else COLOURS[k],
+                    markeredgewidth=.65, mfc="white" if k%2 else REDSHIFT[k],
                     label=f"{left:.2f}–{right:.2f}")
         ax.text(.055,.94,f"({chr(97+i*3+j)})  {LABELS[j]}",transform=ax.transAxes,va="top")
         ax.xaxis.set_major_locator(MaxNLocator(5,prune="both"))
         ax.yaxis.set_major_locator(MaxNLocator(5,prune="both"))
         if j == 0:
             ax.set_ylabel(f"Mock {i+1}",labelpad=3)
-    fig.text(.018,.49,"RMSE of posterior mean",rotation=90,va="center",fontsize=9.5)
-    fig.text(.55,.017,"RMS posterior standard deviation",ha="center",fontsize=9.5)
+    fig.text(.018,.49,"RMSE of posterior mean",rotation=90,va="center",fontsize=8.5)
+    fig.text(.55,.017,"RMS posterior standard deviation",ha="center",fontsize=8.5)
     fig.legend(*axes[0,0].get_legend_handles_labels(),loc="upper center",ncol=4,
                title="Redshift interval",columnspacing=1.35)
     finish(fig,folder,"posterior-uncertainty-reliability")
@@ -67,15 +62,15 @@ def contraction(folder, data):
         for k,ph in enumerate([*PHASES,"Loa"]):
             low, median, high = np.array(data[ph]["contraction"])[:,j].T
             ax.errorbar(np.arange(4)+[.0,.23,-.23][k],median,yerr=[median-low,high-median],
-                        fmt="osD"[k],color=[COLOURS[0],COLOURS[1],"#171717"][k],
-                        ms=4.2 if k==2 else 3.6, mfc="black" if k==2 else "white",
-                        lw=1.15 if k==2 else .9,capsize=1.7,label=["Mock 1","Mock 2","Loa"][k])
+                        fmt=MARKERS[k],color=COLOURS[k],
+                        ms=4.2 if k==2 else 3.6, mfc=COLOURS[k] if k==2 else "white",
+                        lw=1.15 if k==2 else .9,capsize=1.7,label=SAMPLES[k])
         ax.set(xlim=(-.55,3.55),xticks=range(4),xticklabels=["0.13","0.30","0.40","0.50"])
         ax.tick_params(axis="x",labelsize=8)
         ax.set_title(f"({chr(97+j)})  {LABELS[j]}",fontsize=9)
     axes[0].set_ylabel("Posterior contraction")
     axes[0].margins(y=.075)
-    fig.text(.54,.045,"Redshift interval midpoint",ha="center",fontsize=9.5)
+    fig.text(.54,.045,"Redshift interval midpoint",ha="center",fontsize=8.5)
     fig.legend(*axes[0].get_legend_handles_labels(),ncol=3,loc="upper center")
     finish(fig,folder,"posterior-contraction")
 
@@ -94,16 +89,16 @@ def shear(folder, data):
         if j==2:
             ax.axhline(0,c=".65",lw=.6)
         ax.plot(lim,lim,ls="--",lw=.8,color=".42")
-        ax.plot(x,web,"o-",ms=3.4,color=COLOURS[0],label="WebNet")
-        ax.plot(x,counts,"s:",ms=3.4,mfc="white",mew=.8,color=COLOURS[1],label="Neighbour counts")
+        ax.plot(x,web,"o-",ms=3.4,color=PREDICTORS[0],label="WebNet")
+        ax.plot(x,counts,"s:",ms=3.4,mfc="white",mew=.8,color=PREDICTORS[1],label="Neighbour counts")
         ax.text(.055,.945,f"({chr(97+i*3+j)})",transform=ax.transAxes,va="top")
         for k, value in enumerate(item["r2"]):
-            ax.plot(.075,.775-.11*k,marker="os"[k],ms=3.4,color=COLOURS[k],
-                    mfc="white" if k else COLOURS[k],transform=ax.transAxes)
+            ax.plot(.075,.775-.11*k,marker="os"[k],ms=3.4,color=PREDICTORS[k],
+                    mfc="white" if k else PREDICTORS[k],transform=ax.transAxes)
             ax.text(.123,.815-.11*k,f"R² = {value:.3f}",color=".12",
                     transform=ax.transAxes,va="top",fontsize=8.5)
         if i==0:
-            ax.set_title(names[j],fontsize=9.5,pad=5)
+            ax.set_title(names[j],fontsize=8.5,pad=5)
             ax.tick_params(labelbottom=False)
         if j==0:
             ax.set_ylabel(f"Mock {i+1}",labelpad=3)
@@ -112,8 +107,8 @@ def shear(folder, data):
                        bbox_to_anchor=(.54,1.006))
         ax.xaxis.set_major_locator(MaxNLocator(4,prune="both"))
         ax.yaxis.set_major_locator(MaxNLocator(4,prune="both"))
-    fig.text(.014,.65,"Mean prediction",rotation=90,va="center",fontsize=9.5)
-    fig.text(.54,.337,"Mean true value",ha="center",fontsize=9.5)
+    fig.text(.014,.65,"Mean prediction",rotation=90,va="center",fontsize=8.5)
+    fig.text(.54,.337,"Mean true value",ha="center",fontsize=8.5)
     lower = fig.add_gridspec(1,2,left=.103,right=.986,bottom=.068,top=.255,wspace=.105)
     for i,ph in enumerate(PHASES):
         ax = fig.add_subplot(lower[0,i])

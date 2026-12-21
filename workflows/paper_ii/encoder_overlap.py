@@ -130,14 +130,15 @@ def compare(tables, dz, dd, repeats, directions):
 
 
 
-def render(data):
-    from figures import WIDTH
+def render(data, folder=OUT):
+    from paper_style import WIDTH, COLOURS, MARKERS, SAMPLES, PAIRS, apply, panel
+    apply()
     records=data["shells"]
     y=np.arange(len(records))
-    fig,(a,b)=plt.subplots(1,2,figsize=(WIDTH,3.25),layout="constrained",sharey=True)
-    colors=("#15628b","#c15927","#444444")
-    labels=("Loa vs ph018","Loa vs ph019","ph018 vs ph019")
-    for j,(col,lab,mark) in enumerate(zip(colors,labels,("o","s","D"))):
+    fig,(a,b)=plt.subplots(1,2,figsize=(WIDTH,3.65),layout="constrained",sharey=True)
+    colors=PAIRS
+    labels=("Loa vs Mock 1","Loa vs Mock 2","Mock 1 vs Mock 2")
+    for j,(col,lab,mark) in enumerate(zip(colors,labels,("^","v","P"))):
         positions=y+(j-1)*.19
         for k,r in enumerate(records):
             vals=[r[m]["W1"][j] for m in ("primary","fine")]
@@ -145,7 +146,8 @@ def render(data):
             a.scatter(vals[1],positions[k],c="white",edgecolors=col,s=20,marker=mark)
         a.scatter([r["primary"]["W1"][j] for r in records],positions,c=col,
                   label=lab,s=18,marker=mark)
-    for j,(col,lab,mark) in enumerate(zip(colors,NAMES,("o","s","D"))):
+    for j,idx in enumerate((2,0,1)):
+        col,lab,mark=COLOURS[idx],SAMPLES[idx],MARKERS[idx]
         positions=y+(j-1)*.19
         for k,r in enumerate(records):
             vals=[100*r[m]["common_fraction"][j] for m in ("primary","fine")]
@@ -158,11 +160,11 @@ def render(data):
     a.invert_yaxis()
     b.set(xlim=(0,103),xlabel="Population retained (%)")
     for ax,title in zip((a,b),("Joint encoder predictions","Common sampling conditions")):
-        ax.set_title(title,loc="left");ax.legend(loc="upper center",bbox_to_anchor=(.5,-.21),
-                                                  fontsize=7.4,ncol=2,columnspacing=.7)
+        ax.set_title(panel(int(ax is b),title),loc="left");ax.legend(loc="upper center",bbox_to_anchor=(.5,-.21),
+                                                  fontsize=8,ncol=1 if ax is a else 3,columnspacing=.7)
         ax.grid(axis="y",linewidth=.45,color=".88");ax.set_axisbelow(True)
     a.set_xlim(left=0)
-    fig.savefig(OUT/"joint-encoder-overlap.pdf")
+    fig.savefig(folder/"joint-encoder-overlap.pdf")
     plt.close(fig)
 
 

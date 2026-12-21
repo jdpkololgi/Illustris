@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import string
 
 import matplotlib
 matplotlib.use("Agg")
@@ -20,15 +19,10 @@ SHELL = B/"p12a_blind_shell_diag/SHELL_DIAG.json"
 KNOT = B/"p12a_knot_diag/KNOT_DIAG.json"
 SSFR = OBS/"docs/figures/loa_v2_ssfr_v2/SSFR_ENV_V2.json"
 RECEIPT = VAC/"FULL_VAC_COMPLETE.json"
-WIDTH = 508/72.27
-BLUE, RED = "#12668a", "#af481b"
+from paper_style import BLUE, RED, TEAL, CLASSES, WIDTH, apply, panel
 COL = [BLUE, RED]
-CLS = ["#6a5391", "#419079", BLUE, RED]
-plt.rcParams.update({"font.size":8, "axes.titlesize":8, "axes.labelsize":8, "legend.fontsize":8,
-                     "xtick.labelsize":8, "ytick.labelsize":8,"pdf.fonttype":42,
-                     "font.family":"DejaVu Sans","mathtext.fontset":"dejavusans","axes.linewidth":.6,
-                     "lines.linewidth":1.15,"axes.spines.top":False,"axes.spines.right":False,
-                     "legend.frameon":False,"savefig.dpi":480,"xtick.major.width":.6,"ytick.major.width":.6})
+CLS = CLASSES
+apply()
 
 
 def grid(rows, cols, height, **kwargs):
@@ -36,11 +30,11 @@ def grid(rows, cols, height, **kwargs):
 
 
 def title(ax, i, label):
-    ax.set_title(f"({string.ascii_lowercase[i]})  {label}",loc="left")
+    ax.set_title(panel(i,label),loc="left")
 
 
-def fig1():
-    e,p,t,meta = example()
+def fig1(saved=None):
+    e,p,t,meta = example() if saved is None else saved
     fig,(a,b) = grid(1,2,2.45)
     a.scatter(e[:,0],e[:,1],s=7,c=BLUE,alpha=.55,linewidths=0)
     a.plot(t[0],t[1],marker="*",ms=11,color=RED,mec="black",mew=.5,label="Simulated tide")
@@ -67,7 +61,7 @@ def fig2():
     def arrow(x1,y1,x2,y2,ls="-"):
         a.annotate("",(x2,y2),(x1,y1),arrowprops=dict(arrowstyle="-|>",lw=.8,ls=ls,color=".23",shrinkA=0,shrinkB=0))
     for y,l,labels,color in [(.74,"(a)  Simulations",["Redshift-space counts\nand survey response","Encoder fitted on\nother phases","Omitted-phase tide\nestimate + response","Fit conditional\nposterior"],"#e2eff4"),
-                             (.19,"(b)  Loa",["Observed counts\nand randoms","Response + fold encoder\nassigned by spatial core","Evaluate frozen\nposterior","Draws, quantiles and\nclass probabilities"],"#f5e9e0")]:
+                             (.19,"(b)  Loa",["Observed counts\nand randoms","Fold encoder and\nresponse by core","Evaluate frozen\nposterior","Draws, quantiles and\nclass probabilities"],"#f5e9e0")]:
         a.text(.004,y+.132,l,fontweight="bold")
         for i,label in enumerate(labels):
             box(x[i],y,label,color)
@@ -82,15 +76,18 @@ def fig2():
     return fig,r"Construction and application of the per-galaxy estimator. Each mock galaxy pairs an omitted-phase prediction and survey-response descriptors with a real-space tidal label. Dashed arrows show the trained transformations carried to Loa, where each spatial core receives a fixed fold encoder. The observed counts and footprint determine the inputs to the catalogue posterior.",[CFG,RECEIPT],dict(selection="schematic of frozen deployment")
 
 
-def fig3():
-    d=read(NZ); edges=np.array(d["edges"])
+def fig3(source=NZ):
+    d=read(source); edges=np.array(d["edges"])
     fig,ax=grid(2,2,3.35,sharex=True,sharey="row",gridspec_kw={"height_ratios":[1.6,1]})
     for i,(cap,area) in enumerate(zip(d["cap_order"],d["area_deg2"])):
         loa,mock=[np.array(d["counts"][n][i]) for n in ("Loa","Our post-FA")]
-        for v,lab,c,ls in [(loa,"Loa",".2","-"),(mock,"Kibo ph000",BLUE,"--")]:
-            ax[0,i].stairs(v/(area*np.diff(edges)),edges,baseline=None,label=lab,color=c,ls=ls)
+        for v,lab,c,ls in [(loa,"Loa",TEAL,"-"),(mock,"Kibo ph000","#614994","--")]:
+            density=v/(area*np.diff(edges))
+            ax[0,i].stairs(density,edges,baseline=None,color=c,ls=ls)
+            ax[0,i].plot(((edges[:-1]+edges[1:])/2)[::5],density[::5],ls="none",
+                         color=c,marker="D" if lab=="Loa" else "^",ms=3,label=lab)
         ax[1,i].axhline(1,c=".45",ls=":")
-        ax[1,i].stairs(mock/loa,edges,baseline=None,color=BLUE)
+        ax[1,i].stairs(mock/loa,edges,baseline=None,color="#614994")
         ax[1,i].set(xlabel="Observed redshift",xlim=(.01,.55))
         title(ax[0,i],i,cap);title(ax[1,i],i+2,cap)
     ax[0,0].legend(); ax[0,0].set_ylabel(r"$\mathrm{d}N/(\mathrm{d}z\,\mathrm{d}\Omega)$ [deg$^{-2}$]")
@@ -161,13 +158,16 @@ def fig6():
     return fig,cap,[RECEIPT,VAC/read(RECEIPT)["catalogue"]],dict(selection="NGC RA [130,150), z [0.10,0.25); lowest integer one-degree Dec bin from -20 to 79 with at least 500 galaxies and five unsupported: [-9,-8); all rows, no weights or thinning",n=len(ok),unsupported=int((~ok).sum()),id_sha256=hashlib.sha256(np.sort(d["ids"]).astype("<i8").tobytes()).hexdigest())
 
 
-def fig7():
+def fig7(source=SSFR, errors=None):
     from quenching import JOIN, pooled_errors
-    d=read(SSFR); errors=pooled_errors(d);fig,ax=grid(2,4,3.8,sharex=False,sharey=True)
+    d=read(source)
+    if errors is None:
+        errors=pooled_errors(d)
+    fig,ax=grid(2,4,3.8,sharex=False,sharey=True)
     fig.get_layout_engine().set(wspace=.09)
     for i,(key,vals) in enumerate(d["slices"].items()):
         a=ax.flat[i]; v=vals["Knot"]
-        artist=a.errorbar(v["z"],v["pp"],yerr=v["err"],marker="o",ms=3,c=RED if i==6 else BLUE,capsize=2)
+        artist=a.errorbar(v["z"],v["pp"],yerr=v["err"],marker="D",ms=3,c=TEAL,capsize=2)
         np.testing.assert_array_equal(artist.lines[0].get_ydata(),v["pp"])
         segments=artist.lines[2][0].get_segments()
         np.testing.assert_allclose([s[1,1]-s[0,1] for s in segments],2*np.array(v["err"]))
@@ -176,11 +176,11 @@ def fig7():
         title(a,i,key.replace("-","–"))
     a=ax.flat[7]; pooled=d["raw_vs_matched"]
     z=[sum(map(float,k.split("-")))/2 for k in pooled]
-    a.errorbar(z,[v["matched_pp"] for v in pooled.values()],yerr=errors,color=".2",marker="D",ms=3,capsize=2)
+    a.errorbar(z,[v["matched_pp"] for v in pooled.values()],yerr=errors,color=TEAL,marker="D",ms=3,capsize=2)
     title(a,7,"Pooled")
     a.set_xlim(0,.55); a.set_xticks([0,.2,.4])
     for a in ax.flat:
         a.axhline(0,c=".5",ls=":",lw=.7)
     fig.supxlabel("Observed redshift",fontsize=8)
-    fig.supylabel("Knot − void quenched fraction [percentage points]",fontsize=8)
-    return fig,r"Mass-matched knot-minus-void difference in quenched fraction for the Loa--Zou CIGALE join, with quenching defined by $\log_{10}(\mathrm{sSFR}/\mathrm{yr}^{-1})<-11$. Panels (a)--(g) give $\log_{10}(M_\star/M_\odot)$ intervals, using class-probability weights and matching in 0.05-dex mass cells. Adjacent $\Delta z=0.02$ bins are shown where the whole slice is complete and the sample passes the population cut. Error bars are 48-region spatial jackknife uncertainties. Panel (g) isolates the highest mass slice. Panel (h) pools complete masses above the rising floor in wider adjacent bins. Its error bars use the same jackknife, recomputed from the joined catalogue.",[SSFR,JOIN,JOIN.with_name("JOIN.json"),OBS/"workflows/presentation/loa_v2_ssfr_env_v2.py"],dict(mass_complete_z_ranges={key:[round(min(v["Knot"]["z"])-.01,2),round(max(v["Knot"]["z"])+.01,2)] for key,v in d["slices"].items()},selection="saved slices.Knot and raw_vs_matched.matched_pp",weights="P_WEB, population-weighted matched mass cells",errors="48 spatial regions, delete one; all archived fixed-slice estimates/errors and pooled estimates replayed",pooled_errors_pp=errors)
+    fig.supylabel("Knot − void quenched fraction (%)",fontsize=8)
+    return fig,r"Mass-matched knot-minus-void difference in quenched fraction for the Loa--Zou CIGALE join, with quenching defined by $\log_{10}(\mathrm{sSFR}/\mathrm{yr}^{-1})<-11$. Panels (a)--(g) give $\log_{10}(M_\star/M_\odot)$ intervals, using class-probability weights and matching in 0.05-dex mass cells. Adjacent $\Delta z=0.02$ bins are shown where the whole slice is complete and the sample passes the population cut. Error bars are 48-region spatial jackknife uncertainties. Panel (g) isolates the highest mass slice. Panel (h) pools complete masses above the rising floor in wider adjacent bins. Its error bars use the same jackknife, recomputed from the joined catalogue. The ordinate is $100(f_{\rm Q,knot}-f_{\rm Q,void})$, where each $f_{\rm Q}$ is a quenched fraction.",[SSFR,JOIN,JOIN.with_name("JOIN.json"),OBS/"workflows/presentation/loa_v2_ssfr_env_v2.py"],dict(mass_complete_z_ranges={key:[round(min(v["Knot"]["z"])-.01,2),round(max(v["Knot"]["z"])+.01,2)] for key,v in d["slices"].items()},selection="saved slices.Knot and raw_vs_matched.matched_pp",weights="P_WEB, population-weighted matched mass cells",errors="48 spatial regions, delete one; all archived fixed-slice estimates/errors and pooled estimates replayed",pooled_errors_pp=errors)

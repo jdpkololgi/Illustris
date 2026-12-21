@@ -15,18 +15,17 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 import numpy as np
-from tarp import get_tarp_coverage
+from paper_style import WIDTH, COLOURS, MOCKS, MARKERS, apply, panel
 
 from prepare import BLIND, CFG, PH, ROOT, VAC, compute, digest, estimator, read
-from workflows.sbi.p12_prepare_base_response_dataset import softplus_coordinates
-from workflows.sbi.p12_train_base_response_fmpe import theta_to_eigenvalues
+
 
 OUT = ROOT / "docs/figures/paper_ii_physical_ranks"
 ARCH = ROOT / "docs/figures/paper_ii_20261209"
 BINS = np.linspace(0, 1, 11)
 EXPECTED = np.histogram(np.arange(257)/256, BINS)[0]/257
 QUANTITIES = ["lambda1", "lambda2", "lambda3", "gap21", "gap32"]
-COLORS = ["#175689", "#b03b14"]
+COLORS = COLOURS[:2]
 STYLES = ["-", "--"]
 
 
@@ -66,6 +65,9 @@ def spatial_band(ranks, alpha, xyz, cap, seed):
 def analyse(ph, tau, mu, sd, frozen):
     assert digest(BLIND/f"truth/{ph}.npz") == read(BLIND/"truth/TRUTH_JOIN_COMPLETE.json")["phases"][ph]["sha256"]
     assert digest(BLIND/f"inputs/{ph}.npz") == read(BLIND/"inputs/ROWS_READY.json")["phases"][ph]["sample_sha256"]
+    from tarp import get_tarp_coverage
+    from workflows.sbi.p12_prepare_base_response_dataset import softplus_coordinates
+    from workflows.sbi.p12_train_base_response_fmpe import theta_to_eigenvalues
     with np.load(BLIND/f"inputs/{ph}.npz") as f:
         ids, xyz, cap = (f[k] for k in ("targetid", "xyz", "cap"))
     with np.load(BLIND/f"truth/{ph}.npz") as f:
@@ -128,9 +130,9 @@ def analyse(ph, tau, mu, sd, frozen):
 
 
 
-def render(results):
-    from figures import WIDTH  # Apply the existing MNRAS font and line settings.
-    fig = plt.figure(figsize=(WIDTH, 6.65))
+def render(results, folder=OUT):
+    apply()
+    fig = plt.figure(figsize=(WIDTH, 7.35))
     left, right = .106, .982
     edges = np.linspace(left, right, 4)
     width = (right-left)/3-.052
@@ -145,33 +147,39 @@ def render(results):
     all_freq = np.concatenate([100*h/h.sum(1)[:, None] for h, _, _ in results])
     ymin, ymax = np.floor(all_freq.min()-.1), np.ceil(all_freq.max()+.1)
     for i, ax in enumerate(axes):
-        ax.set(title=labels[i], xlim=(0,1), ylim=(ymin,ymax), xticks=[0,.5,1])
+        ax.set(title=panel(i,labels[i]), xlim=(0,1), ylim=(ymin,ymax), xticks=[0,.5,1])
         if i in (0,3):
             ax.set_ylabel("Galaxies per bin (%)")
         ax.stairs(100*EXPECTED, BINS, baseline=None, ls=":", color=".25", label="Discrete uniform ranks")
-        for ph, col, ls, (h, _, _) in zip(PH, COLORS, STYLES, results):
-            ax.stairs(100*h[i]/h[i].sum(), BINS, baseline=None, color=col, ls=ls, label=ph)
+        for ph, col, ls, (h, _, _) in zip(MOCKS, COLORS, STYLES, results):
+            freq = 100*h[i]/h[i].sum()
+            ax.stairs(freq, BINS, baseline=None, color=col, ls=ls)
+            ax.plot((BINS[1:]+BINS[:-1])/2,freq,ls="none",marker=MARKERS[MOCKS.index(ph)],
+                    ms=2.7,color=col,label=ph)
     fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncol=3,
                bbox_to_anchor=(.54,1.01), fontsize=8)
     fig.text(.55,.429,"Fraction of posterior draws below truth",ha="center")
-    coverage = fig.add_axes([left,.228,right-left,.145])
+    coverage = fig.add_axes([left,.217,right-left,.16])
     residual = fig.add_axes([left,.065,right-left,.110],sharex=coverage)
-    coverage.set_title("Joint TARP coverage", loc="left", weight="bold")
+    coverage.set_title(panel(5,"Joint TARP coverage"), loc="left", weight="bold")
     coverage.plot([0,1],[0,1],":",color=".3")
     residual.axhline(0,ls=":",c=".3")
-    for ph, col, ls, (_, values, _) in zip(PH, COLORS, STYLES, results):
+    for ph, col, ls, (_, values, meta) in zip(MOCKS, COLORS, STYLES, results):
         alpha, ecp, lo, hi = values.T
         for ax, shift, scale in [(coverage,0,1),(residual,alpha,100)]:
-            ax.fill_between(alpha,(lo-shift)*scale,(hi-shift)*scale, color=col,
-                            alpha=.24, linewidth=0)
-            ax.plot(alpha,(ecp-shift)*scale,color=col,ls=ls,label=ph, lw=1.05)
+            centre, lower, upper = (values[:,1:].T-shift)*scale
+            if scale==100 and "residual_table" in meta:
+                centre, lower, upper = meta["residual_table"].T
+            ax.fill_between(alpha,lower,upper, color=col,
+                            alpha=.35, linewidth=0)
+            ax.plot(alpha,centre,color=col,ls=ls,label=ph, lw=1.05,marker=MARKERS[MOCKS.index(ph)],ms=3,markevery=(25+50*MOCKS.index(ph),100))
     coverage.set(xlim=(0,1), ylim=(0,1), ylabel="Empirical\ncoverage")
     coverage.tick_params(labelbottom=False)
     coverage.legend(handles=[Patch(facecolor=".65",alpha=.55,label="Shading: pointwise 95% spatial bootstrap")],
-                    loc="upper left",fontsize=7.5)
+                    loc="upper left",fontsize=8)
     residual.set_xlabel("Nominal coverage")
-    residual.set_title("TARP coverage minus nominal (percentage points)",loc="left",fontsize=8.5)
-    fig.savefig(OUT/"physical-ranks-joint-tarp.pdf")
+    residual.set_title(panel(6,"Joint TARP coverage − nominal (%)"),loc="left",fontsize=8.5)
+    fig.savefig(folder/"physical-ranks-joint-tarp.pdf")
     plt.close(fig)
 
 
@@ -216,7 +224,7 @@ def main():
         labels = [r"$\lambda_1$", r"$\lambda_2$", r"$\lambda_3$",
                   r"$\lambda_2-\lambda_1$", r"$\lambda_3-\lambda_2$"]
         d = r["max_signed_bin_excess_pp"][j]
-        features.append(f"{ph} has {abs(d):.2f} percentage points "
+        features.append(f"{MOCKS[PH.index(ph)]} has {abs(d):.2f} percentage points "
                         f"{'more' if d > 0 else 'fewer'} galaxies than expected "
                         f"in the {k/10:.1f}--{(k+1)/10:.1f} bin of {labels[j]}")
     caption = caption.replace("@departures@", features[0] + ", and " + features[1] + ".")
