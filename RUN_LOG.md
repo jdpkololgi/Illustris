@@ -568,3 +568,11 @@ CPU allocation 62966512, nid200072, released after the matched run, plot and pro
 2026-12-17 — Paper II posterior and shear publication figures. CPU 63368490 on nid200055 completed and released after 6m33s. Frozen draws, deterministic three-aperture baseline replay, geometry readout, vector checks and MNRAS proof verified. Graphify update failed at flock errno 524. $SCRATCH/paper2_posterior_shear_figures_20261217.zip SHA256 ef42797e44d6b609980c7f441484e18d984760ee2d945164cecabcd67f5bae0f.
 
 2026-12-21 | 63621223 nid200062 desi/interactive CPU | srun -n1 -c8 python -B workflows/paper_ii/efficiency_{data,plots,check}.py and efficiency.py, TeX Live 2024 | replay, ratios, render, proof and independent checks exit 0 | /pscratch/sd/d/dkololgi/paper2_quenching_efficiency_202612/{replay.log,results.log,proof.log,checks.json}. Graphify update failed twice at flock errno 524, graph_final.log. Allocation relinquished.
+
+2026-12-25 | 63893224 nid200106 desi/interactive CPU | srun -n1 -c8 python plot.py in /pscratch/sd/d/dkololgi/loa_fq_0434_1175 | exit 0, plot.log, values.csv, loa.pdf, loa.png | released.
+
+2026-12-25 | 63893619 nid200024 desi/interactive CPU | srun -n1 -c8 python steps per /pscratch/sd/d/dkololgi/loa_nandi_20261225/methods.txt | extract, preparation, grid, comparison, plot and check exit 0 | extract.log, prep.log, web.log, comp.log, plot.log and matched.pdf there. Released.
+
+2026-12-26 | 63947724 nid200018 desi/interactive CPU | srun -n1 -c8 python sample.py, webgrid.py primary and cg5, measure.py, paired.py, plot.py in /pscratch/sd/d/dkololgi/loa_cigale_20261226 | exit 0, sample.log web.log measure.log numbers.csv paired.csv comparison_fixed.pdf. Released.
+
+2026-12-26 | State save for Loa quenching. Verified three ZIP archives against Scratch members and [SHA256SUMS](docs/evidence/loa_quenching_20261226/SHA256SUMS). CG_15 selected sample 64917 unique IDs, sorted little-endian int64 SHA256 3f3fbe2d3d6e8baccccc52a78c614e0b611177f5a1b830261c3e0adf8f40d380. Inferred plot edges cover 64711 rows. Verified CG_15 counts from selected.npz and paired switch arithmetic for all 30 cells.

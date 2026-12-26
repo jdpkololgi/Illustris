@@ -1555,3 +1555,17 @@ Weighted posterior mean minus truth, negative for all three ordered eigenvalues 
 ## 2026-12-21 — Paper II knot–void quenching efficiency
 
 Standardised excess and efficiency | observed supported mass-complete Zou CIGALE bins | Loa v2 both caps | [0.01,0.55), varying eligibility | [measurements](docs/figures/paper2_quenching_efficiency_202612/measurements.csv). Form the ratio after averaging both fractions over common fine-cell counts. [Replay](docs/figures/paper2_quenching_efficiency_202612/reproduction.csv) recovers all 72 Figure 11 points and errors. In the [15 comparable redshift bins](docs/figures/paper2_quenching_efficiency_202612/mass_endpoints.csv) the highest available mass slice has lower excess and higher central efficiency than the lowest. At fixed log mass [11.25,11.50) the rising excess with redshift has no sustained counterpart in efficiency. Sparse star-forming void weights weaken the first two bins. These are descriptive contrasts with bin-specific spatial regions, without a causal or cross-bin significance interpretation.
+
+## 2026-12-26 — Paper II comparison with Nandi & Pandey, Figure 5
+
+Keep the [mass-complete analysis](docs/figures/paper2_quenching_efficiency_202612/measurements.csv) as the Paper II reference. The following exploratory comparison targets the [SDSS Figure 5](https://arxiv.org/abs/2507.18614) selection. Its galaxy-density Hessian at 8 Mpc with a zero threshold is distinct from the frozen posterior-weighted Loa estimator.
+
+| metric | split_type | phase_set | z_range | artifact_id |
+| --- | --- | --- | --- | --- |
+| Magnitude-cut survival in log mass [10,10.25), 239/42343 quenched and 3766/87518 star forming | before mass matching, FastSpecFit luminosity, CG_15 labels | Loa both caps | [0.0434,0.1175] | [selection](docs/evidence/loa_quenching_20261226/magnitude_selection.csv) |
+| Sheet quenched fraction at log mass 11.117, CG_15 1548/1919 and CG_5 987/1919 | same targets, CG_15 mass bins and galaxy web, change sSFR labels only | Loa both caps | [0.0434,0.1175] | [paired](docs/evidence/loa_quenching_20261226/paired.csv) |
+| Highest displayed bin CG_15 quenched counts, sheets 16/18, filaments 19/21, clusters 19/19 | independent photometric selection, matched galaxy web | Loa both caps | [0.0434,0.1175] | [primary](docs/evidence/loa_quenching_20261226/numbers.csv) |
+
+The magnitude cut preferentially selects star-forming low-mass galaxies. The first adaptation used FastSpecFit for luminosity, colour and spectral break, with Zou CG_15 masses and SFRs. Rebinning and removing FastSpecFit did not recover the SDSS high-mass sheet downturn. The replacement used extinction-corrected g,r and GAMA K-corrections. SDSS FSPS properties, u-r, spectral break and Petrosian concentration cuts are not replicated. Approximate edges come from ten plotted centres. The [digitised](docs/evidence/loa_quenching_20261226/fig5_approx.csv) filament fraction at 11.117 is 0.551, correcting the chat transcription of the next bin's 0.578.
+
+Changing only the sSFR labels shifts fractions substantially. Reselecting and rebuilding the web with CG_5 changes the population and leaves only five galaxies in the highest bin. Do not select the estimator by agreement with SDSS. Validate low SFRs independently and repeat the paired check on the original Figure 11 population before attributing the result to environmental physics. Beta intervals condition on one match and rematches reuse galaxies.

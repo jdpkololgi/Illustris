@@ -1,6 +1,6 @@
 # CONTEXT.md — Illustris Live State Dashboard
 
-**Last Modified:** 2026-12-17 (shear controls).
+**Last Modified:** 2026-12-26 (Paper II quenching).
 Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational receipts are in `RUN_LOG.md`.
 
 ---
@@ -12,7 +12,7 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 - **Shear.** Directional signal detected; direct P12-A ablation outstanding.
 
 - **BGS mock selection.** Inputs: AbacusSummit SecondGen BGS CutSky v0.1 / DA2 Kibo AltMTL; truth at each galaxy's real-space position. Bright parent undersupplies high z; Jade ph006 DA2 replay has a high-z excess and mid-z deficit. [Inventory](docs/figures/cutsky_parent_nz_20261130/manifest.json).
-- **Paper 2 — per-galaxy VAC for DR2 Loa BGS_BRIGHT.** The corrected v2 catalogue was produced and checked. Strict simulation-based calibration failed on both blind phases, and the shell-mean bias gate R3 failed on ph019. Retain v1 and disclose the high-redshift limitation with v2. The latest Loa quenching analysis finds a mass-dependent environmental contrast at fixed stellar mass. Details are in `SCIENCE_LOG.md`.
+- **Paper 2 — per-galaxy VAC for DR2 Loa BGS_BRIGHT.** The corrected v2 catalogue was produced and checked. Strict simulation-based calibration failed on both blind phases, and the shell-mean bias gate R3 failed on ph019. Retain v1 and disclose the high-redshift limitation with v2. Keep mass-complete Fig. 11 separate from the magnitude-selected SDSS comparison. Quenched fractions depend strongly on CIGALE labels.
 - **Paper 3 (Separate / Experimental — Coherent 3D Field-Level Posterior via CFM):**
   - **Sampler claim:** Overlapping windows update one coarse and one conditional fine canvas per cap. Same-cell agreement is enforced, not a calibration result. Joint draws retain short-range filament association lost by independent resampling; held-out results do not show consistent superiority to a matched spatial rank template. See the [sampler interpretation](SCIENCE_LOG.md#2026-11-28--paper-iii-what-the-shared-canvas-sampler-guarantees).
   - Two-stage coarse + fine 3D Conditional Flow Matching over full survey caps ($0.01 \le z < 0.55$). Not a dependency for Paper 2.
@@ -24,6 +24,7 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 
 | metric | split_type | phase_set | z_range | artifact_id |
 | --- | --- | --- | --- | --- |
+| Quenched fractions, CG_15 and CG_5 | fixed CG_15 masses and galaxy web | Loa both caps | [0.0434,0.1175] | [paired](docs/evidence/loa_quenching_20261226/paired.csv) |
 | Residual shear R² v2 0.701/0.693 vs counts 0.086/0.079 | post-hoc matched, both caps | ph018/019 | [0.01,0.55) | $SCRATCH/abacus/shear_63360604/scores.json |
 | Residual shear ΔR² +0.154/+0.157 | post-hoc trees, original vs scrambled | ph018/019 | [0.01,0.55) | $SCRATCH/abacus/shear_63364291/geometry.json |
 | Density fair CRPS: training-like 0.223, equal-total 0.213, Loa-like 0.183 | matched regional sampling, 32 draws | Jade ph006 NGC interior | intervention [0.45,0.55) | [scores](docs/evidence/cfm_jade_ph006_ngc_scores32.json) |
@@ -52,10 +53,12 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 
 1. **Mock selection.** ph006 Loa-era imaging/tile/AltMTL/HPmapcut comparison complete. Multiphase radial selection and spectroscopic success remain. Piat `forFA0.fits`–`forFA24.fits` are readable; private raw cutskies and official single-file v1 have distinct provenance. Producer links from targets to raw revisions remain outstanding.
 2. **Loa/Paper 2.** Use the completed v2 product with its blind calibration limitations and the Abacus training prior documented. A future mock change needs new validation of the galaxy selection, positions, truth links and posterior transfer.
+   Validate CIGALE sSFRs independently before interpreting high-mass trends.
    **Frozen P12-A sampling comparison:** All 29,921 cores written for 2,203,746 common rows, both caps, ph006/012/013. CPU scoring submitted: exact ID readback, matched/stale shell scores, and paired spatial-core bootstrap bands. Check phase completion receipts before claiming a result. [Protocol](configs/p12a_v2_sampling_replay_dec05.json).
 3. **Paper 3.** Write with the frozen original; trained challenger not promoted. Blind mocks are primary validation; Loa (32 draws/cap) is an application. Jade improved under Loa-like sampling but undercovered; no general transfer claim. [Audit](docs/paper3_cfm_scientific_audit_20261128.md).
 
 ## Pending Ideas
 
-- **Candidate Theory Paper (with Ofer & Krishna):** Compare nonlinear volume-weighted Abacus ordered tidal-eigenvalue 1-point PDFs and auto/cross-power spectra against Gaussian predictions (Doroshkevich 1970; Lee & Shandarin 1998; Desjacques & Smith 2008). Existing pilot: `workflows/tidal_statistics/` & `docs/abacus_tidal_statistics_20261006.md` (`c000/ph000` $z=0.2$, $512^3$ integrated abs diff `0.428/0.343/0.355` vs `~0.001` Gaussian control). Keep cleanly separate from Paper 2 per-galaxy VAC; observational measurement requires coherent CFM fields or hierarchical reweighting, never stacked FMPE draws.
+- Test Fig. 11 sensitivity to CIGALE labels with its original mass cells and posterior weights.
+- **Theory with Ofer & Krishna.** Compare volume-weighted tides and spectra to Gaussian predictions. [Pilot](docs/abacus_tidal_statistics_20261006.md) and `workflows/tidal_statistics/`. Keep separate from Paper 2. Observations need coherent fields or hierarchical reweighting.
 - **Historical baselines & archival context:** See `docs/log_archive/CONTEXT_2026_pre_nov22.md` and `docs/log_archive/SCIENCE_LOG_2026_pre_nov.md`.
