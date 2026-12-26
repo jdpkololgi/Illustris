@@ -24,7 +24,7 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 
 | metric | split_type | phase_set | z_range | artifact_id |
 | --- | --- | --- | --- | --- |
-| Quenched fractions, CG_15 and CG_5 | fixed CG_15 masses and galaxy web | Loa both caps | [0.0434,0.1175] | [paired](docs/evidence/loa_quenching_20261226/paired.csv) |
+| Quenched fraction and excess | matched CG15 vs CG5 labels | Loa both caps | eligible [0.01,0.39) | [results](workflows/paper_ii/quenching_results.md) |
 | Residual shear R² v2 0.701/0.693 vs counts 0.086/0.079 | post-hoc matched, both caps | ph018/019 | [0.01,0.55) | $SCRATCH/abacus/shear_63360604/scores.json |
 | Residual shear ΔR² +0.154/+0.157 | post-hoc trees, original vs scrambled | ph018/019 | [0.01,0.55) | $SCRATCH/abacus/shear_63364291/geometry.json |
 | Density fair CRPS: training-like 0.223, equal-total 0.213, Loa-like 0.183 | matched regional sampling, 32 draws | Jade ph006 NGC interior | intervention [0.45,0.55) | [scores](docs/evidence/cfm_jade_ph006_ngc_scores32.json) |
@@ -53,12 +53,11 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 
 1. **Mock selection.** ph006 Loa-era imaging/tile/AltMTL/HPmapcut comparison complete. Multiphase radial selection and spectroscopic success remain. Piat `forFA0.fits`–`forFA24.fits` are readable; private raw cutskies and official single-file v1 have distinct provenance. Producer links from targets to raw revisions remain outstanding.
 2. **Loa/Paper 2.** Use the completed v2 product with its blind calibration limitations and the Abacus training prior documented. A future mock change needs new validation of the galaxy selection, positions, truth links and posterior transfer.
-   Validate CIGALE sSFRs independently before interpreting high-mass trends.
+   Mass and environment contrasts persist; high-mass trends depend on SED fit. Seek independent UV constraints.
    **Frozen P12-A sampling comparison:** All 29,921 cores written for 2,203,746 common rows, both caps, ph006/012/013. CPU scoring submitted: exact ID readback, matched/stale shell scores, and paired spatial-core bootstrap bands. Check phase completion receipts before claiming a result. [Protocol](configs/p12a_v2_sampling_replay_dec05.json).
 3. **Paper 3.** Write with the frozen original; trained challenger not promoted. Blind mocks are primary validation; Loa (32 draws/cap) is an application. Jade improved under Loa-like sampling but undercovered; no general transfer claim. [Audit](docs/paper3_cfm_scientific_audit_20261128.md).
 
 ## Pending Ideas
 
-- Test Fig. 11 sensitivity to CIGALE labels with its original mass cells and posterior weights.
 - **Theory with Ofer & Krishna.** Compare volume-weighted tides and spectra to Gaussian predictions. [Pilot](docs/abacus_tidal_statistics_20261006.md) and `workflows/tidal_statistics/`. Keep separate from Paper 2. Observations need coherent fields or hierarchical reweighting.
 - **Historical baselines & archival context:** See `docs/log_archive/CONTEXT_2026_pre_nov22.md` and `docs/log_archive/SCIENCE_LOG_2026_pre_nov.md`.

@@ -1,5 +1,15 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-12-26 — WebNet mass-complete sensitivity and magnitude control
+
+| metric | split_type | phase_set | z_range | artifact_id |
+|---|---|---|---|---|
+| Change in knot–void excess from [9,9.5) to [11,11.25): CG15 −17.7 ± 2.8 pp, CG5 −3.4 ± 4.4 pp; paired shift +14.3 ± 4.3 pp | same galaxies, CG15 mass cells, posterior weighting, common 48 sky deletions | Loa both caps | [0.03,0.05) | paper2_quenching_robustness_202612/differences.csv |
+| [11.25,11.5) excess change: CG15 +7.0 ± 1.8 pp vs CG5 −1.6 ± 4.2 pp | same paired-label comparison | Loa both caps | [0.05,0.07) to [0.37,0.39) | paper2_quenching_robustness_202612/differences.csv |
+| CG15 final sheet bin minus preceding −3.4 ± 8.2 pp | magnitude-selected, archived matched observed galaxy web, fixed match spatial deletions | Loa both caps | [0.0434,0.1175] | paper2_quenching_robustness_202612/sdss_tests.csv |
+
+Original archival replay passed. Adding sheet and filament loses no fixed-bin CG15 cells. Strong common mass dependence and residual environmental association are supported; the strength and redshift trend are model-sensitive. Ratios are unstable with few star-forming voids. No within-sheet downturn established. Galaxy-density controls test an association, not matter-field calibration. See [analysis](workflows/paper_ii/quenching_results.md); paths relative to Scratch.
+
 ## 2026-12-17 — Neighbour azimuth control
 
 Residual shear R² radial / scrambled / original 0.090/0.123/0.278 and 0.087/0.122/0.279 | post-hoc weighted matched trees, both caps | ph018/019 | [0.01,0.55) | `$SCRATCH/abacus/shear_63364291/geometry.json` and geometry.png. Fit on 20 × 20k training rows. Independent neighbour rotations around each query sightline preserve radii and line-of-sight components within mask. Original minus scrambled 95% paired core bootstrap intervals [0.143,0.167]/[0.143,0.170] (fixed variance, one scramble, within phase); similar interior. Density R² slightly lower with original directions (0.736/0.727 vs 0.755/0.742). Directional information exists beyond radial counts; this does not isolate frozen P12-A's mechanism.

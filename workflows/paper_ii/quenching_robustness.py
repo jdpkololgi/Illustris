@@ -51,7 +51,7 @@ def stats(m, p, q, lab, lo, hi):
     w,y,w2,sf2 = ar[1:].reshape(4,4,49,k).transpose(1,0,2,3)
     keep = (n>=50)&(w>0).all(0)
     N = (n*keep).sum(1)
-    f = np.divide(n*keep,w,out=np.zeros_like(w),where=w>0)
+    f = np.divide(n*keep,w,out=np.zeros_like(w,dtype=float),where=w>0)
     with np.errstate(invalid='ignore', divide='ignore'):
         frac = (f*y).sum(2)/N
         neff = N**2 / (f*f*w2).sum(2)
