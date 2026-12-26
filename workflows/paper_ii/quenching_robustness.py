@@ -148,11 +148,18 @@ def main():
                         ('sfr',np.log10(a['SFR_CG_5'][j]/a['SFR_CG_15'][j]))]:
                 delta.update(zip([k+str(i) for i in (16,50,84)],np.percentile(d,[16,50,84])))
             changes.append(delta)
-            for l in np.arange(round(r.mass_lo*10),round(r.mass_hi*10)):
-                sub=idx[(m[idx]>=l/10)&(m[idx]<(l+1)/10)]
-                if len(sub)>=1500: record(dict(z=r.z,lo=l/10,hi=(l+1)/10),'fine',sub,m,q,None)
+            # Fine bins are formed below across eligible parent boundaries.
         if 'A' in result and 'C' in result:
             difference(key,'C-A_reselected',result['C']['fixed']-result['A']['fixed'])
+    m=a['m15']; q=a['ss15']<-11
+    for centre, bins in coverage[(coverage.panel!='h')&coverage.eligible].groupby('z'):
+        ix=np.flatnonzero(a['ok15']&(z>=bins.z_lo.iloc[0])&(z<bins.z_hi.iloc[0]))
+        for l in range(90,120):
+            lo,hi=l/10,(l+1)/10
+            span=sum(max(0,min(hi,r.mass_hi)-max(lo,r.mass_lo)) for r in bins.itertuples())
+            if not np.isclose(span,.1): continue
+            sub=ix[(m[ix]>=lo)&(m[ix]<hi)]
+            if len(sub)>=1500: record(dict(z=centre,lo=lo,hi=hi),'fine',sub,m,q,None)
     for name,data in [('estimates',rows),('deletions',deletes),('paired',paired),('changes',changes),('support',support)]:
         pd.DataFrame(data).to_csv(DEST/(name+'.csv'),index=False)
 
