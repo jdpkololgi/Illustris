@@ -1,5 +1,15 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-12-26 — Loa quenching at fixed inferred density
+
+metric | split_type | phase_set | z_range | artifact_id
+---|---|---|---|---
+Conditional high−low shear −2.20 ± 0.10 pp | matched CG15 thirds, 48 reranked deletions | Loa both caps | eligible [0.01,0.39) | paper2_tidal_quenching_202612/review/reranked.csv
+Joint draw-weighted −1.59 ± 0.09 pp | conditional posterior membership, rebalanced | Loa both caps | eligible [0.01,0.39) | paper2_tidal_quenching_202612/review/A_draw_refit.csv
+Log loss reductions 0.004927 then 0.000301 | same CG15 rows, spatial folds, density then shear | Loa both caps | eligible [0.01,0.39) | paper2_tidal_quenching_202612/review/A.csv
+
+Marginal shear and matched shear trends have opposite signs. Both caps and alternative CIGALE labels retain the matched sign. Density-only Abacus controls produce small residuals: true-density scatter differs between shear thirds. These do not rule out density leakage, halo population or transfer effects. Not evidence of a causal role. Corrected the partial 0.1 dex bin issue by spanning eligible parent intervals. [Methods, limitations and evidence](workflows/paper_ii/tide_results.md).
+
 ## 2026-12-26 — WebNet mass-complete sensitivity and magnitude control
 
 | metric | split_type | phase_set | z_range | artifact_id |
