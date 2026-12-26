@@ -40,6 +40,12 @@ The primary shared-valid comparison uses CG15 mass and the CG15 quality/complete
 
 aperture.csv compares disagreement rates in upper vs lower quartiles within 0.05 dex × 0.01 redshift cells (equal quartile cut points excluded, ties retained, at least 20 in each tail). Use the full cell population as target weights; recompute counts in 48 shared spatial deletions at fixed quantile boundaries. Redshift uses mass alone; exponential morphology is binary versus all other profiles. Large-minus-small radius is −0.53 ± 0.34 points, high-minus-low fibre fraction +0.46 ± 0.38 and spectrum scale −0.17 ± 0.37. A simple global aperture explanation is weak; these are marginal adjusted associations and do not exclude gradients within individual galaxies. The fitted AGN fraction is not a spectroscopic AGN diagnosis. FastSpecFit uses DESI spectra shared with CG15; additional bands do not make it independent. Balmer ratio requires both lines at S/N ≥3. The BPT star-forming screen requires four such lines and log([O III]/Hβ) below 0.61/(x−0.05)+1.3 with x=log([N II]/Hα)<0.05. Other sources need not be AGN; weak emission can arise in retired galaxies. Do not infer total SFR from Hα alone.
 
+### Scope of the spectral check
+
+The supplementary FastSpecFit v1.0 test uses the first five completed main-bright nside1 files (hp00,03,05,07,08), 415,170 exact-ID matches with coordinate and redshift checks. This is a geographically restricted convenience subset, not random sky coverage. It does not restrict Figure 11, the CIGALE comparisons or the size and fibre checks. The SDSS-style comparison uses the separate archived low-z match. No all-sky spectral claim is made.
+
+spectral_precision.csv uses cells with at least 20 valid members of each of groups 0, 1 and 2, and averages cell medians with group 2 counts. Require finite positive EW inverse variance, and formal Dn4000 uncertainty below 0.2 for the precision sensitivity. In order both quenched / CG15 only / both active: Hα EW 0.31 / 2.00 / 10.25 Å, Dn4000 1.90 / 1.75 / 1.49, rest u−r 2.61 / 2.45 / 2.16. These descriptive comparisons favour weaker recent central star formation than in the active group but do not identify total SFR. Dust, AGN and gradients remain possible. The opposite disagreement has too few rows for that three-group standardisation and is reported separately. The raw high-Dn tail contains low-precision values; use the filtered summaries for interpretation.
+
 ## Interpretation and reproduction
 
 The scale of the measured association matters. [Peng 2012](https://arxiv.org/abs/1106.2546) and [Woo](https://arxiv.org/abs/1203.1625) motivate separating satellite status and halo location from web labels. [Alam](https://arxiv.org/abs/1801.04878), [Xu](https://arxiv.org/abs/2009.07394), [Hasan](https://arxiv.org/abs/2303.08088) and [Zheng](https://arxiv.org/abs/2501.00986) discuss the web or galaxy-halo connection; our marginal contrast does not isolate an effect at fixed halo mass. [VIS3COS](https://arxiv.org/abs/1805.07371) illustrates the separate question of sample evolution. [Salim](https://arxiv.org/abs/1610.00712) and [Bluck](https://arxiv.org/abs/2009.05341) motivate independent UV and spatially resolved follow-up.
@@ -51,8 +57,8 @@ Under an approved CPU allocation use cosmic_env and the original NERSC paths, on
     quenching_contrasts.py
     quenching_web.py build compare
     quenching_sdss.py
-    quenching_diagnostics.py match analyse
-    quenching_extra.py precision
+    quenching_diagnostics.py match subset analyse
+    quenching_extra.py precision subset
     quenching_controls.py
     quenching_proof.py
     quenching_package.py

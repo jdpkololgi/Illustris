@@ -75,11 +75,19 @@ def spectra():
             print(path.name,len(piece),flush=True)
             return piece
     paths=sorted(root.glob('fastspec-loa-main-bright-nside1-hp*.fits'))
+    if 'subset' in sys.argv:
+        paths=[p for p in paths if p.stem[-2:] in {'00','03','05','07','08'}]
+        assert len(paths)==5
     with ThreadPoolExecutor(6) as ex:
         sp=pd.concat(ex.map(file,paths))
     f=f.merge(sp,on='TARGETID',how='left',validate='1:1')
-    f.to_pickle(SCR/'quench_fast_63951238.pkl')
+    f.to_pickle(SCR/('quench_sub_63951238.pkl' if 'subset' in sys.argv else 'quench_fast_63951238.pkl'))
     print(len(sp),flush=True)
+if __name__=='__main__' and 'cached_subset' in sys.argv:
+    f=pd.read_pickle(cache)
+    paths=[SCR/f'q63951238_fastspec-loa-main-bright-nside1-hp{j:02}.pkl' for j in [0,3,5,7,8]]
+    sp=pd.concat(map(pd.read_pickle,paths))
+    f.merge(sp,on='TARGETID',how='left',validate='1:1').to_pickle(SCR/'quench_sub_63951238.pkl')
 if __name__=='__main__' and 'spectra' in sys.argv:
     spectra()
 if __name__=='__main__' and 'match' in sys.argv:
@@ -95,7 +103,7 @@ def analyse():
         for k in ['HALPHA_EW','HALPHA_EW_IVAR','SNR_R']+[x+y for x in ['HALPHA','HBETA','NII_6584','OIII_5007'] for y in ['_FLUX','_FLUX_IVAR']]:
             f[k]=np.nan
     else:
-        f=pd.read_pickle(SCR/'quench_fast_63951238.pkl')
+        f=pd.read_pickle(SCR/('quench_sub_63951238.pkl' if 'subset' in sys.argv else 'quench_fast_63951238.pkl'))
     f['flip']=f.group>=2
     f['cell']=np.floor(f.m*20)*100+np.floor(f.z*100)
     f['ur']=f.ABSMAG01_SDSS_U-f.ABSMAG01_SDSS_R
@@ -141,7 +149,7 @@ def analyse():
             n=mat.sum(1,keepdims=True)
             return np.hstack((n,n-mat))
         a,b=hist(low),hist(high)
-        weight=np.where((a>=20)&(b>=20),hist(np.ones(len(f),bool)),0)
+        weight=np.where((a>=20)&(b>=20),hist(v.notna().values),0)
         def avg(t,n):
             return (weight*hist(t&f.flip)/np.maximum(n,1)).sum(0)/weight.sum(0)
         u,w=avg(low,a),avg(high,b)

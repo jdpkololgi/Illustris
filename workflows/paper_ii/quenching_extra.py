@@ -39,7 +39,7 @@ def more():
 if __name__=='__main__':more()
 
 def spectral_precision():
-    f=pd.read_pickle(SCR/'quench_fast_63951238.pkl')
+    f=pd.read_pickle(SCR/('quench_sub_63951238.pkl' if 'subset' in sys.argv else 'quench_fast_63951238.pkl'))
     # Quality sensitivity only: uncertainty <0.2 on Dn; positive finite IVAR for EW.
     rows=[]
     good=(f.DN4000_IVAR>25)&np.isfinite(f.DN4000_IVAR)&np.isfinite(f.DN4000)

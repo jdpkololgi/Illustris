@@ -6,7 +6,9 @@ from paper_style import apply, WIDTH,CLASSES
 apply()
 def diag():
     a=pd.read_csv(DEST/'aperture.csv').set_index('feature')
-    f,axes=plt.subplots(1,2,figsize=(WIDTH,3.0),layout='constrained')
+    f=plt.figure(figsize=(WIDTH,5.35),layout='constrained')
+    gs=f.add_gridspec(2,6,height_ratios=[1.5,1])
+    axes=[f.add_subplot(gs[0,:3]),f.add_subplot(gs[0,3:])]
     show=['SHAPE_R','fibre','FLUX_SCALE','exp','AV_CG_15','FAGN_CG_15','dn','ew','z']
     v=a.loc[show]
     ax=axes[0]
@@ -22,6 +24,15 @@ def diag():
         ax.plot((u.lo+u.hi)/2,100*u.flip,marker='os^D'[i],ms=3,color=CLASSES[i],label=f'{z-.01:.2f}–{z+.01:.2f}')
     ax.legend(title='Redshift',loc='upper left',title_fontsize=8)
     ax.set(xlabel=r'$\log_{10}(M_\star/M_\odot)$',ylabel='Labels disagreeing (%)',ylim=(0,56))
+    p=pd.read_csv(DEST/'spectral_precision.csv')
+    for i,(key,label) in enumerate([('dn',r'$D_n(4000)$'),('ur',r'$u-r$ (mag)'),('ew',r'H$\alpha$ EW (Å)')]):
+        ax=f.add_subplot(gs[1,2*i:2*i+2])
+        v=p[p.feature==key].set_index('group').loc[[0,2,1],'mean_cell_median']
+        ax.bar(range(3),v,color=['#653954','#b87929','#167f89'],width=.67)
+        ax.set_xticks(range(3),['Both Q','Q15','Both SF'])
+        ax.set_ylabel(label)
+        ax.set_ylim(0,1.22*v.max())
+        for j,value in enumerate(v):ax.text(j,value+.03*v.max(),f'{value:.2f}',ha='center')
     f.savefig(DEST/'disagreement.pdf')
     f.savefig(DEST/'disagreement.png',dpi=160)
 
@@ -40,6 +51,7 @@ def proof():
     sys.path.insert(0,str(Path.home()/'book_chapter_dis_cdt_20260915/tools/python'))
     import pymupdf as pdf
     if (DEST/'aperture.csv').exists():diag()
+    caps['disagreement']+=' Bottom: mass- and redshift-standardised averages of cell medians for galaxies quenched in both fits, quenched only with the added spectral bands (Q15), or star-forming in both. The rare reverse disagreement is tabulated separately. Spectral panels use the FastSpecFit matched subset.'
     tex=''
     for name,cap in caps.items():
         if not (DEST/(name+'.pdf')).exists(): continue
