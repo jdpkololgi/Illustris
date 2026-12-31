@@ -1,5 +1,15 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-12-31 — Conditional shear, luminosity and host demographics
+
+metric | split_type | phase_set | z_range | artifact_id
+---|---|---|---|---
+Quenched high minus low: mass −2.186 pp, luminosity −2.250 pp, change −0.064 ± 0.074 pp | identical 2,247,685 CG15 rows, paired reranked sky deletions | Loa both caps | eligible [0.01,0.39) | paper2_halos_20261231/review/paired_loa.csv
+Satellite high minus low: true −3.16 ± 0.40 pp, inferred −2.06 ± 0.47 pp | paired 59,655 rows, A/B | Abacus 006/012/013 pooled | eligible [0.01,0.55) | docs/evidence/paper2_halos_20261231/demographic_contrasts.csv
+Substitute inferred density with true shear fixed: +2.23 ± 0.36 pp | same matched D−A | Abacus 006/012/013 pooled | eligible [0.01,0.55) | docs/evidence/paper2_halos_20261231/paired_inference.csv
+
+The direction survives the change of observed control. In Abacus, changing satellite mix and lower satellite host masses both contribute. The central-only shift is small. Reconstructed density compresses the signal; satellite density residuals are negative on average. Phase-specific signs persist including the two previously opened checks. Comparison uses the v0.1 GAMA proxy, not identical passbands or stellar masses. Mock cells coarsened using development occupancy, prior calibration and snapshot caveats remain. [Assessment](workflows/paper_ii/halo_results.md). Test an independently calibrated halo-only null next; none fitted.
+
 ## 2026-12-26 — Loa quenching at fixed inferred density
 
 metric | split_type | phase_set | z_range | artifact_id

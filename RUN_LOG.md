@@ -1,5 +1,7 @@
 # RUN_LOG.md — Operational & Slurm Receipt Ledger
 
+2026-12-31: 64270421 nid200052 desi/interactive 64 CPUs, 2 h maximum, released. Corrected early phase path, FITS endian/column selection and NumPy iterator errors in allocation. Final package step .22 exit 0:0; interactive shell exited 1 after Graphify flock errno 524, global refresh deferred. Code 1c3a742. Five vector pages inspected. $SCRATCH/paper2_halos_20261231/PaperII_halo_review.zip integrity passed, 16,104,083 bytes, SHA256 7680e68d4abf27506926ac840051ecf1249537ca6ff1f8234088ec61da0ed153.
+
 2026-12-26: CPU 63953911 desi/interactive 64 CPUs, 2h ceiling, released. Replayed 72 points, verified stored posterior hashes, all four arms, exact region-zero spline check, reranked and rebalanced jackknives. Vector proofs 3+2 pages. Code a2bdb79. ZIP integrity passed: $SCRATCH/paper2_tidal_quenching_202612/Loa_tidal_quenching.zip SHA256 8397ad7754b1c3c3dc1232964ff2f15b56b254f8b070e3ff47d17e9c0ee6a073. Graphify update failed flock errno 524; global refresh deferred.
 
 2026-12-17: CPU 63360604 released. Initial mask path missing three training phases; rebuilt all using corrected campaign. Scored both phases, training-only references. Outputs $SCRATCH/abacus/shear_63360604/{scores.json,shear.png}.

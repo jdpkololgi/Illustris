@@ -1,6 +1,6 @@
 # CONTEXT.md — Illustris Live State Dashboard
 
-**Last Modified:** 2026-12-26 (conditional tides).
+**Last Modified:** 2026-12-31 (halo demographics).
 Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational receipts are in `RUN_LOG.md`.
 
 ---
@@ -9,7 +9,7 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 
 - **Survey sampling.** P12 staged/joint tests are separate from the completed regional CFM stress test. [P12 plan](docs/handoff_p12_sampling_20261202.txt).
 
-- **Shear.** Conditional Loa signal measured; density uncertainty remains a confounder.
+- **Shear.** Loa luminosity result and mock comparison complete. Host mix plausible, not causal.
 
 - **BGS mock selection.** Inputs: AbacusSummit SecondGen BGS CutSky v0.1 / DA2 Kibo AltMTL; truth at each galaxy's real-space position. Bright parent undersupplies high z; Jade ph006 DA2 replay has a high-z excess and mid-z deficit. [Inventory](docs/figures/cutsky_parent_nz_20261130/manifest.json).
 - **Paper 2 — per-galaxy VAC for DR2 Loa BGS_BRIGHT.** The corrected v2 catalogue was produced and checked. Strict simulation-based calibration failed on both blind phases, and the shell-mean bias gate R3 failed on ph019. Retain v1 and disclose the high-redshift limitation with v2. Keep mass-complete Fig. 11 separate from the magnitude-selected SDSS comparison. Quenched fractions depend strongly on CIGALE labels.
@@ -24,6 +24,7 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 
 | metric | split_type | phase_set | z_range | artifact_id |
 | --- | --- | --- | --- | --- |
+| Satellite Δ −3.16/−2.06 pp | paired true/inferred | dev 006/012/013 | eligible [0.01,0.55) | [halo](workflows/paper_ii/halo_results.md) |
 | High−low shear −2.20±0.10 pp | matched CG15 thirds | Loa both caps | eligible [0.01,0.39) | [results](workflows/paper_ii/tide_results.md) |
 | Residual shear R² v2 0.701/0.693 vs counts 0.086/0.079 | post-hoc matched, both caps | ph018/019 | [0.01,0.55) | $SCRATCH/abacus/shear_63360604/scores.json |
 | Residual shear ΔR² +0.154/+0.157 | post-hoc trees, original vs scrambled | ph018/019 | [0.01,0.55) | $SCRATCH/abacus/shear_63364291/geometry.json |
@@ -60,4 +61,4 @@ Scientific results and their limitations are in `SCIENCE_LOG.md`. Operational re
 ## Pending Ideas
 
 - **Theory with Ofer & Krishna.** Compare volume-weighted tides and spectra to Gaussian predictions. [Pilot](docs/abacus_tidal_statistics_20261006.md) and `workflows/tidal_statistics/`. Keep separate from Paper 2. Observations need coherent fields or hierarchical reweighting.
-- Test halo mix with a matched galaxy–halo null.
+- Next: independent host-only null.
