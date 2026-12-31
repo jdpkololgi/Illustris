@@ -187,7 +187,11 @@ def main():
     base,ng=loa_rates(groups,mz(a),a.sky.values,a.Y.values)
     rates,nc=loa_rates(keys,cell(a,width),a.sky.values,a.Y.values)
     valid=(cnt>=20)&(nc[0]>=20)
-    tab=pd.read_csv(P/'common_cells.csv')
+    # A cut can coincide with a galaxy's exact q. Preserve equality at that boundary.
+    tab=pd.read_csv(P/'common_cells.csv',float_precision='round_trip')
+    cuts=np.array([np.quantile(b.q.values[keys[cid]==key],[1/3,2/3]) for key in tab.key])
+    np.testing.assert_allclose(tab[['low','high']].values,cuts,rtol=0,atol=1.e-12)
+    tab[['low','high']]=cuts
     assert tab.key.is_monotonic_increasing
     common=pd.Index(tab.key).get_indexer(keys[cid])
     selected=np.isin(keys[cid],tab.key[tab.strict])
