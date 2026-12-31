@@ -1,5 +1,17 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-12-31 — How much of the shear contrast follows from halo demographics?
+
+metric | split_type | phase_set | z_range | artifact_id
+---|---|---|---|---
+High minus low inferred shear, CG15 quenched fraction −2.223 ± 0.076 pp | strict common target, local thirds, 4,232,088 galaxies | Loa both caps | supported [0.01,0.49) | docs/evidence/paper2_halo_null/scores.csv strict local lum=0
+Predicted Δ quenched, type −1.053 ± 0.254, type + mass −1.135 ± 0.208, SDSS shape −0.563 ± 0.102 pp | same target, local thirds, 42,045 identical mock galaxies | dev 006/012/013 both caps | supported [0.01,0.49) | same scores.csv, row hashes in audit.json
+Observed minus type + mass −1.089 ± 0.221 pp; predicted/observed 0.510 ± 0.095 | matched target (not object pairs), local thirds, two independent sky jackknives | Loa and dev 006/012/013 | supported [0.01,0.49) | scores.csv and $SCRATCH/paper2_halo_null_20261231/contrast_jk.csv
+
+Exploratory prediction of a known contrast. Same catalogue linkage, CG15 log sSFR < −11, brightness, inference and balancing as [halo comparison](workflows/paper_ii/halo_results.md). Reuse WebNet posterior mean density and shear; do not change tracer selection when assigning quenching. Fit without any shear labels: on full Bright samples profile a separate intercept per 0.5 mag × 0.04 redshift bin to match the Loa marginal rate; use mock weighted least squares over 603 overlapping density cells (Δd=0.2, ≥20 per catalogue) to fit a satellite logit offset and nonnegative central and satellite slopes in log host mass about 13. Type-only refits the offset without slopes. Density constrains aggregated rates; neither density nor shear enters an individual probability. External check uses [Zu & Mandelbaum Table 2](https://arxiv.org/pdf/1509.06758#page=10) halo red-fraction shapes with a free log hazard intercept per magnitude/redshift bin, not a direct sSFR calibration. Score expectations, not random binary labels, on the fixed 242-cell target. Refit and rerank deleting 48 regions per survey separately; add variances, keeping Loa calibration and contrast paired. Errors exclude model/selection transfer, support choice and halo occupation uncertainty.
+
+On the primary key the fitted host prediction decomposes into −0.861 pp from changing satellite fraction, −0.043 from central masses and −0.231 from satellite masses. Allowing host mass after refitting changes the type-only prediction by just −0.082 ± 0.091 pp. Bright galaxies show the clearest shortfall. Using common physical cuts, wider support or omitting each development phase and refitting preserves the shortfall (checks.csv). A post-hoc linear program on those same mock rows permits −2.56 pp using two monotone mass curves constrained only by the mean rate, selected **using** shear; this is a feasibility bound, not an independent fit or evidence that those curves match density trends. The fitted models reproduce direction but not amplitude. This is neither a causal fraction nor rejection of all host explanations: aggregate density matching does not identify true central/satellite probabilities. Seek independent occupation, satellite history or group constraints. See workflows/paper_ii/halo_null*.py, halo_mix_bound.py and Scratch halo_null.pdf.
+
 ## 2026-12-31 — Conditional shear, luminosity and host demographics
 
 metric | split_type | phase_set | z_range | artifact_id
