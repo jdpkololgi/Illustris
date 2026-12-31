@@ -1,5 +1,17 @@
 # SCIENCE_LOG.md — Shared Science Log (Illustris ⇄ GraphWeb_DESI)
 
+## 2026-12-31 — Orbital proxies, native host growth and DR1 BGS groups
+
+metric | split_type | phase_set | z_range | artifact_id
+---|---|---|---|---
+Δ quenched pp: type + mass −1.135 ± 0.208; plus 3D radius −1.135 ± 0.207; plus growth instead −0.902 ± 0.224; both −0.903 ± 0.223 | 42,045 identical strict local rows, same target as halo null | dev 006/012/013 | supported [0.01,0.49) | docs/evidence/paper2_assembly/assembly_summary.csv
+Δ quenched pp: observed −1.900 ± 0.124; type −0.771 ± 0.042; type + assigned mass −1.200 ± 0.062; plus projected radius −1.211 ± 0.060; plus speed −1.194 ± 0.062; observed minus orbit −0.705 ± 0.124 | identical 843,683 rows, spec, six group-blocked sky folds | Loa × BGS groups DR1 both caps | supported [0.01,0.49) | docs/evidence/paper2_assembly/groups_summary.csv
+Δ quenched pp: close-neighbour prediction −0.871 ± 0.050 | same spec rows, folds and deletions | Loa × BGS groups DR1 | supported [0.01,0.49) | docs/evidence/paper2_assembly/near.csv
+
+High minus low inferred shear, prior 242-cell target (luminosity, z, inferred density), CG15, 48 sky deletions. Exploratory. Using assembly_hosts.py, 69,148 development galaxy–host links via native periodic central x_L2com within 0.005 Mpc/h and cleaned mass tolerance 1e−5. Candidate satellites use prior raw central links with nearest matching periodic image within twice nominal R200m. No assumption of measured infall time for [statistically placed satellites](https://arxiv.org/pdf/2312.08792). assembly_test.py profiles the previous shear-blind fit adding ranks in phase, type and 0.1 dex host mass, neutral where missing: inward radius and/or N_mainprog(z=0.8)/N_total(z=0.2) (40,525 positive on strict rows). Host growth is not satellite accretion. Adding both shifts the prediction +0.232 ± 0.082 pp, away from Loa; same direction omitting each phase. Recent growth at z=0.5, high-resolution and fixed slopes in assembly_jk.csv. Not an exclusion of general assembly bias.
+
+assembly_groups.py joins DR1 TARGETID (DESI spectrum, <1 arcsec and |Δz|/(1+z)<0.001); 913,718 matched, require spectroscopic central for spec. assembly_group_test.py fits held-out rates by luminosity and z, then type, assigned mass (0.4 dex), satellite projected separation/R200m and |Δv|/V200m, with 20 pseudo-observations from the previous level. Do not conflate radius with infall. Refit in each deletion. [Williams et al.](https://arxiv.org/abs/2610.20919) calibrate using quiescence-related information, so this is not a lensing measurement or independent halo truth. assembly_neighbours.py instead counts other Bright galaxies within projected comoving 1 Mpc/h and ±1000 km/s without using group predictors. All arms include luminosity and redshift. Spatial errors omit group systematics, selection and WebNet transfer. Residual is not evidence for direct shear causation. See assembly_plot.py and $SCRATCH/paper2_assembly_20261231/{comparison.pdf,links.csv,group_trace.csv,groups_jk.csv}.
+
 ## 2026-12-31 — How much of the shear contrast follows from halo demographics?
 
 metric | split_type | phase_set | z_range | artifact_id
