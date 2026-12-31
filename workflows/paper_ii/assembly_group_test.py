@@ -23,7 +23,7 @@ def estimate(task):
     # Hierarchical rates with fixed pseudo-counts, fitted only on the other folds.
     # Do not use the inferred density, shear, DR1 quiescence or colour.
     pred=None
-    for k in ['mz','type','mass','radius']:
+    for k in ['mz','type','mass','radius','orbit']:
         v=a[k].values
         def train(x):
             parts=np.bincount(6*v+f,x,minlength=(v.max()+1)*6).reshape(-1,6)
@@ -34,11 +34,13 @@ def estimate(task):
             pred=(num+.5)/(den+1)
         else:
             tmp=(num+20*pred)/(den+20)
-            pred=np.where(sat,tmp,pred) if k=='radius' else tmp
+            pred=np.where(sat,tmp,pred) if k in ['radius','orbit'] else tmp
         out[k]=contrast@pred
         out['res_'+k]=out['observed']-out[k]
         out['brier_'+k]=np.average((pred-y)**2,weights=wt)
     out['radial_change']=out['radius']-out['mass']
+    out['velocity_change']=out['orbit']-out['radius']
+    out['orbit_change']=out['orbit']-out['mass']
     # Within satellite-only strata at common luminosity,z,d,assigned mass,
     # retain original third labels; also measure the radial quenching gradient.
     use=sat==1
@@ -64,8 +66,20 @@ def main():
     frame['type']=code(['mz','sat'])
     frame['mass']=code(['type','hbin'])
     frame['radius']=code(['mass','rbin'])
+    # Projected phase space is an orbital proxy, NOT an infall clock.
+    from assembly_groups import src,fitsio
+    t=fitsio.read(src,columns=['IGRP','IS_SAT','Z'])
+    m=~t['IS_SAT']
+    host_z=pd.Series(t['Z'][m].astype(float),index=t['IGRP'][m].astype(int)).loc[frame.IGRP].values
+    speed=299792.458*abs(frame.Z_dr1.values-host_z)/(1+host_z)
+    r200=(3*frame.M_HALO/(4*np.pi*200*2.77537e11*.3152))**(1/3)
+    v200=np.sqrt(4.30091e-9*frame.M_HALO*(1+host_z)/r200)
+    frame['vbin']=np.digitize(speed/v200,[.5,1])
+    frame['orbit']=code(['radius','vbin'])
     frame['km']=code(['k','hbin'])
     assert frame.region.between(0,47).all()
+    ids=frame[frame.cen_spec].TARGETID.to_numpy(dtype='<i8')
+    print('spec IDs sorted by cell and q',sha256(ids.tobytes()).hexdigest())
     with get_context('fork').Pool(12) as pool:
         df=pd.DataFrame(pool.map(estimate,[(a,j) for a in ['spec','all','rich'] for j in range(49)],chunksize=1))
     df.to_csv(D/'groups_jk.csv',index=False)
